@@ -1,0 +1,331 @@
+{
+  "id": "parcurgere-for",
+  "title": "Parcurgerea cu for",
+  "version": 1,
+  "category": "structuri-repetitive",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi structura instrucțiunii for",
+    "Să parcurgi corect un interval de numere",
+    "Să calculezi suma elementelor unui șir"
+  ],
+  "prerequisites": ["tipuri-de-date", "operatori-aritmetici"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int suma = 0;\n    \n    for (int i = 1; i <= 5; i++) {\n        suma = suma + i;\n    }\n    \n    cout << \"Suma: \" << suma << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm variabila 'suma' și o inițializăm cu 0. Aceasta va acumula suma numerelor de la 1 la 5.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Începem bucla for. Structura este: for(inițializare; condiție; incrementare). Aici, i=1 este inițializarea. Declarăm contorul i și îl inițializăm cu 1.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "Verificăm condiția: i <= 5? Da, 1 <= 5 este adevărat, deci intrăm în buclă.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 8,
+      "explanation": "Executăm corpul buclei: suma = suma + i = 0 + 1 = 1",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 7,
+      "explanation": "Executăm incrementarea: i++ face ca i să devină 2. Apoi verificăm din nou condiția: 2 <= 5? Da.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true,
+          "previousValue": 1
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 8,
+      "explanation": "Executăm corpul buclei: suma = suma + i = 1 + 2 = 3",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true,
+          "previousValue": 1
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 7,
+      "explanation": "Incrementăm i la 3. Verificăm: 3 <= 5? Da, continuăm.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true,
+          "previousValue": 2
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 8,
+      "explanation": "Executăm corpul buclei: suma = suma + i = 3 + 3 = 6",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true,
+          "previousValue": 3
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 7,
+      "explanation": "Incrementăm i la 4. Verificăm: 4 <= 5? Da, continuăm.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true,
+          "previousValue": 3
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 8,
+      "explanation": "Executăm corpul buclei: suma = suma + i = 6 + 4 = 10",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true,
+          "previousValue": 6
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 7,
+      "explanation": "Incrementăm i la 5. Verificăm: 5 <= 5? Da, continuăm (ultima iterație).",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true,
+          "previousValue": 4
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 8,
+      "explanation": "Executăm corpul buclei: suma = suma + i = 10 + 5 = 15",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 15,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true,
+          "previousValue": 10
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 7,
+      "explanation": "Incrementăm i la 6. Verificăm: 6 <= 5? NU! Condiția este falsă, ieșim din buclă.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 15,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 6,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true,
+          "previousValue": 5
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 11,
+      "explanation": "Afișăm rezultatul final: suma = 15, care este 1+2+3+4+5.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 15,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ],
+      "output": "Suma: 15"
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 13,
+      "explanation": "Programul se termină cu succes, returnând 0.",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 15,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Suma: 15"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între < și <= în condiție",
+      "wrong": "for (int i = 1; i < 5; i++)",
+      "correct": "for (int i = 1; i <= 5; i++)",
+      "explanation": "Cu < 5, bucla se execută doar pentru i = 1,2,3,4. Cu <= 5, se execută și pentru i = 5."
+    },
+    {
+      "description": "Uitarea incrementării contorului",
+      "wrong": "for (int i = 1; i <= 5; )",
+      "correct": "for (int i = 1; i <= 5; i++)",
+      "explanation": "Fără incrementare, contorul rămâne mereu 1 și bucla devine infinită."
+    },
+    {
+      "description": "Redeclararea variabilei de acumulare în interiorul buclei",
+      "wrong": "for (...) { int suma = 0; suma = suma + i; }",
+      "correct": "int suma = 0; for (...) { suma = suma + i; }",
+      "explanation": "Dacă declari suma în buclă, ea se resetează la 0 la fiecare iterație."
+    }
+  ],
+  "summary": "Bucla for este ideală când știm de câte ori vrem să repetăm o acțiune. Structura ei (inițializare; condiție; incrementare) oferă control complet asupra parcurgerii. Am calculat suma 1+2+3+4+5=15 folosind o variabilă acumulator.",
+  "nextLessonId": "parcurgere-while"
+}

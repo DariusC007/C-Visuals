@@ -1,0 +1,303 @@
+{
+  "id": "operatii-siruri",
+  "title": "Operații cu Șiruri de Caractere",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să înțelegi cum sunt stocate șirurile de caractere în C++",
+    "Să folosești funcțiile strlen, strcpy, strcat",
+    "Să parcurgi un șir caracter cu caracter"
+  ],
+  "prerequisites": ["declarare-vector", "parcurgere-for"],
+  "codeTemplate": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char s1[50] = \"Salut\";\n    char s2[50] = \" Lume!\";\n    \n    int lungime = strlen(s1);\n    cout << \"Lungimea lui s1: \" << lungime << endl;\n    \n    strcat(s1, s2);\n    cout << \"Dupa concatenare: \" << s1 << endl;\n    \n    for (int i = 0; i < strlen(s1); i++) {\n        cout << s1[i] << \" \";\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 1,
+      "explanation": "Includem iostream pentru cout și cstring pentru funcțiile de lucru cu șiruri (strlen, strcat, etc.).",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 5,
+      "explanation": "Începe main().",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 6,
+      "explanation": "Declarăm șirul s1 de maxim 50 caractere și îl inițializăm cu \"Salut\". Șirul se termină cu caracterul special '\\0' (null terminator).",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut",
+          "type": "string",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 7,
+      "explanation": "Declarăm șirul s2 cu valoarea \" Lume!\" (observă spațiul de la început).",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut",
+          "type": "string",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 9,
+      "explanation": "Funcția strlen(s1) returnează lungimea șirului (fără '\\0'). \"Salut\" are 5 caractere.",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut",
+          "type": "string",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        },
+        {
+          "name": "lungime",
+          "value": 5,
+          "type": "int",
+          "address": "0x1064"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 10,
+      "explanation": "Afișăm lungimea: 5 caractere.",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut",
+          "type": "string",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        },
+        {
+          "name": "lungime",
+          "value": 5,
+          "type": "int",
+          "address": "0x1064",
+          "highlighted": true
+        }
+      ],
+      "output": "Lungimea lui s1: 5"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 12,
+      "explanation": "Funcția strcat(s1, s2) CONCATENEAZĂ s2 la sfârșitul lui s1. s1 devine \"Salut Lume!\".",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut Lume!",
+          "type": "string",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        },
+        {
+          "name": "lungime",
+          "value": 5,
+          "type": "int",
+          "address": "0x1064"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 13,
+      "explanation": "Afișăm șirul concatenat: \"Salut Lume!\".",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut Lume!",
+          "type": "string",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        },
+        {
+          "name": "lungime",
+          "value": 5,
+          "type": "int",
+          "address": "0x1064"
+        }
+      ],
+      "output": "Dupa concatenare: Salut Lume!"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 15,
+      "explanation": "Parcurgem șirul caracter cu caracter. i=0: s1[0]='S'.",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut Lume!",
+          "type": "string",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        },
+        {
+          "name": "lungime",
+          "value": 5,
+          "type": "int",
+          "address": "0x1064"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1068"
+        }
+      ],
+      "output": "S "
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 15,
+      "explanation": "i=1: s1[1]='a'. Continuăm să afișăm fiecare caracter.",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut Lume!",
+          "type": "string",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        },
+        {
+          "name": "lungime",
+          "value": 5,
+          "type": "int",
+          "address": "0x1064"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1068"
+        }
+      ],
+      "output": "a "
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 16,
+      "explanation": "Continuăm parcurgerea: 'l', 'u', 't', ' ', 'L', 'u', 'm', 'e', '!'",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut Lume!",
+          "type": "string",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        },
+        {
+          "name": "lungime",
+          "value": 5,
+          "type": "int",
+          "address": "0x1064"
+        },
+        {
+          "name": "i",
+          "value": 10,
+          "type": "int",
+          "address": "0x1068"
+        }
+      ],
+      "output": "l u t   L u m e ! "
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 19,
+      "explanation": "Programul se termină. Ai învățat să folosești strlen pentru lungime și strcat pentru concatenare!",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "Salut Lume!",
+          "type": "string",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": " Lume!",
+          "type": "string",
+          "address": "0x1032"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Depășirea dimensiunii șirului la concatenare",
+      "wrong": "char s[10] = \"Salut\";\nstrcat(s, \" Lume Intreaga!\");  // Depășire!",
+      "correct": "char s[50] = \"Salut\";\nstrcat(s, \" Lume Intreaga!\");",
+      "explanation": "Asigură-te că șirul destinație are suficient spațiu pentru rezultatul concatenării + caracterul '\\0'."
+    },
+    {
+      "description": "Compararea șirurilor cu ==",
+      "wrong": "if (s1 == s2)  // Compară ADRESELE, nu conținutul!",
+      "correct": "if (strcmp(s1, s2) == 0)  // Compară conținutul",
+      "explanation": "Operatorul == compară adresele de memorie, nu conținutul. Folosește strcmp() pentru a compara șiruri."
+    },
+    {
+      "description": "Uitarea terminatorului null",
+      "wrong": "char s[5];\ns[0]='T'; s[1]='e'; s[2]='s'; s[3]='t';\ncout << s;  // Comportament nedefinit!",
+      "correct": "char s[5];\ns[0]='T'; s[1]='e'; s[2]='s'; s[3]='t'; s[4]='\\0';\ncout << s;",
+      "explanation": "Șirurile trebuie să se termine cu '\\0'. Fără el, funcțiile de șiruri citesc până găsesc un '\\0' aleatoriu în memorie."
+    }
+  ],
+  "summary": "Șirurile în C++ (char[]) sunt vectori de caractere terminate cu '\\0'. Folosește strlen() pentru lungime, strcat() pentru concatenare, strcpy() pentru copiere și strcmp() pentru comparare. Ai grijă la dimensiunea bufferului!",
+  "nextLessonId": "verificare-palindrom"
+}

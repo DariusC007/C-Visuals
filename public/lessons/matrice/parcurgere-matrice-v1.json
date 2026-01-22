@@ -1,0 +1,554 @@
+{
+  "id": "parcurgere-matrice",
+  "title": "Parcurgerea unei Matrice",
+  "version": 1,
+  "category": "matrice",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să parcurgi o matrice linie cu linie",
+    "Să calculezi suma elementelor unei matrice",
+    "Să afișezi o matrice frumos formatată"
+  ],
+  "prerequisites": ["declarare-matrice", "parcurgere-for"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int mat[3][3] = {\n        {1, 2, 3},\n        {4, 5, 6},\n        {7, 8, 9}\n    };\n    int n = 3, m = 3;\n    int suma = 0;\n    \n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            cout << mat[i][j] << \" \";\n            suma = suma + mat[i][j];\n        }\n        cout << endl;\n    }\n    \n    cout << \"Suma elementelor: \" << suma << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm o matrice pătratică 3×3 cu valorile de la 1 la 9.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 10,
+      "explanation": "n = 3 linii, m = 3 coloane. Inițializăm suma cu 0.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x102C"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 13,
+      "explanation": "LINIA 0: i = 0. Bucla exterioară parcurge liniile.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 14,
+      "explanation": "Bucla interioară parcurge coloanele liniei curente. j = 0, 1, 2.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 15,
+      "explanation": "Afișăm mat[0][0]=1. Procesăm linia 0: elementele 1, 2, 3.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "1 "
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 16,
+      "explanation": "Adăugăm la sumă: suma = 0 + 1 = 1. Continuăm cu j=1, j=2...",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 1,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 15,
+      "explanation": "Procesăm restul liniei 0: mat[0][1]=2, mat[0][2]=3. Suma devine 1+2+3=6.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "2 3 "
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 18,
+      "explanation": "Am terminat linia 0. Afișăm endl pentru a trece la linia următoare în output.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 3,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 13,
+      "explanation": "LINIA 1: i = 1. Procesăm elementele 4, 5, 6.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 16,
+      "explanation": "Procesăm linia 1: suma = 6 + 4 + 5 + 6 = 21.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 21,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 6
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        }
+      ],
+      "output": "4 5 6 "
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 13,
+      "explanation": "LINIA 2: i = 2. Procesăm elementele 7, 8, 9.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 21,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 16,
+      "explanation": "Procesăm linia 2: suma = 21 + 7 + 8 + 9 = 45. Aceasta este suma totală!",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 45,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 21
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        }
+      ],
+      "output": "7 8 9 "
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 21,
+      "explanation": "Afișăm suma totală: 1+2+3+4+5+6+7+8+9 = 45.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x1024"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "suma",
+          "value": 45,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true
+        }
+      ],
+      "output": "Suma elementelor: 45"
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 23,
+      "explanation": "Programul se termină. Ai învățat să parcurgi o matrice cu două bucle for imbricate!",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 45,
+          "type": "int",
+          "address": "0x102C"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Folosirea aceleiași variabile pentru ambele bucle",
+      "wrong": "for (int i = 0; i < n; i++)\n    for (int i = 0; i < m; i++)  // GREȘIT: i deja există!",
+      "correct": "for (int i = 0; i < n; i++)\n    for (int j = 0; j < m; j++)",
+      "explanation": "Buclele imbricate trebuie să folosească variabile diferite (de obicei i pentru linii, j pentru coloane)."
+    },
+    {
+      "description": "Inversarea limitelor buclelor",
+      "wrong": "for (int i = 0; i < m; i++)      // m e pentru coloane!\n    for (int j = 0; j < n; j++)",
+      "correct": "for (int i = 0; i < n; i++)      // n = linii\n    for (int j = 0; j < m; j++)   // m = coloane",
+      "explanation": "Bucla exterioară (i) parcurge liniile (de la 0 la n-1), iar cea interioară (j) parcurge coloanele (de la 0 la m-1)."
+    },
+    {
+      "description": "Uitarea endl-ului între linii",
+      "wrong": "for (int i = 0; i < n; i++)\n    for (int j = 0; j < m; j++)\n        cout << mat[i][j] << \" \";",
+      "correct": "for (int i = 0; i < n; i++) {\n    for (int j = 0; j < m; j++)\n        cout << mat[i][j] << \" \";\n    cout << endl;\n}",
+      "explanation": "Pentru a afișa matricea ca un tabel, trebuie să treci pe linie nouă după fiecare rând."
+    }
+  ],
+  "summary": "Parcurgerea unei matrice necesită două bucle for imbricate: bucla exterioară pentru linii (i) și cea interioară pentru coloane (j). Pattern-ul standard este: for i, for j, procesează mat[i][j]. Nu uita de endl între linii pentru afișare frumoasă!",
+  "nextLessonId": null
+}

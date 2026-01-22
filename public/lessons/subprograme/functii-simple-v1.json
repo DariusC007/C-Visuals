@@ -1,0 +1,355 @@
+{
+  "id": "functii-simple",
+  "title": "Funcții Simple în C++",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să înțelegi structura unei funcții în C++",
+    "Să declari și să apelezi funcții",
+    "Să returnezi valori din funcții"
+  ],
+  "prerequisites": ["tipuri-de-date", "if-else"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint patrat(int x) {\n    return x * x;\n}\n\nint maxim(int a, int b) {\n    if (a > b) {\n        return a;\n    } else {\n        return b;\n    }\n}\n\nint main() {\n    int n = 5;\n    int p = patrat(n);\n    cout << \"Patratul lui \" << n << \" este \" << p << endl;\n    \n    int max = maxim(7, 3);\n    cout << \"Maximul dintre 7 si 3 este \" << max << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "Definim funcția 'patrat' care primește un parametru 'x' de tip int și returnează un int. Aceasta este DECLARAȚIA funcției.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 5,
+      "explanation": "Corpul funcției: returnează x * x. Cuvântul 'return' trimite rezultatul înapoi la locul de apel.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "Definim funcția 'maxim' care primește doi parametri (a și b) și returnează cel mai mare dintre ei.",
+      "memory": []
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 16,
+      "explanation": "Începe main(). Declarăm n = 5.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 17,
+      "explanation": "APELĂM funcția patrat(n), adică patrat(5). Programul 'sare' la funcția patrat.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 4,
+      "explanation": "INTRĂM în funcția patrat. Parametrul x primește valoarea 5 (copiată din n).",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 5,
+      "explanation": "Calculăm x * x = 5 * 5 = 25 și returnăm această valoare. Funcția se termină.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 17,
+      "explanation": "Ne întoarcem în main(). Rezultatul 25 este atribuit variabilei p. Variabila x din funcție nu mai există!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 18,
+      "explanation": "Afișăm rezultatul: 'Patratul lui 5 este 25'.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Patratul lui 5 este 25"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 20,
+      "explanation": "APELĂM funcția maxim(7, 3). Programul sare la funcția maxim.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 8,
+      "explanation": "INTRĂM în funcția maxim. Parametrii a = 7 și b = 3.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a",
+          "value": 7,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 3,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 9,
+      "explanation": "Verificăm: a > b? 7 > 3? ADEVĂRAT!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a",
+          "value": 7,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 3,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 10,
+      "explanation": "Returnăm a = 7. Funcția se termină.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a",
+          "value": 7,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "b",
+          "value": 3,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 20,
+      "explanation": "Ne întoarcem în main(). Rezultatul 7 este atribuit variabilei max.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "max",
+          "value": 7,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 21,
+      "explanation": "Afișăm rezultatul: 'Maximul dintre 7 si 3 este 7'.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "max",
+          "value": 7,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ],
+      "output": "Maximul dintre 7 si 3 este 7"
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 23,
+      "explanation": "Programul se termină cu succes. Ai învățat să creezi și să apelezi funcții!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "p",
+          "value": 25,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "max",
+          "value": 7,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea cuvântului return",
+      "wrong": "int patrat(int x) {\n    x * x;  // Lipsește return!\n}",
+      "correct": "int patrat(int x) {\n    return x * x;\n}",
+      "explanation": "Fără return, funcția nu întoarce nicio valoare (comportament nedefinit). Rezultatul nu ajunge la apelant."
+    },
+    {
+      "description": "Tipul returnat nu corespunde",
+      "wrong": "int impartire(int a, int b) {\n    return a / (float)b;  // Returnează float, nu int!",
+      "correct": "float impartire(int a, int b) {\n    return a / (float)b;\n}",
+      "explanation": "Tipul valorii returnate trebuie să corespundă cu tipul declarat al funcției."
+    },
+    {
+      "description": "Apelarea funcției fără paranteze",
+      "wrong": "int p = patrat;  // EROARE!",
+      "correct": "int p = patrat(5);",
+      "explanation": "Pentru a apela o funcție, trebuie să folosești paranteze, chiar dacă nu are parametri: functie()."
+    }
+  ],
+  "summary": "În această lecție ai învățat să definești funcții cu parametri și valoare de return. Funcțiile permit reutilizarea codului și fac programele mai organizate. Reține: parametrii sunt copii ale argumentelor, iar return trimite rezultatul înapoi.",
+  "nextLessonId": "parametri-referinta"
+}

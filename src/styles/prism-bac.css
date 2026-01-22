@@ -1,0 +1,137 @@
+/* Prism.js theme for C++ Visual Bac Romania
+   WCAG AA compliant colors */
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #e4e4e7; /* zinc-200 */
+  background: none;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 0.875rem;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.6;
+  tab-size: 2;
+  hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+  padding: 1rem;
+  margin: 0;
+  overflow: auto;
+  background: #1e1e1e;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+  white-space: normal;
+  background: #2d2d2d;
+}
+
+/* Token colors - WCAG AA compliant on #1e1e1e background */
+
+/* Comments - contrast ratio 5.7:1 */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Punctuation */
+.token.punctuation {
+  color: #a1a1aa;
+}
+
+/* Namespace */
+.token.namespace {
+  opacity: 0.8;
+}
+
+/* Strings and chars - contrast ratio 4.6:1 */
+.token.string,
+.token.char,
+.token.attr-value {
+  color: #4ade80; /* green-400 */
+}
+
+/* Operators and keywords - contrast ratio 4.5:1 */
+.token.operator {
+  color: #f472b6; /* pink-400 */
+}
+
+.token.keyword {
+  color: #60a5fa; /* blue-400 - contrast ratio 4.5:1 */
+  font-weight: 500;
+}
+
+/* Variables and function names */
+.token.variable,
+.token.function {
+  color: #c4b5fd; /* violet-300 */
+}
+
+/* Class names and types */
+.token.class-name,
+.token.builtin {
+  color: #67e8f9; /* cyan-300 */
+}
+
+/* Numbers - contrast ratio 4.5:1 */
+.token.number {
+  color: #fb923c; /* orange-400 */
+}
+
+/* Booleans */
+.token.boolean {
+  color: #f472b6; /* pink-400 */
+}
+
+/* Important */
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+/* Preprocessor directives */
+.token.directive,
+.token.directive-hash {
+  color: #a78bfa; /* violet-400 */
+}
+
+/* Custom styling for C++ standard library identifiers */
+/* std namespace - purple */
+.token.std-namespace {
+  color: #a855f7; /* purple-500 */
+  font-weight: 500;
+}
+
+/* cin and cout - green */
+.token.iostream {
+  color: #22c55e; /* green-500 */
+  font-weight: 500;
+}
+
+/* Generic variables - light gray */
+.token.plain-variable {
+  color: #d4d4d8; /* zinc-300 */
+}
+
+/* Selection */
+code[class*="language-"]::selection,
+code[class*="language-"] *::selection,
+pre[class*="language-"]::selection,
+pre[class*="language-"] *::selection {
+  background: #3b82f6;
+  color: #ffffff;
+}

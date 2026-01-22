@@ -1,0 +1,160 @@
+{
+  "id": "switch-case",
+  "title": "Structura Switch-Case",
+  "version": 1,
+  "category": "structuri-decizionale",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi când să folosești switch în loc de if-else",
+    "Să folosești corect break în fiecare caz",
+    "Să folosești case-ul default"
+  ],
+  "prerequisites": ["if-else"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int zi = 3;\n    \n    switch (zi) {\n        case 1:\n            cout << \"Luni\" << endl;\n            break;\n        case 2:\n            cout << \"Marti\" << endl;\n            break;\n        case 3:\n            cout << \"Miercuri\" << endl;\n            break;\n        case 4:\n            cout << \"Joi\" << endl;\n            break;\n        case 5:\n            cout << \"Vineri\" << endl;\n            break;\n        default:\n            cout << \"Weekend\" << endl;\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 1,
+      "explanation": "Includem biblioteca iostream pentru operații de intrare/ieșire.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 4,
+      "explanation": "Începutul funcției main() - punctul de intrare al programului.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 5,
+      "explanation": "Declarăm variabila 'zi' de tip int și o inițializăm cu valoarea 3 (reprezentând ziua 3 a săptămânii).",
+      "memory": [
+        {
+          "name": "zi",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 7,
+      "explanation": "Începem structura switch. Valoarea variabilei 'zi' (care este 3) va fi comparată cu fiecare case.",
+      "memory": [
+        {
+          "name": "zi",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 8,
+      "explanation": "Verificăm: zi == 1? 3 == 1 este FALS. Trecem la următorul case.",
+      "memory": [
+        {
+          "name": "zi",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "Verificăm: zi == 2? 3 == 2 este FALS. Trecem la următorul case.",
+      "memory": [
+        {
+          "name": "zi",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 14,
+      "explanation": "Verificăm: zi == 3? 3 == 3 este ADEVĂRAT! Executăm instrucțiunile din acest case.",
+      "memory": [
+        {
+          "name": "zi",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 15,
+      "explanation": "Afișăm 'Miercuri' deoarece zi == 3.",
+      "memory": [
+        {
+          "name": "zi",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Miercuri"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 16,
+      "explanation": "Instrucțiunea 'break' oprește execuția switch-ului și sare la sfârșitul structurii. Fără break, s-ar executa și case-urile următoare!",
+      "memory": [
+        {
+          "name": "zi",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 27,
+      "explanation": "Programul se termină cu succes. Switch-ul a găsit case-ul potrivit (3) și a afișat 'Miercuri'.",
+      "memory": [
+        {
+          "name": "zi",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea instrucțiunii break",
+      "wrong": "case 1:\n    cout << \"Unu\";\n    // lipsește break!\ncase 2:\n    cout << \"Doi\";",
+      "correct": "case 1:\n    cout << \"Unu\";\n    break;\ncase 2:\n    cout << \"Doi\";\n    break;",
+      "explanation": "Fără break, execuția 'cade' în case-ul următor (fall-through). Dacă zi=1, s-ar afișa 'UnuDoi'!"
+    },
+    {
+      "description": "Folosirea variabilelor în case",
+      "wrong": "int x = 5;\nswitch (n) {\n    case x:  // EROARE!",
+      "correct": "switch (n) {\n    case 5:  // Corect: constantă",
+      "explanation": "Valorile din case trebuie să fie constante cunoscute la compilare, nu variabile."
+    },
+    {
+      "description": "Folosirea switch cu string-uri în C++ standard",
+      "wrong": "switch (nume) {  // EROARE cu string!",
+      "correct": "if (nume == \"Ion\") { ... }",
+      "explanation": "În C++ standard, switch funcționează doar cu tipuri integrale (int, char, enum). Pentru string-uri, folosește if-else."
+    }
+  ],
+  "summary": "În această lecție ai învățat structura switch-case care permite selectarea unui bloc de cod din mai multe opțiuni bazate pe valoarea unei variabile. Este utilă când ai multe valori posibile de verificat. Nu uita de break după fiecare case!",
+  "nextLessonId": null
+}

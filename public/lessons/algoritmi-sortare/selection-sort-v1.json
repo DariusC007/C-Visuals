@@ -1,0 +1,674 @@
+{
+  "id": "selection-sort",
+  "title": "Sortare prin Selecție (Selection Sort)",
+  "version": 1,
+  "category": "algoritmi-sortare",
+  "difficulty": "mediu",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Să înțelegi algoritmul de sortare prin selecție",
+    "Să identifici minimul dintr-o porțiune a vectorului",
+    "Să interschimbi elemente în vector"
+  ],
+  "prerequisites": ["parcurgere-vector", "parcurgere-for"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[5] = {64, 25, 12, 22, 11};\n    int n = 5;\n    \n    for (int i = 0; i < n - 1; i++) {\n        int pozMin = i;\n        for (int j = i + 1; j < n; j++) {\n            if (v[j] < v[pozMin]) {\n                pozMin = j;\n            }\n        }\n        int aux = v[i];\n        v[i] = v[pozMin];\n        v[pozMin] = aux;\n    }\n    \n    cout << \"Vector sortat: \";\n    for (int i = 0; i < n; i++) {\n        cout << v[i] << \" \";\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm vectorul v cu 5 elemente neordonate: {64, 25, 12, 22, 11}. Scopul este să le sortăm crescător.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "n = 5, numărul de elemente din vector.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "PASUL 1: i = 0. Căutăm minimul din v[0..4] pentru a-l pune pe poziția 0.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Inițializăm pozMin = 0. Presupunem că minimul este pe poziția i (adică v[0] = 64).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "Parcurgem restul vectorului (j de la 1 la 4) pentru a găsi minimul real.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "j=1: v[1]=25 < v[0]=64? DA! Actualizăm pozMin = 1.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 11,
+      "explanation": "j=2: v[2]=12 < v[1]=25? DA! Actualizăm pozMin = 2.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true,
+          "previousValue": 1
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "j=3: v[3]=22 < v[2]=12? NU. pozMin rămâne 2.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "j",
+          "value": 3,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 11,
+      "explanation": "j=4: v[4]=11 < v[2]=12? DA! Actualizăm pozMin = 4. Am găsit minimul real!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 4,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true,
+          "previousValue": 2
+        },
+        {
+          "name": "j",
+          "value": 4,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 15,
+      "explanation": "INTERSCHIMBARE: Punem minimul (11) pe poziția 0. Salvăm v[0]=64 în aux.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [64, 25, 12, 22, 11],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 4],
+          "swap": {"from": 0, "to": 4}
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 4,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "aux",
+          "value": 64,
+          "type": "int",
+          "address": "0x1024"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 17,
+      "explanation": "După interschimbare: 11 este acum pe poziția 0, iar 64 este pe poziția 4.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 25, 12, 22, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 4,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 8,
+      "explanation": "PASUL 2: i = 1. Căutăm minimul din v[1..4] pentru a-l pune pe poziția 1. v[0]=11 este deja sortat!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 25, 12, 22, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 11,
+      "explanation": "Găsim minimul din v[1..4]: comparăm 25, 12, 22, 64. Minimul este 12 pe poziția 2.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 25, 12, 22, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 17,
+      "explanation": "Interschimbăm v[1]=25 cu v[2]=12. Acum v[0..1] sunt sortate.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 12, 25, 22, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2],
+          "swap": {"from": 1, "to": 2}
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 8,
+      "explanation": "PASUL 3: i = 2. Căutăm minimul din v[2..4].",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 12, 25, 22, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 11,
+      "explanation": "Găsim minimul din v[2..4]: comparăm 25, 22, 64. Minimul este 22 pe poziția 3.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 12, 25, 22, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 17,
+      "explanation": "Interschimbăm v[2]=25 cu v[3]=22.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 12, 22, 25, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3],
+          "swap": {"from": 2, "to": 3}
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 8,
+      "explanation": "PASUL 4: i = 3. Căutăm minimul din v[3..4]. Comparăm doar 25 și 64.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 12, 22, 25, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3, 4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 11,
+      "explanation": "25 < 64, deci minimul este deja pe poziția 3. Nu e nevoie de interschimbare (sau interschimbăm cu el însuși).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 12, 22, 25, 64],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "pozMin",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 20,
+      "explanation": "Sortarea este completă! Vectorul este acum ordonat crescător: {11, 12, 22, 25, 64}.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [11, 12, 22, 25, 64],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Vector sortat: 11 12 22 25 64"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Interschimbare fără variabilă auxiliară",
+      "wrong": "v[i] = v[pozMin];\nv[pozMin] = v[i];  // GREȘIT!",
+      "correct": "int aux = v[i];\nv[i] = v[pozMin];\nv[pozMin] = aux;",
+      "explanation": "Fără variabila auxiliară, pierzi valoarea originală a lui v[i]. Prima linie o suprascrie!"
+    },
+    {
+      "description": "Bucla exterioară merge până la n",
+      "wrong": "for (int i = 0; i < n; i++)  // Inutil la ultima iterație",
+      "correct": "for (int i = 0; i < n - 1; i++)",
+      "explanation": "Ultimul element se sortează automat când restul sunt sortate. Bucla până la n-1 este suficientă și mai eficientă."
+    },
+    {
+      "description": "Bucla interioară pornește de la 0",
+      "wrong": "for (int j = 0; j < n; j++)  // Recaută în zona deja sortată",
+      "correct": "for (int j = i + 1; j < n; j++)",
+      "explanation": "Elementele de la 0 la i-1 sunt deja sortate. Căutăm minimul doar în porțiunea nesortată: de la i+1 la n-1."
+    }
+  ],
+  "summary": "Selection Sort funcționează astfel: la fiecare pas, găsește minimul din porțiunea nesortată și îl pune la începutul acelei porțiuni. Repetă până când tot vectorul este sortat. Complexitate: O(n²).",
+  "nextLessonId": null
+}

@@ -1,0 +1,628 @@
+{
+  "id": "bubble-sort",
+  "title": "Sortare prin Metoda Bulelor (Bubble Sort)",
+  "version": 1,
+  "category": "algoritmi-sortare",
+  "difficulty": "mediu",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Să înțelegi principiul sortării prin metoda bulelor",
+    "Să urmărești pas cu pas interschimbările între elemente vecine",
+    "Să identifici când un tablou este sortat"
+  ],
+  "prerequisites": ["declarare-tablouri", "parcurgere-for"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[5] = {5, 2, 8, 1, 9};\n    int n = 5;\n    \n    for (int i = 0; i < n-1; i++) {\n        for (int j = 0; j < n-i-1; j++) {\n            if (a[j] > a[j+1]) {\n                int temp = a[j];\n                a[j] = a[j+1];\n                a[j+1] = temp;\n            }\n        }\n    }\n    \n    for (int i = 0; i < n; i++) {\n        cout << a[i] << \" \";\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm și inițializăm tabloul 'a' cu 5 elemente: {5, 2, 8, 1, 9}. Acesta este tabloul pe care îl vom sorta crescător.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [5, 2, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "Declarăm n = 5, reprezentând numărul de elemente din tablou.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [5, 2, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "Începem bucla exterioară cu i=0. Aceasta controlează numărul de treceri prin tablou. Vom face n-1=4 treceri.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [5, 2, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Începem bucla interioară cu j=0. Vom compara elementele vecine a[j] și a[j+1]. La prima trecere, comparăm până la j < 4.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [5, 2, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "pointers": [{"index": 0, "label": "j"}, {"index": 1, "label": "j+1"}]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "Comparăm a[0]=5 cu a[1]=2. Este 5 > 2? DA! Trebuie să le interschimbăm.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [5, 2, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "Salvăm a[j]=5 în variabila temporară temp. Aceasta ne permite să nu pierdem valoarea în timpul interschimbării.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [5, 2, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "temp",
+          "value": 5,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 12,
+      "explanation": "Mutăm a[j+1]=2 în poziția a[j]. Acum a[0]=2.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 2, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0],
+          "swap": {"from": 1, "to": 0}
+        },
+        {
+          "name": "temp",
+          "value": 5,
+          "type": "int",
+          "address": "0x1020"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 13,
+      "explanation": "Mutăm temp=5 în poziția a[j+1]. Acum a[1]=5. Interschimbarea e completă: {2, 5, 8, 1, 9}",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1],
+          "swap": {"from": 0, "to": 1}
+        },
+        {
+          "name": "temp",
+          "value": 5,
+          "type": "int",
+          "address": "0x1020"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 9,
+      "explanation": "Incrementăm j la 1. Acum comparăm a[1]=5 cu a[2]=8.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "pointers": [{"index": 1, "label": "j"}, {"index": 2, "label": "j+1"}]
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true,
+          "previousValue": 0
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 10,
+      "explanation": "Comparăm a[1]=5 cu a[2]=8. Este 5 > 8? NU! Nu interschimbăm, continuăm.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2]
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 9,
+      "explanation": "Incrementăm j la 2. Comparăm a[2]=8 cu a[3]=1.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "pointers": [{"index": 2, "label": "j"}, {"index": 3, "label": "j+1"}]
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true,
+          "previousValue": 1
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 10,
+      "explanation": "Comparăm a[2]=8 cu a[3]=1. Este 8 > 1? DA! Interschimbăm.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 8, 1, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3]
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 13,
+      "explanation": "După interschimbare: {2, 5, 1, 8, 9}. Observă cum 8 'urcă' spre dreapta ca o bulă!",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 1, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3],
+          "swap": {"from": 2, "to": 3}
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 9,
+      "explanation": "j=3. Comparăm a[3]=8 cu a[4]=9.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 1, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "pointers": [{"index": 3, "label": "j"}, {"index": 4, "label": "j+1"}]
+        },
+        {
+          "name": "j",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true,
+          "previousValue": 2
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 10,
+      "explanation": "Comparăm a[3]=8 cu a[4]=9. Este 8 > 9? NU! Trecerea 1 completă. Cel mai mare element (9) e acum pe ultima poziție.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 1, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 8,
+      "explanation": "i=1, a doua trecere. Acum comparăm doar până la j < 3 (ultimele i+1 elemente sunt deja sortate).",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 1, 8, 9],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true,
+          "previousValue": 0
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 9,
+      "explanation": "j=0. Comparăm a[0]=2 cu a[1]=5. 2 < 5, nu interschimbăm.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 1, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "pointers": [{"index": 0, "label": "j"}, {"index": 1, "label": "j+1"}]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 10,
+      "explanation": "j=1. Comparăm a[1]=5 cu a[2]=1. 5 > 1? DA! Interschimbăm.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 5, 1, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2]
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 13,
+      "explanation": "După interschimbare: {2, 1, 5, 8, 9}",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 1, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2],
+          "swap": {"from": 1, "to": 2}
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 10,
+      "explanation": "j=2. Comparăm a[2]=5 cu a[3]=8. 5 < 8, nu interschimbăm. Trecerea 2 completă.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 1, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3, 4]
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 8,
+      "explanation": "i=2, a treia trecere. Comparăm doar primele 2 perechi.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 1, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true,
+          "previousValue": 1
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 10,
+      "explanation": "j=0. Comparăm a[0]=2 cu a[1]=1. 2 > 1? DA! Interschimbăm.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [2, 1, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 13,
+      "explanation": "După interschimbare: {1, 2, 5, 8, 9}. Tabloul este acum sortat!",
+      "memory": [
+        {
+          "name": "a",
+          "value": [1, 2, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1],
+          "swap": {"from": 0, "to": 1}
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 10,
+      "explanation": "j=1. Comparăm a[1]=2 cu a[2]=5. 2 < 5, nu interschimbăm. Trecerea 3 completă.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [1, 2, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ]
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 8,
+      "explanation": "i=3, ultima trecere. Verificăm doar prima pereche.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [1, 2, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true,
+          "previousValue": 2
+        }
+      ]
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 10,
+      "explanation": "j=0. Comparăm a[0]=1 cu a[1]=2. 1 < 2, nu interschimbăm. Sortarea e completă!",
+      "memory": [
+        {
+          "name": "a",
+          "value": [1, 2, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-27",
+      "lineNumber": 18,
+      "explanation": "Afișăm tabloul sortat crescător: 1 2 5 8 9",
+      "memory": [
+        {
+          "name": "a",
+          "value": [1, 2, 5, 8, 9],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "1 2 5 8 9 "
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Greșirea limitei buclei interioare",
+      "wrong": "for (int j = 0; j < n; j++)",
+      "correct": "for (int j = 0; j < n-i-1; j++)",
+      "explanation": "Fără -i-1, comparăm și elementele deja sortate (ineficient) sau ieșim din tablou când j+1 >= n."
+    },
+    {
+      "description": "Interschimbarea fără variabilă temporară",
+      "wrong": "a[j] = a[j+1]; a[j+1] = a[j];",
+      "correct": "int temp = a[j]; a[j] = a[j+1]; a[j+1] = temp;",
+      "explanation": "Fără temp, pierdem valoarea originală a lui a[j] când o suprascriem."
+    },
+    {
+      "description": "Compararea elementelor non-adiacente",
+      "wrong": "if (a[i] > a[j])",
+      "correct": "if (a[j] > a[j+1])",
+      "explanation": "Bubble Sort compară doar elemente VECINE (adiacente). Compararea cu indici diferiți nu este Bubble Sort."
+    }
+  ],
+  "summary": "Bubble Sort compară și interschimbă elemente vecine. După fiecare trecere, cel mai mare element 'urcă' la poziția corectă ca o bulă de aer în apă. Complexitatea este O(n²), dar algoritmul este simplu de înțeles și implementat.",
+  "nextLessonId": "selection-sort"
+}

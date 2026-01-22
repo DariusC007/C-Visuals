@@ -1,0 +1,331 @@
+{
+  "id": "parametri-referinta",
+  "title": "Parametri prin Referință",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să înțelegi diferența dintre transmiterea prin valoare și prin referință",
+    "Să folosești parametrii prin referință pentru a modifica variabile",
+    "Să creezi funcții de interschimbare"
+  ],
+  "prerequisites": ["functii-simple"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nvoid schimba(int &a, int &b) {\n    int aux = a;\n    a = b;\n    b = aux;\n}\n\nvoid incrementeaza(int &x) {\n    x = x + 1;\n}\n\nint main() {\n    int m = 10, n = 20;\n    cout << \"Inainte: m=\" << m << \", n=\" << n << endl;\n    \n    schimba(m, n);\n    cout << \"Dupa schimba: m=\" << m << \", n=\" << n << endl;\n    \n    incrementeaza(m);\n    cout << \"Dupa incrementare: m=\" << m << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "Definim funcția 'schimba' cu parametri prin REFERINȚĂ (observă &). Modificările asupra a și b vor afecta variabilele originale!",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 10,
+      "explanation": "Funcția 'incrementeaza' primește x prin referință și îl mărește cu 1. Modificarea se va reflecta în variabila originală.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 14,
+      "explanation": "În main(), declarăm m = 10 și n = 20.",
+      "memory": [
+        {
+          "name": "m",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 20,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 15,
+      "explanation": "Afișăm valorile inițiale: m=10, n=20.",
+      "memory": [
+        {
+          "name": "m",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 20,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Inainte: m=10, n=20"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 17,
+      "explanation": "APELĂM schimba(m, n). Deoarece parametrii sunt prin referință, a și b sunt ALIAS-uri pentru m și n!",
+      "memory": [
+        {
+          "name": "m",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "n",
+          "value": 20,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 4,
+      "explanation": "INTRĂM în funcția schimba. a este o referință la m (adresa 0x1000), b este o referință la n (adresa 0x1004).",
+      "memory": [
+        {
+          "name": "m (a)",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "n (b)",
+          "value": 20,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 5,
+      "explanation": "Salvăm valoarea lui a (adică m) în aux: aux = 10.",
+      "memory": [
+        {
+          "name": "m (a)",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "n (b)",
+          "value": 20,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "aux",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 6,
+      "explanation": "a = b, adică m = 20. Modificăm DIRECT variabila m din main!",
+      "memory": [
+        {
+          "name": "m (a)",
+          "value": 20,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true,
+          "previousValue": 10
+        },
+        {
+          "name": "n (b)",
+          "value": 20,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "aux",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 7,
+      "explanation": "b = aux, adică n = 10. Acum m=20 și n=10 - valorile s-au schimbat!",
+      "memory": [
+        {
+          "name": "m (a)",
+          "value": 20,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "n (b)",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true,
+          "previousValue": 20
+        },
+        {
+          "name": "aux",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 18,
+      "explanation": "Ne întoarcem în main(). Variabilele m și n sunt schimbate! Funcția a modificat variabilele originale.",
+      "memory": [
+        {
+          "name": "m",
+          "value": 20,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Dupa schimba: m=20, n=10"
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 20,
+      "explanation": "APELĂM incrementeaza(m). x va fi o referință la m.",
+      "memory": [
+        {
+          "name": "m",
+          "value": 20,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 10,
+      "explanation": "INTRĂM în funcția incrementeaza. x este o referință la m.",
+      "memory": [
+        {
+          "name": "m (x)",
+          "value": 20,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 11,
+      "explanation": "x = x + 1, adică m = 20 + 1 = 21. Modificăm direct m!",
+      "memory": [
+        {
+          "name": "m (x)",
+          "value": 21,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true,
+          "previousValue": 20
+        },
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 21,
+      "explanation": "Afișăm rezultatul: m a fost incrementat la 21.",
+      "memory": [
+        {
+          "name": "m",
+          "value": 21,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Dupa incrementare: m=21"
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 23,
+      "explanation": "Programul se termină. Ai văzut cum parametrii prin referință permit funcțiilor să modifice variabilele originale!",
+      "memory": [
+        {
+          "name": "m",
+          "value": 21,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea & la parametri",
+      "wrong": "void schimba(int a, int b) {  // Fără &\n    int aux = a; a = b; b = aux;\n}",
+      "correct": "void schimba(int &a, int &b) {\n    int aux = a; a = b; b = aux;\n}",
+      "explanation": "Fără &, parametrii sunt COPII. Modificările se fac pe copii și nu afectează variabilele originale."
+    },
+    {
+      "description": "Apelarea cu valori literale",
+      "wrong": "incrementeaza(5);  // EROARE: 5 nu e variabilă!",
+      "correct": "int x = 5;\nincrementeaza(x);",
+      "explanation": "Parametrii prin referință necesită variabile (lvalue). Nu poți transmite constante sau expresii."
+    },
+    {
+      "description": "Confuzie între & în declarație și în expresii",
+      "wrong": "// & în declarație = referință\nvoid f(int &x);\n// & în expresie = adresa\nint *p = &x;",
+      "correct": "// Sunt lucruri diferite!\nvoid f(int &x);  // x este referință\nint *p = &x;     // &x este adresa lui x",
+      "explanation": "& are două semnificații: în declarații creează referințe, în expresii obține adresa."
+    }
+  ],
+  "summary": "Parametrii prin referință (&) permit funcțiilor să modifice variabilele originale, nu doar copii ale lor. Sunt esențiali pentru funcții de interschimbare și când vrei ca modificările să persiste după apelul funcției.",
+  "nextLessonId": null
+}

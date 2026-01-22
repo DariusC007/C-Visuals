@@ -1,0 +1,213 @@
+{
+  "id": "declarare-vector",
+  "title": "Declararea și Inițializarea Vectorilor",
+  "version": 1,
+  "category": "tablouri",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să declari corect un vector (tablou unidimensional)",
+    "Să inițializezi un vector cu valori",
+    "Să accesezi elementele unui vector prin index"
+  ],
+  "prerequisites": ["tipuri-de-date"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[5] = {10, 20, 30, 40, 50};\n    int n = 5;\n    \n    cout << \"Primul element: v[0] = \" << v[0] << endl;\n    cout << \"Al treilea element: v[2] = \" << v[2] << endl;\n    cout << \"Ultimul element: v[4] = \" << v[4] << endl;\n    \n    v[2] = 35;\n    cout << \"Dupa modificare: v[2] = \" << v[2] << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 1,
+      "explanation": "Includem biblioteca iostream pentru operații de intrare/ieșire.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 4,
+      "explanation": "Începutul funcției main().",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 5,
+      "explanation": "Declarăm un vector 'v' de 5 elemente întregi și îl inițializăm cu valorile {10, 20, 30, 40, 50}. ATENȚIE: Indexarea începe de la 0!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "pointers": [
+            {"index": 0, "label": "[0]"},
+            {"index": 1, "label": "[1]"},
+            {"index": 2, "label": "[2]"},
+            {"index": 3, "label": "[3]"},
+            {"index": 4, "label": "[4]"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 6,
+      "explanation": "Declarăm n = 5 pentru a reține numărul de elemente din vector. Este o bună practică să păstrăm dimensiunea într-o variabilă.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 8,
+      "explanation": "Accesăm primul element cu v[0]. În C++, vectorii sunt indexați de la 0, nu de la 1! v[0] = 10",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Primul element: v[0] = 10"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 9,
+      "explanation": "Accesăm al treilea element cu v[2]. Al treilea element are indexul 2 (0, 1, 2). v[2] = 30",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Al treilea element: v[2] = 30"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 10,
+      "explanation": "Accesăm ultimul element cu v[4]. Pentru un vector de n elemente, ultimul index este n-1. v[4] = 50",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Ultimul element: v[4] = 50"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 12,
+      "explanation": "Modificăm elementul de pe poziția 2: v[2] = 35. Vectorii sunt mutabili - putem schimba orice element.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 35, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 13,
+      "explanation": "Afișăm noua valoare a elementului v[2] care acum este 35.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 35, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Dupa modificare: v[2] = 35"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 15,
+      "explanation": "Programul se termină cu succes. Ai învățat să declari, inițializezi și accesezi elementele unui vector!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 35, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Indexare de la 1 în loc de 0",
+      "wrong": "cout << v[1];  // Al doilea element, nu primul!",
+      "correct": "cout << v[0];  // Primul element",
+      "explanation": "În C++, vectorii sunt indexați de la 0. v[1] este de fapt al doilea element, nu primul."
+    },
+    {
+      "description": "Depășirea limitelor vectorului",
+      "wrong": "int v[5];\ncout << v[5];  // EROARE: index invalid!",
+      "correct": "int v[5];\ncout << v[4];  // Ultimul element valid",
+      "explanation": "Pentru un vector de n elemente, indicii valizi sunt de la 0 la n-1. Accesarea v[n] cauzează comportament nedefinit."
+    },
+    {
+      "description": "Declararea fără dimensiune fixă",
+      "wrong": "int v[];  // EROARE în C++!",
+      "correct": "int v[10];  // Sau cu inițializare: int v[] = {1,2,3};",
+      "explanation": "În C++, dimensiunea vectorului trebuie să fie cunoscută la compilare sau dedusă din lista de inițializare."
+    }
+  ],
+  "summary": "În această lecție ai învățat să declari vectori (tablouri unidimensionale) în C++, să îi inițializezi cu valori și să accesezi elementele prin index. Reține că indexarea începe de la 0 și ultimul index valid este n-1!",
+  "nextLessonId": "parcurgere-vector"
+}

@@ -1,0 +1,223 @@
+{
+  "id": "declarare-matrice",
+  "title": "Declararea și Inițializarea Matricelor",
+  "version": 1,
+  "category": "matrice",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să declari corect o matrice (tablou bidimensional)",
+    "Să inițializezi o matrice cu valori",
+    "Să accesezi elementele unei matrice prin indici [i][j]"
+  ],
+  "prerequisites": ["declarare-vector"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int mat[3][4] = {\n        {1, 2, 3, 4},\n        {5, 6, 7, 8},\n        {9, 10, 11, 12}\n    };\n    int linii = 3, coloane = 4;\n    \n    cout << \"Element mat[0][0] = \" << mat[0][0] << endl;\n    cout << \"Element mat[1][2] = \" << mat[1][2] << endl;\n    cout << \"Element mat[2][3] = \" << mat[2][3] << endl;\n    \n    mat[1][1] = 100;\n    cout << \"Dupa modificare mat[1][1] = \" << mat[1][1] << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm o matrice 'mat' cu 3 linii și 4 coloane. O matrice este un tablou de tablouri - practic un tabel cu rânduri și coloane.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 10,
+      "explanation": "Declarăm variabilele pentru dimensiuni: 3 linii și 4 coloane. Este bună practică să le păstrăm în variabile.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "linii",
+          "value": 3,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "coloane",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 12,
+      "explanation": "Accesăm mat[0][0] - primul element (linia 0, coloana 0). ATENȚIE: Indexarea începe de la 0!",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "linii",
+          "value": 3,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "coloane",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "Element mat[0][0] = 1"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 13,
+      "explanation": "Accesăm mat[1][2] - linia 1 (a doua linie), coloana 2 (a treia coloană). Valoarea este 7.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "linii",
+          "value": 3,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "coloane",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "Element mat[1][2] = 7"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 14,
+      "explanation": "Accesăm mat[2][3] - ultimul element (linia 2, coloana 3). Pentru o matrice m×n, ultimul element este mat[m-1][n-1].",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "linii",
+          "value": 3,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "coloane",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "Element mat[2][3] = 12"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 16,
+      "explanation": "Modificăm elementul mat[1][1] de la 6 la 100. Matricele sunt mutabile.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3, 4], [5, 100, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "linii",
+          "value": 3,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "coloane",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 17,
+      "explanation": "Afișăm noua valoare: mat[1][1] = 100.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3, 4], [5, 100, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "linii",
+          "value": 3,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "coloane",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "Dupa modificare mat[1][1] = 100"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 19,
+      "explanation": "Programul se termină. Ai învățat să declari, inițializezi și accesezi elementele unei matrice!",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3, 4], [5, 100, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Inversarea indicilor linie/coloană",
+      "wrong": "mat[coloana][linie]  // GREȘIT!",
+      "correct": "mat[linie][coloana]  // Corect: prima e linia",
+      "explanation": "În C++, primul index este linia, al doilea este coloana: mat[linie][coloana]."
+    },
+    {
+      "description": "Depășirea limitelor matricei",
+      "wrong": "int mat[3][4];\ncout << mat[3][0];  // Linia 3 nu există!",
+      "correct": "int mat[3][4];\ncout << mat[2][0];  // Ultima linie validă",
+      "explanation": "Pentru o matrice de n linii, indicii valizi pentru linii sunt 0 până la n-1."
+    },
+    {
+      "description": "Declarare fără număr de coloane",
+      "wrong": "int mat[3][];  // EROARE!",
+      "correct": "int mat[3][4];",
+      "explanation": "În C++, trebuie să specifici cel puțin numărul de coloane la declarare."
+    }
+  ],
+  "summary": "O matrice este un tablou bidimensional - un tabel cu linii și coloane. Se declară cu int mat[linii][coloane] și se accesează cu mat[i][j] unde i este linia și j este coloana. Indexarea începe de la 0!",
+  "nextLessonId": "parcurgere-matrice"
+}

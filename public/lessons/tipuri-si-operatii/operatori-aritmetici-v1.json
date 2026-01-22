@@ -1,0 +1,569 @@
+{
+  "id": "operatori-aritmetici",
+  "title": "Operatori Aritmetici în C++",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi operatorii aritmetici de bază (+, -, *, /, %)",
+    "Să calculezi expresii matematice simple",
+    "Să înțelegi diferența dintre împărțirea întreagă și cea reală"
+  ],
+  "prerequisites": ["tipuri-de-date"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 17, b = 5;\n    \n    int suma = a + b;\n    int diferenta = a - b;\n    int produs = a * b;\n    int cat = a / b;\n    int rest = a % b;\n    \n    cout << a << \" + \" << b << \" = \" << suma << endl;\n    cout << a << \" - \" << b << \" = \" << diferenta << endl;\n    cout << a << \" * \" << b << \" = \" << produs << endl;\n    cout << a << \" / \" << b << \" = \" << cat << endl;\n    cout << a << \" % \" << b << \" = \" << rest << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 1,
+      "explanation": "Includem biblioteca iostream pentru operații de intrare/ieșire.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 4,
+      "explanation": "Începutul funcției main() - punctul de intrare al programului.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 5,
+      "explanation": "Declarăm și inițializăm două variabile întregi: a = 17 și b = 5. Acestea vor fi operanzii noștri.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 7,
+      "explanation": "Calculăm suma: 17 + 5 = 22. Operatorul + adună cele două valori.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 8,
+      "explanation": "Calculăm diferența: 17 - 5 = 12. Operatorul - scade al doilea operand din primul.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 9,
+      "explanation": "Calculăm produsul: 17 * 5 = 85. Operatorul * înmulțește cele două valori.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 10,
+      "explanation": "Calculăm câtul împărțirii întregi: 17 / 5 = 3. ATENȚIE: La împărțirea între numere întregi, partea zecimală se pierde! (17 / 5 = 3.4, dar rezultatul este 3)",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010"
+        },
+        {
+          "name": "cat",
+          "value": 3,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "Calculăm restul împărțirii: 17 % 5 = 2. Operatorul % (modulo) returnează restul împărțirii întregi. (17 = 5 * 3 + 2)",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010"
+        },
+        {
+          "name": "cat",
+          "value": 3,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "rest",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 13,
+      "explanation": "Afișăm rezultatul adunării.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010"
+        },
+        {
+          "name": "cat",
+          "value": 3,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "rest",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "17 + 5 = 22"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 14,
+      "explanation": "Afișăm rezultatul scăderii.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010"
+        },
+        {
+          "name": "cat",
+          "value": 3,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "rest",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "17 - 5 = 12"
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 15,
+      "explanation": "Afișăm rezultatul înmulțirii.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010",
+          "highlighted": true
+        },
+        {
+          "name": "cat",
+          "value": 3,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "rest",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "17 * 5 = 85"
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 16,
+      "explanation": "Afișăm rezultatul împărțirii întregi.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010"
+        },
+        {
+          "name": "cat",
+          "value": 3,
+          "type": "int",
+          "address": "0x1014",
+          "highlighted": true
+        },
+        {
+          "name": "rest",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "17 / 5 = 3"
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 17,
+      "explanation": "Afișăm restul împărțirii. Operatorul % este foarte util pentru a verifica dacă un număr este par (n % 2 == 0) sau pentru a extrage cifre.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010"
+        },
+        {
+          "name": "cat",
+          "value": 3,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "rest",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ],
+      "output": "17 % 5 = 2"
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 19,
+      "explanation": "Programul se termină cu succes. Ai învățat toți operatorii aritmetici de bază din C++!",
+      "memory": [
+        {
+          "name": "a",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 22,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "diferenta",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "produs",
+          "value": 85,
+          "type": "int",
+          "address": "0x1010"
+        },
+        {
+          "name": "cat",
+          "value": 3,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "rest",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confundarea împărțirii întregi cu cea reală",
+      "wrong": "int rezultat = 7 / 2;  // rezultat = 3, nu 3.5!",
+      "correct": "float rezultat = 7.0 / 2;  // rezultat = 3.5",
+      "explanation": "Când împarți două numere întregi, rezultatul este tot un întreg (partea zecimală se pierde). Pentru a obține rezultatul real, cel puțin un operand trebuie să fie de tip float sau double."
+    },
+    {
+      "description": "Folosirea % cu numere reale",
+      "wrong": "float x = 7.5 % 2;  // EROARE!",
+      "correct": "int x = 7 % 2;  // x = 1",
+      "explanation": "Operatorul modulo (%) funcționează doar cu numere întregi. Pentru numere reale, folosește funcția fmod() din biblioteca <cmath>."
+    },
+    {
+      "description": "Uitarea precedenței operatorilor",
+      "wrong": "int x = 2 + 3 * 4;  // x = 14, nu 20!",
+      "correct": "int x = (2 + 3) * 4;  // x = 20",
+      "explanation": "Înmulțirea și împărțirea au prioritate mai mare decât adunarea și scăderea. Folosește paranteze pentru a specifica ordinea dorită."
+    }
+  ],
+  "summary": "În această lecție ai învățat operatorii aritmetici de bază din C++: adunare (+), scădere (-), înmulțire (*), împărțire (/) și modulo (%). Ai văzut cum funcționează împărțirea întreagă și cum operatorul % poate fi folosit pentru a obține restul împărțirii.",
+  "nextLessonId": null
+}

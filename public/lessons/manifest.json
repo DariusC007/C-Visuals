@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-01-15",
+  "lessons": [
+    {
+      "id": "tipuri-de-date",
+      "title": "Tipuri de Date în C++",
+      "category": "tipuri-si-operatii",
+      "difficulty": "incepator",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["int", "float", "char", "variabile", "declaratii"]
+    },
+    {
+      "id": "operatori-aritmetici",
+      "title": "Operatori Aritmetici în C++",
+      "category": "tipuri-si-operatii",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["operatori", "adunare", "scadere", "inmultire", "impartire", "modulo"]
+    },
+    {
+      "id": "if-else",
+      "title": "Structura Decizională if-else",
+      "category": "structuri-decizionale",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["if", "else", "conditie", "decizie", "comparare"]
+    },
+    {
+      "id": "switch-case",
+      "title": "Structura switch-case",
+      "category": "structuri-decizionale",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["switch", "case", "meniu", "selectie"]
+    },
+    {
+      "id": "parcurgere-for",
+      "title": "Parcurgerea cu for",
+      "category": "structuri-repetitive",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["for", "bucla", "iteratie", "parcurgere"]
+    },
+    {
+      "id": "while-loop",
+      "title": "Bucla while",
+      "category": "structuri-repetitive",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["while", "bucla", "conditie", "repetitie"]
+    },
+    {
+      "id": "declarare-vector",
+      "title": "Declararea și Inițializarea Vectorilor",
+      "category": "tablouri",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["vector", "array", "tablou", "declarare", "initializare"]
+    },
+    {
+      "id": "parcurgere-vector",
+      "title": "Parcurgerea unui Vector",
+      "category": "tablouri",
+      "difficulty": "incepator",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["vector", "parcurgere", "suma", "maxim", "for"]
+    },
+    {
+      "id": "bubble-sort",
+      "title": "Sortare prin Metoda Bulelor (Bubble Sort)",
+      "category": "algoritmi-sortare",
+      "difficulty": "mediu",
+      "estimatedMinutes": 30,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sortare", "bubble", "interschimbare", "comparare"]
+    },
+    {
+      "id": "selection-sort",
+      "title": "Sortare prin Selecție (Selection Sort)",
+      "category": "algoritmi-sortare",
+      "difficulty": "mediu",
+      "estimatedMinutes": 30,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sortare", "selectie", "minim", "interschimbare"]
+    },
+    {
+      "id": "functii-simple",
+      "title": "Funcții Simple în C++",
+      "category": "subprograme",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["functie", "return", "parametri", "apel"]
+    },
+    {
+      "id": "parametri-referinta",
+      "title": "Parametri prin Referință",
+      "category": "subprograme",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["referinta", "parametri", "swap", "modificare"]
+    },
+    {
+      "id": "operatii-siruri",
+      "title": "Operații cu Șiruri de Caractere",
+      "category": "siruri-caractere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["string", "strlen", "strcat", "strcpy", "caractere"]
+    },
+    {
+      "id": "verificare-palindrom",
+      "title": "Verificarea Palindromului",
+      "category": "siruri-caractere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["palindrom", "string", "verificare", "doi pointeri"]
+    },
+    {
+      "id": "declarare-matrice",
+      "title": "Declararea și Inițializarea Matricelor",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "bidimensional", "array", "declarare"]
+    },
+    {
+      "id": "parcurgere-matrice",
+      "title": "Parcurgerea unei Matrice",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "parcurgere", "for", "suma", "afisare"]
+    }
+  ]
+}

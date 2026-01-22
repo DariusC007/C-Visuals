@@ -1,0 +1,221 @@
+{
+  "id": "tipuri-de-date",
+  "title": "Tipuri de Date în C++",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "incepator",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să înțelegi diferența între tipurile de date fundamentale",
+    "Să declari corect variabile de diferite tipuri",
+    "Să inițializezi variabile cu valori"
+  ],
+  "prerequisites": [],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int varsta = 18;\n    float medie = 8.75;\n    char litera = 'A';\n    \n    cout << \"Varsta: \" << varsta << endl;\n    cout << \"Media: \" << medie << endl;\n    cout << \"Litera: \" << litera << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 1,
+      "explanation": "Includem biblioteca iostream pentru a putea folosi cout pentru afișare.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 2,
+      "explanation": "Declarăm că vom folosi spațiul de nume standard (std) pentru a nu scrie std:: în fața fiecărei funcții.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 4,
+      "explanation": "Începutul funcției main() - punctul de intrare al programului.",
+      "memory": []
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 5,
+      "explanation": "Declarăm o variabilă de tip int (număr întreg) numită 'varsta' și o inițializăm cu valoarea 18. Tipul int poate stoca numere întregi între -2,147,483,648 și 2,147,483,647.",
+      "memory": [
+        {
+          "name": "varsta",
+          "value": 18,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 6,
+      "explanation": "Declarăm o variabilă de tip float (număr real cu virgulă mobilă) numită 'medie' și o inițializăm cu valoarea 8.75. Tipul float poate stoca numere zecimale cu aproximativ 7 cifre semnificative.",
+      "memory": [
+        {
+          "name": "varsta",
+          "value": 18,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "medie",
+          "value": 8.75,
+          "type": "float",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 7,
+      "explanation": "Declarăm o variabilă de tip char (caracter) numită 'litera' și o inițializăm cu caracterul 'A'. Observă că caracterele se scriu între apostrofe simple ('').",
+      "memory": [
+        {
+          "name": "varsta",
+          "value": 18,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "medie",
+          "value": 8.75,
+          "type": "float",
+          "address": "0x1004"
+        },
+        {
+          "name": "litera",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 9,
+      "explanation": "Afișăm textul 'Varsta: ' urmat de valoarea variabilei varsta și endl pentru a trece pe linia următoare.",
+      "memory": [
+        {
+          "name": "varsta",
+          "value": 18,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "medie",
+          "value": 8.75,
+          "type": "float",
+          "address": "0x1004"
+        },
+        {
+          "name": "litera",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1008"
+        }
+      ],
+      "output": "Varsta: 18"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "Afișăm textul 'Media: ' urmat de valoarea variabilei medie.",
+      "memory": [
+        {
+          "name": "varsta",
+          "value": 18,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "medie",
+          "value": 8.75,
+          "type": "float",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "litera",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1008"
+        }
+      ],
+      "output": "Varsta: 18\nMedia: 8.75"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 11,
+      "explanation": "Afișăm textul 'Litera: ' urmat de valoarea variabilei litera.",
+      "memory": [
+        {
+          "name": "varsta",
+          "value": 18,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "medie",
+          "value": 8.75,
+          "type": "float",
+          "address": "0x1004"
+        },
+        {
+          "name": "litera",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ],
+      "output": "Varsta: 18\nMedia: 8.75\nLitera: A"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 13,
+      "explanation": "Returnăm 0 pentru a indica că programul s-a executat cu succes. Funcția main() trebuie să returneze întotdeauna o valoare întreagă.",
+      "memory": [
+        {
+          "name": "varsta",
+          "value": 18,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "medie",
+          "value": 8.75,
+          "type": "float",
+          "address": "0x1004"
+        },
+        {
+          "name": "litera",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1008"
+        }
+      ],
+      "output": "Varsta: 18\nMedia: 8.75\nLitera: A"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea de a inițializa variabilele",
+      "wrong": "int x;",
+      "correct": "int x = 0;",
+      "explanation": "Variabilele neinițializate conțin 'gunoi' - valori aleatorii din memorie."
+    },
+    {
+      "description": "Folosirea ghilimelelor în loc de apostroafe pentru char",
+      "wrong": "char c = \"A\";",
+      "correct": "char c = 'A';",
+      "explanation": "Caracterele individuale se scriu cu apostroafe simple. Ghilimelele duble sunt pentru șiruri de caractere."
+    },
+    {
+      "description": "Confuzia între int și float la împărțire",
+      "wrong": "int rezultat = 5 / 2; // rezultat = 2",
+      "correct": "float rezultat = 5.0 / 2; // rezultat = 2.5",
+      "explanation": "Împărțirea între două numere întregi produce un rezultat întreg. Folosește cel puțin un operand float pentru a obține rezultat zecimal."
+    }
+  ],
+  "summary": "Am învățat cele trei tipuri de date fundamentale în C++: int pentru numere întregi, float pentru numere reale și char pentru caractere individuale. Fiecare tip ocupă un spațiu diferit în memorie și poate stoca un anumit interval de valori.",
+  "nextLessonId": "operatori-aritmetici"
+}

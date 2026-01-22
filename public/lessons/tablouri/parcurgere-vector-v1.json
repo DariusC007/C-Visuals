@@ -1,0 +1,844 @@
+{
+  "id": "parcurgere-vector",
+  "title": "Parcurgerea unui Vector cu For",
+  "version": 1,
+  "category": "tablouri",
+  "difficulty": "incepator",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să parcurgi un vector element cu element",
+    "Să calculezi suma elementelor unui vector",
+    "Să găsești maximul dintr-un vector"
+  ],
+  "prerequisites": ["declarare-vector", "parcurgere-for"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[5] = {3, 7, 2, 9, 4};\n    int n = 5;\n    int suma = 0;\n    int maxim = v[0];\n    \n    for (int i = 0; i < n; i++) {\n        suma = suma + v[i];\n        if (v[i] > maxim) {\n            maxim = v[i];\n        }\n    }\n    \n    cout << \"Suma: \" << suma << endl;\n    cout << \"Maxim: \" << maxim << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 1,
+      "explanation": "Includem biblioteca iostream.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 4,
+      "explanation": "Începutul funcției main().",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 5,
+      "explanation": "Declarăm vectorul v cu 5 elemente: {3, 7, 2, 9, 4}.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 6,
+      "explanation": "Declarăm n = 5, numărul de elemente.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 7,
+      "explanation": "Inițializăm suma cu 0. Aici vom acumula suma elementelor.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 8,
+      "explanation": "Inițializăm maxim cu primul element v[0] = 3. Este important să inițializăm cu un element din vector, nu cu 0!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 10,
+      "explanation": "ITERAȚIA 1: i = 0, condiția 0 < 5 este ADEVĂRATĂ. Procesăm v[0] = 3.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "suma = 0 + v[0] = 0 + 3 = 3",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "maxim",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 12,
+      "explanation": "Verificăm: v[0] > maxim? 3 > 3? FALS. Maximul rămâne 3.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 10,
+      "explanation": "ITERAȚIA 2: i = 1, condiția 1 < 5 este ADEVĂRATĂ. Procesăm v[1] = 7.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 11,
+      "explanation": "suma = 3 + v[1] = 3 + 7 = 10",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true,
+          "previousValue": 3
+        },
+        {
+          "name": "maxim",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 12,
+      "explanation": "Verificăm: v[1] > maxim? 7 > 3? ADEVĂRAT! Actualizăm maxim = 7.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 7,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true,
+          "previousValue": 3
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 10,
+      "explanation": "ITERAȚIA 3: i = 2, condiția 2 < 5 este ADEVĂRATĂ. Procesăm v[2] = 2.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 7,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 11,
+      "explanation": "suma = 10 + v[2] = 10 + 2 = 12",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 12,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true,
+          "previousValue": 10
+        },
+        {
+          "name": "maxim",
+          "value": 7,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 12,
+      "explanation": "Verificăm: v[2] > maxim? 2 > 7? FALS. Maximul rămâne 7.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 12,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 7,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 10,
+      "explanation": "ITERAȚIA 4: i = 3, condiția 3 < 5 este ADEVĂRATĂ. Procesăm v[3] = 9.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 12,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 7,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 11,
+      "explanation": "suma = 12 + v[3] = 12 + 9 = 21",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 21,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true,
+          "previousValue": 12
+        },
+        {
+          "name": "maxim",
+          "value": 7,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 12,
+      "explanation": "Verificăm: v[3] > maxim? 9 > 7? ADEVĂRAT! Actualizăm maxim = 9.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 21,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 9,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true,
+          "previousValue": 7
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 10,
+      "explanation": "ITERAȚIA 5: i = 4, condiția 4 < 5 este ADEVĂRATĂ. Procesăm v[4] = 4.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 21,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 9,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 11,
+      "explanation": "suma = 21 + v[4] = 21 + 4 = 25. Aceasta este suma finală: 3+7+2+9+4 = 25",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 25,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true,
+          "previousValue": 21
+        },
+        {
+          "name": "maxim",
+          "value": 9,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 12,
+      "explanation": "Verificăm: v[4] > maxim? 4 > 9? FALS. Maximul rămâne 9.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 25,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 9,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 10,
+      "explanation": "i = 5, condiția 5 < 5 este FALSĂ. Bucla se termină.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 25,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 9,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 17,
+      "explanation": "Afișăm suma elementelor: 25",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 25,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        },
+        {
+          "name": "maxim",
+          "value": 9,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ],
+      "output": "Suma: 25"
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 18,
+      "explanation": "Afișăm maximul: 9",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 7, 2, 9, 4],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "suma",
+          "value": 25,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "maxim",
+          "value": 9,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ],
+      "output": "Maxim: 9"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Inițializarea maximului cu 0",
+      "wrong": "int maxim = 0;  // Greșit dacă vectorul are doar numere negative!",
+      "correct": "int maxim = v[0];  // Corect: inițializăm cu primul element",
+      "explanation": "Dacă vectorul conține doar numere negative (ex: {-5, -2, -8}), maximul inițializat cu 0 ar rămâne 0, ceea ce este greșit."
+    },
+    {
+      "description": "Condiție greșită în for",
+      "wrong": "for (int i = 0; i <= n; i++)  // v[n] nu există!",
+      "correct": "for (int i = 0; i < n; i++)  // Corect",
+      "explanation": "Folosește i < n (strict mai mic), nu i <= n. Indicii unui vector de n elemente sunt de la 0 la n-1."
+    },
+    {
+      "description": "Uitarea inițializării sumei",
+      "wrong": "int suma;\nfor (...) suma = suma + v[i];",
+      "correct": "int suma = 0;\nfor (...) suma = suma + v[i];",
+      "explanation": "Variabilele neinițializate au valori aleatorii. Suma trebuie inițializată cu 0 înainte de acumulare."
+    }
+  ],
+  "summary": "În această lecție ai învățat să parcurgi un vector folosind bucla for, să calculezi suma elementelor și să găsești elementul maxim. Reține să inițializezi suma cu 0 și maximul cu primul element al vectorului!",
+  "nextLessonId": null
+}

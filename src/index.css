@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-gray-900 antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Skip link for screen readers */
+.skip-link {
+  @apply absolute left-0 top-0 -translate-y-full bg-primary-600 text-white px-4 py-2 z-50 transition-transform focus:translate-y-0;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Code panel styles */
+.code-panel {
+  @apply font-mono text-sm bg-code-bg text-gray-100 rounded-lg overflow-hidden;
+}
+
+.code-line {
+  @apply px-4 py-0.5 border-l-4 border-transparent transition-colors duration-200;
+}
+
+.code-line.active {
+  @apply bg-accent-100/10 border-l-accent-400;
+  background-color: #3c3c00;
+}
+
+.code-line-number {
+  @apply inline-block w-8 text-right mr-4 text-gray-500 select-none;
+}
+
+/* Memory cell styles */
+.memory-cell {
+  @apply border-2 border-gray-300 rounded-lg p-3 text-center transition-all duration-300;
+}
+
+.memory-cell.active {
+  @apply border-primary-500 ring-2 ring-primary-200;
+}
+
+.memory-cell.changed {
+  @apply animate-pulse-highlight;
+}
+
+/* Control bar */
+.control-bar {
+  @apply fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg py-3 px-4;
+}
+
+/* Buttons */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-gray-500;
+}
+
+.btn-icon {
+  @apply p-2 rounded-lg hover:bg-gray-100 focus:ring-2 focus:ring-primary-500;
+}
+
+/* Cards */
+.card {
+  @apply bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    color: black;
+    background: white;
+  }
+  
+  .print-container {
+    max-width: 100%;
+    padding: 0;
+  }
+  
+  .code-section pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid #ccc;
+    padding: 1rem;
+    background: #f5f5f5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .step-item {
+    break-inside: avoid;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .mistake-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+  }
+  
+  h1 { font-size: 18pt; }
+  h2 { font-size: 14pt; page-break-after: avoid; }
+}
+

@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/((?!api|lessons).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/lessons/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, immutable" }
+      ]
+    }
+  ]
+}
