@@ -1,0 +1,453 @@
+{
+  "id": "apel-functie",
+  "title": "Apelarea unei funcții",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi cum se apelează o funcție",
+    "Să faci diferența între definire și apel",
+    "Să folosești valoarea returnată de o funcție"
+  ],
+  "prerequisites": ["structura-functie"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint dublu(int x) {\n    return x * 2;\n}\n\nint suma(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    // Apel simplu - salvăm rezultatul\n    int d = dublu(5);\n    cout << \"Dublul lui 5: \" << d << endl;\n    \n    // Apel direct în cout\n    cout << \"Dublul lui 7: \" << dublu(7) << endl;\n    \n    // Apel cu variabile\n    int x = 3, y = 4;\n    int s = suma(x, y);\n    cout << \"Suma: \" << s << endl;\n    \n    // Apel în alt apel (apeluri înlănțuite)\n    int rezultat = dublu(suma(2, 3));\n    cout << \"Dublu(suma(2,3)): \" << rezultat;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "Definim funcția 'dublu' care primește x și returnează x * 2.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 8,
+      "explanation": "Definim funcția 'suma' care primește a și b și returnează a + b.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 12,
+      "explanation": "Începe main(). Vom învăța diferite moduri de a APELA funcții.",
+      "memory": []
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 14,
+      "explanation": "📞 APEL SIMPLU: dublu(5)\n\n• Scriem numele funcției\n• În paranteze punem ARGUMENTELE (valorile pentru parametri)\n• Rezultatul îl salvăm în variabila d",
+      "memory": [
+        {
+          "name": "Apel",
+          "value": "dublu(5)",
+          "type": "string",
+          "address": "call"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 4,
+      "explanation": "➡️ INTRĂM în funcția dublu. Parametrul x primește valoarea 5.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 5,
+      "explanation": "Calculăm x * 2 = 5 * 2 = 10. Returnăm 10.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "return",
+          "value": 10,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 14,
+      "explanation": "⬅️ Ne întoarcem. Valoarea 10 este atribuită lui d.",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 15,
+      "explanation": "Afișăm: 'Dublul lui 5: 10'",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Dublul lui 5: 10"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 18,
+      "explanation": "📞 APEL DIRECT ÎN COUT: Putem folosi rezultatul funcției direct, fără a-l salva într-o variabilă.",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 4,
+      "explanation": "➡️ Apelăm dublu(7). x = 7.",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x",
+          "value": 7,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 5,
+      "explanation": "Calculăm 7 * 2 = 14. Returnăm 14.",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "return",
+          "value": 14,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 18,
+      "explanation": "⬅️ Valoarea 14 merge direct în cout. Afișăm: 'Dublul lui 7: 14'",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Dublul lui 5: 10\nDublul lui 7: 14"
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 21,
+      "explanation": "Declarăm x = 3 și y = 4 pentru a demonstra apelul cu variabile.",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "y",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 22,
+      "explanation": "📞 APEL CU VARIABILE: suma(x, y) = suma(3, 4). Valorile din x și y sunt COPIATE în parametrii a și b.",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "y",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 8,
+      "explanation": "➡️ INTRĂM în suma. a = 3, b = 4.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 3,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 9,
+      "explanation": "Calculăm a + b = 3 + 4 = 7. Returnăm 7.",
+      "memory": [
+        {
+          "name": "return",
+          "value": 7,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 22,
+      "explanation": "⬅️ Ne întoarcem. s = 7.",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "y",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "s",
+          "value": 7,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 23,
+      "explanation": "Afișăm: 'Suma: 7'",
+      "memory": [
+        {
+          "name": "d",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "y",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "s",
+          "value": 7,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ],
+      "output": "Dublul lui 5: 10\nDublul lui 7: 14\nSuma: 7"
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 26,
+      "explanation": "📞 APELURI ÎNLĂNȚUITE: dublu(suma(2, 3))\n\nMai întâi se execută suma(2, 3), apoi rezultatul devine argument pentru dublu().",
+      "memory": []
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 8,
+      "explanation": "➡️ Mai întâi executăm suma(2, 3). a = 2, b = 3.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 3,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 9,
+      "explanation": "suma(2, 3) = 2 + 3 = 5. Returnăm 5.",
+      "memory": [
+        {
+          "name": "return suma",
+          "value": 5,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 4,
+      "explanation": "➡️ Acum executăm dublu(5). x = 5.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x3000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 5,
+      "explanation": "dublu(5) = 5 * 2 = 10. Returnăm 10.",
+      "memory": [
+        {
+          "name": "return dublu",
+          "value": 10,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 26,
+      "explanation": "⬅️ Ne întoarcem în main. rezultat = 10.",
+      "memory": [
+        {
+          "name": "rezultat",
+          "value": 10,
+          "type": "int",
+          "address": "0x1010",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 27,
+      "explanation": "Afișăm: 'Dublu(suma(2,3)): 10'",
+      "memory": [
+        {
+          "name": "rezultat",
+          "value": 10,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ],
+      "output": "Dublul lui 5: 10\nDublul lui 7: 14\nSuma: 7\nDublu(suma(2,3)): 10"
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 29,
+      "explanation": "📝 REZUMAT - Moduri de apel:\n\n1. int d = dublu(5); - salvare în variabilă\n2. cout << dublu(7); - folosire directă\n3. suma(x, y); - apel cu variabile\n4. dublu(suma(2,3)); - apeluri înlănțuite",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Număr greșit de argumente",
+      "wrong": "int s = suma(5);  // Lipsește al doilea argument!",
+      "correct": "int s = suma(5, 3);",
+      "explanation": "Funcția suma are 2 parametri (a și b), deci trebuie să primească exact 2 argumente la apel."
+    },
+    {
+      "description": "Ordine greșită a argumentelor",
+      "wrong": "// Dacă scădere(a, b) returnează a - b:\nint r = scadere(3, 10);  // Rezultat: -7, nu 7!",
+      "correct": "int r = scadere(10, 3);  // Rezultat: 7",
+      "explanation": "Ordinea argumentelor contează! Primul argument merge în primul parametru, al doilea în al doilea, etc."
+    },
+    {
+      "description": "Apel fără paranteze",
+      "wrong": "int d = dublu;  // Greșit - nu apelează funcția!",
+      "correct": "int d = dublu(5);  // Corect - apel cu argument",
+      "explanation": "Parantezele sunt obligatorii la apelul funcției, chiar și când nu sunt argumente: functie()."
+    }
+  ],
+  "summary": "Pentru a apela o funcție, scriem numele funcției urmat de argumente în paranteze: nume(arg1, arg2, ...). Rezultatul poate fi salvat într-o variabilă, folosit direct în expresii, sau transmis altei funcții (apeluri înlănțuite). Numărul și tipul argumentelor trebuie să corespundă parametrilor funcției.",
+  "nextLessonId": "parametri-valoare"
+}

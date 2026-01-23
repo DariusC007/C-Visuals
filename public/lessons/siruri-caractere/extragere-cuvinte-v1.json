@@ -1,0 +1,432 @@
+{
+  "id": "extragere-cuvinte",
+  "title": "Extragerea cuvintelor dintr-un șir",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 28,
+  "objectives": [
+    "Să identifici începutul și sfârșitul fiecărui cuvânt",
+    "Să numeri corect cuvintele dintr-un text",
+    "Să extragi și să procesezi cuvinte individual"
+  ],
+  "prerequisites": ["comparare-siruri"],
+  "codeTemplate": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char s[] = \"Ana are mere rosii\";\n    \n    // Metoda 1: Numaram cuvintele\n    int cuvinte = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        // Inceputul unui cuvant: caracter non-spatiu precedat de spatiu sau la pozitia 0\n        if (s[i] != ' ' && (i == 0 || s[i-1] == ' ')) {\n            cuvinte++;\n        }\n    }\n    cout << \"Numar de cuvinte: \" << cuvinte << endl;\n    \n    // Metoda 2: Afisam fiecare cuvant pe linie noua\n    cout << \"Cuvintele sunt:\" << endl;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] != ' ') {\n            cout << s[i];\n        } else {\n            cout << endl;  // Linie noua la spatiu\n        }\n    }\n    cout << endl;  // Ultima linie\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 6,
+      "explanation": "Declarăm șirul \"Ana are mere rosii\" - 4 cuvinte separate prin spații.",
+      "memory": [
+        {
+          "name": "s[0..2]",
+          "value": "\"Ana\"",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[3]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x1003"
+        },
+        {
+          "name": "s[4..6]",
+          "value": "\"are\"",
+          "type": "char",
+          "address": "0x1004"
+        },
+        {
+          "name": "s[7]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x1007"
+        },
+        {
+          "name": "s[8..11]",
+          "value": "\"mere\"",
+          "type": "char",
+          "address": "0x1008"
+        },
+        {
+          "name": "s[12]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x100C"
+        },
+        {
+          "name": "s[13..17]",
+          "value": "\"rosii\"",
+          "type": "char",
+          "address": "0x100D"
+        },
+        {
+          "name": "s[18]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1012"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 9,
+      "explanation": "Inițializăm contorul de cuvinte: cuvinte = 0",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Ana are mere rosii\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "cuvinte",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 12,
+      "explanation": "📌 CONDIȚIA PENTRU ÎNCEPUT DE CUVÂNT:\n\ns[i] != ' ' → caracterul curent NU e spațiu\nȘI\n(i == 0 || s[i-1] == ' ') → suntem la început SAU caracterul anterior e spațiu\n\nAceasta detectează EXACT începutul fiecărui cuvânt!",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Ana are mere rosii\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "cuvinte",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 10,
+      "explanation": "i=0: s[0]='A'\n\n✓ 'A' != ' ' (nu e spațiu)\n✓ i == 0 (suntem la început)\n\n→ Început de cuvânt! cuvinte = 1",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "cuvinte",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "i=1: s[1]='n'\n\n✓ 'n' != ' '\n✗ i != 0 și s[0]='A' != ' '\n\n→ NU e început de cuvânt (suntem în mijlocul lui \"Ana\")",
+      "memory": [
+        {
+          "name": "s[1]",
+          "value": "'n'",
+          "type": "char",
+          "address": "0x1001",
+          "highlighted": true
+        },
+        {
+          "name": "cuvinte",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 10,
+      "explanation": "i=2: s[2]='a' - încă în \"Ana\"\ni=3: s[3]=' ' - spațiu, nu e început de cuvânt",
+      "memory": [
+        {
+          "name": "s[3]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x1003",
+          "highlighted": true
+        },
+        {
+          "name": "cuvinte",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 12,
+      "explanation": "i=4: s[4]='a'\n\n✓ 'a' != ' ' (nu e spațiu)\n✓ s[3]=' ' (caracterul anterior E spațiu!)\n\n→ Început de cuvânt! cuvinte = 2",
+      "memory": [
+        {
+          "name": "s[3]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x1003"
+        },
+        {
+          "name": "s[4]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "cuvinte",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 1
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 12,
+      "explanation": "i=5,6: \"re\" - mijloc de cuvânt\ni=7: ' ' - spațiu\ni=8: 'm' (după spațiu) → cuvinte = 3",
+      "memory": [
+        {
+          "name": "s[7]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x1007"
+        },
+        {
+          "name": "s[8]",
+          "value": "'m'",
+          "type": "char",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "cuvinte",
+          "value": 3,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 2
+        },
+        {
+          "name": "i",
+          "value": 8,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 12,
+      "explanation": "i=9,10,11: \"ere\" - mijloc\ni=12: ' ' - spațiu\ni=13: 'r' (după spațiu) → cuvinte = 4",
+      "memory": [
+        {
+          "name": "s[12]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x100C"
+        },
+        {
+          "name": "s[13]",
+          "value": "'r'",
+          "type": "char",
+          "address": "0x100D",
+          "highlighted": true
+        },
+        {
+          "name": "cuvinte",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 3
+        },
+        {
+          "name": "i",
+          "value": 13,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 16,
+      "explanation": "Parcurgerea s-a terminat. Am găsit 4 cuvinte!",
+      "memory": [
+        {
+          "name": "cuvinte",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Numar de cuvinte: 4"
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 19,
+      "explanation": "Acum vom afișa fiecare cuvânt pe linie separată.",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Ana are mere rosii\"",
+          "type": "char[]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Numar de cuvinte: 4\nCuvintele sunt:"
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 20,
+      "explanation": "Metoda 2: Parcurgem și afișăm caracterele.\n\nDacă NU e spațiu → afișăm caracterul\nDacă E spațiu → trecem pe linie nouă",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Ana are mere rosii\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 21,
+      "explanation": "i=0,1,2: 'A','n','a' - afișăm fiecare\ni=3: ' ' - afișăm endl (linie nouă)",
+      "memory": [
+        {
+          "name": "s[0..2]",
+          "value": "\"Ana\"",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Numar de cuvinte: 4\nCuvintele sunt:\nAna"
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 21,
+      "explanation": "i=4,5,6: 'a','r','e' - afișăm\ni=7: ' ' - linie nouă",
+      "memory": [
+        {
+          "name": "s[4..6]",
+          "value": "\"are\"",
+          "type": "char",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 7,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Numar de cuvinte: 4\nCuvintele sunt:\nAna\nare"
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 21,
+      "explanation": "i=8..11: \"mere\" - afișăm\ni=12: ' ' - linie nouă\ni=13..17: \"rosii\" - afișăm",
+      "memory": [
+        {
+          "name": "s[8..11]",
+          "value": "\"mere\"",
+          "type": "char",
+          "address": "0x1008"
+        },
+        {
+          "name": "s[13..17]",
+          "value": "\"rosii\"",
+          "type": "char",
+          "address": "0x100D",
+          "highlighted": true
+        }
+      ],
+      "output": "Numar de cuvinte: 4\nCuvintele sunt:\nAna\nare\nmere\nrosii"
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 28,
+      "explanation": "📝 REZUMAT - Extragere cuvinte:\n\n🔑 Început de cuvânt:\nif (s[i] != ' ' && (i == 0 || s[i-1] == ' '))\n\n🔑 Sfârșit de cuvânt:\nif (s[i] != ' ' && (s[i+1] == ' ' || s[i+1] == '\\0'))\n\n🎯 La BAC: Numărarea cuvintelor e FOARTE frecventă!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Numărarea spațiilor în loc de cuvinte",
+      "wrong": "int cuvinte = 1;\nfor (int i = 0; s[i]; i++)\n    if (s[i] == ' ') cuvinte++;\n// GRESIT dacă sunt spații consecutive sau la capete!",
+      "correct": "int cuvinte = 0;\nfor (int i = 0; s[i]; i++)\n    if (s[i] != ' ' && (i == 0 || s[i-1] == ' '))\n        cuvinte++;",
+      "explanation": "Numărarea spațiilor poate da rezultate greșite dacă există spații consecutive sau la începutul/sfârșitul șirului."
+    },
+    {
+      "description": "Accesarea s[i-1] când i=0",
+      "wrong": "for (int i = 0; s[i]; i++)\n    if (s[i-1] == ' ')  // EROARE la i=0!",
+      "correct": "for (int i = 0; s[i]; i++)\n    if (i == 0 || s[i-1] == ' ')  // Verifică i==0 ÎNTÂI",
+      "explanation": "La i=0, s[i-1] accesează s[-1] care e în afara șirului! Verifică întâi dacă i==0."
+    },
+    {
+      "description": "Ignorarea cuvântului de la început",
+      "wrong": "// Dacă șirul începe cu literă, nu cu spațiu,\n// verificarea (s[i-1] == ' ') ratează primul cuvânt",
+      "correct": "if (s[i] != ' ' && (i == 0 || s[i-1] == ' '))\n// i == 0 prinde primul cuvânt",
+      "explanation": "Condiția i == 0 asigură că primul cuvânt este numărat chiar dacă nu e precedat de spațiu."
+    }
+  ],
+  "summary": "Pentru a extrage cuvinte, detectăm începutul fiecărui cuvânt cu condiția: s[i] != ' ' && (i == 0 || s[i-1] == ' '). Aceasta verifică: caracterul curent nu e spațiu ȘI (suntem la început SAU caracterul anterior e spațiu). Metoda funcționează corect chiar și cu spații multiple.",
+  "nextLessonId": "palindrom-sir"
+}

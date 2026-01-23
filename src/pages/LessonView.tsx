@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useLessonLoader, useVisualization, useLocalProgress, useKeyboardNav, useLessonManifest } from '../hooks'
 import { categoryNames } from '../schemas'
@@ -20,25 +20,39 @@ export function LessonView() {
   const { progress, markComplete, updateLastStep, setLastVisited, setSpeed } = useLocalProgress()
 
   const [isComplete, setIsComplete] = useState(false)
-  const [lessonStartTime] = useState(Date.now())
+  const [lessonStartTime] = useState(() => Date.now())
 
-  // Visualization state
-  const visualization = useVisualization(lesson, {
-    initialSpeed: progress.preferredSpeed,
-    onStepChange: step => {
-      if (lesson) {
-        updateLastStep(lesson.id, lesson.version, step)
-        announce(`Pasul ${step + 1}: ${lesson.steps[step]?.explanation || ''}`)
+  // Check if lesson was already completed before
+  useEffect(() => {
+    if (lesson) {
+      const isAlreadyComplete = progress.completedLessons.some(l => l.id === lesson.id)
+      if (isAlreadyComplete) {
+        setIsComplete(true)
       }
-    },
-    onComplete: () => {
-      if (lesson) {
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson?.id, progress.completedLessons])
+
+  // Mark lesson complete when reaching the last step (manual or auto)
+  const handleStepChange = useCallback((step: number) => {
+    if (lesson) {
+      updateLastStep(lesson.id, lesson.version, step)
+      announce(`Pasul ${step + 1}: ${lesson.steps[step]?.explanation || ''}`)
+      
+      // Mark complete when reaching the last step
+      if (step === lesson.steps.length - 1 && !isComplete) {
         setIsComplete(true)
         markComplete(lesson.id, lesson.version)
         trackLessonComplete(lesson.id, lesson.version, Date.now() - lessonStartTime, 0)
         announce('Felicitări! Ai completat lecția.')
       }
-    },
+    }
+  }, [lesson, isComplete, updateLastStep, markComplete, lessonStartTime])
+
+  // Visualization state
+  const visualization = useVisualization(lesson, {
+    initialSpeed: progress.preferredSpeed,
+    onStepChange: handleStepChange,
   })
 
   // Keyboard navigation
@@ -56,17 +70,19 @@ export function LessonView() {
       setLastVisited(category, lesson.id, lesson.version)
       trackLessonStart(lesson.id, lesson.version, category)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson?.id, lesson?.version, category, setLastVisited])
 
   // Update document title
+  const lessonTitle = lesson?.title
   useEffect(() => {
-    if (lesson) {
-      document.title = `${lesson.title} | C++ Visual Bac`
+    if (lessonTitle) {
+      document.title = `${lessonTitle} | C++ Visual Bac`
     }
     return () => {
       document.title = 'C++ Visual Bac România'
     }
-  }, [lesson?.title])
+  }, [lessonTitle])
 
   // Speed change handler
   const handleSpeedChange = (newSpeed: number) => {

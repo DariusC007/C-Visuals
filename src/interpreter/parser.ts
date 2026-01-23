@@ -1250,7 +1250,7 @@ export class Parser {
           value,
           line,
           dereference: true,
-        } as any
+        } as AssignmentNode
       } else {
         throw new Error('Expresia din stânga nu poate primi o atribuire')
       }
@@ -1259,7 +1259,7 @@ export class Parser {
     // If we get here, it was just an expression (like a function call)
     // Return the expression as-is (already wrapped correctly)
     if (leftExpr.type === 'Increment' || leftExpr.type === 'FunctionCall') {
-      return leftExpr as any
+      return leftExpr as ASTNode
     }
 
     throw new Error('Se așteaptă operator de atribuire (=, +=, -=) sau apel de funcție')

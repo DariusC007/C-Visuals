@@ -38,7 +38,14 @@ export function MemoryPanel({
   const primitives = entries.filter(
     ([, item]) => ['int', 'float', 'char', 'bool'].includes(item.type)
   )
-  const arrays = entries.filter(([, item]) => ['int[]', 'float[]', 'char[]'].includes(item.type))
+  // Arrays must have actual array values, not strings
+  const arrays = entries.filter(
+    ([, item]) => ['int[]', 'float[]', 'char[]'].includes(item.type) && Array.isArray(item.value)
+  )
+  // char[] with string values should be displayed as simple variables
+  const charArraysAsStrings = entries.filter(
+    ([, item]) => item.type === 'char[]' && !Array.isArray(item.value)
+  )
   const matrices = entries.filter(([, item]) => item.type === 'int[][]')
   const strings = entries.filter(([, item]) => item.type === 'string')
 
@@ -59,6 +66,25 @@ export function MemoryPanel({
                 name={name}
                 type={item.type}
                 value={item.value as number | string | null}
+                isActive={activeVariables.includes(name)}
+                isChanged={changedVariables.includes(name)}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* char[] with string values (displayed as simple cells) */}
+      {charArraysAsStrings.length > 0 && (
+        <div>
+          <h3 className="text-sm font-medium text-gray-700 mb-3">Șiruri de caractere</h3>
+          <div className="flex flex-wrap gap-4">
+            {charArraysAsStrings.map(([name, item]) => (
+              <VariableCell
+                key={name}
+                name={name}
+                type="char[]"
+                value={item.value as string}
                 isActive={activeVariables.includes(name)}
                 isChanged={changedVariables.includes(name)}
               />

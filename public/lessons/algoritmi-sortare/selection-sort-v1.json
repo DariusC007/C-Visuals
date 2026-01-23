@@ -670,5 +670,5 @@
     }
   ],
   "summary": "Selection Sort funcționează astfel: la fiecare pas, găsește minimul din porțiunea nesortată și îl pune la începutul acelei porțiuni. Repetă până când tot vectorul este sortat. Complexitate: O(n²).",
-  "nextLessonId": null
+  "nextLessonId": "comparatie-bubble-selection"
 }

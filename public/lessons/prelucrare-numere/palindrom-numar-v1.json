@@ -1,0 +1,270 @@
+{
+  "id": "palindrom-numar",
+  "title": "Verificarea palindromului numeric",
+  "version": 1,
+  "category": "prelucrare-numere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "Să verifici dacă un număr este palindrom",
+    "Să folosești oglinditul pentru comparație",
+    "Să păstrezi valoarea originală pentru verificare"
+  ],
+  "prerequisites": ["oglindit-numar", "if-else"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 12321;\n    int ogl = 0;\n    int copie = n;\n    \n    // Construim oglinditul\n    while (copie > 0) {\n        ogl = ogl * 10 + copie % 10;\n        copie = copie / 10;\n    }\n    \n    // Verificam daca e palindrom\n    if (n == ogl)\n        cout << n << \" este palindrom\";\n    else\n        cout << n << \" NU este palindrom\";\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "🎯 Verificăm dacă n = 12321 este palindrom.\n\n📚 DEFINIȚIE: Un număr palindrom se citește la fel de la stânga la dreapta și de la dreapta la stânga.\n\nExemple palindrom: 121, 12321, 1001, 5\nExemple non-palindrom: 123, 12345, 1234",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "📌 STRATEGIA:\n\n1. Calculăm oglinditul numărului\n2. Comparăm originalul cu oglinditul\n3. Dacă sunt egale → PALINDROM!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "⚠️ CRUCIAL: Păstrăm o COPIE a numărului!\n\nDe ce? Pentru că:\n• Bucla while va reduce 'copie' la 0\n• Avem nevoie de 'n' original pentru comparația finală\n\n❌ Fără copie: nu am mai avea cu ce compara!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 11,
+      "explanation": "🔄 ITERAȚIA 1: copie = 12321\n\nogl = 0 * 10 + 12321 % 10\nogl = 0 + 1 = 1\ncopie = 12321 / 10 = 1232",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 1232,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "🔄 ITERAȚIA 2: copie = 1232\n\nogl = 1 * 10 + 1232 % 10\nogl = 10 + 2 = 12\ncopie = 1232 / 10 = 123",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 12,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "🔄 ITERAȚIA 3: copie = 123\n\nogl = 12 * 10 + 123 % 10\nogl = 120 + 3 = 123\ncopie = 123 / 10 = 12",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 123,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 11,
+      "explanation": "🔄 ITERAȚIA 4: copie = 12\n\nogl = 123 * 10 + 12 % 10\nogl = 1230 + 2 = 1232\ncopie = 12 / 10 = 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 1232,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "🔄 ITERAȚIA 5: copie = 1\n\nogl = 1232 * 10 + 1 % 10\nogl = 12320 + 1 = 12321\ncopie = 1 / 10 = 0",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 16,
+      "explanation": "🔍 VERIFICARE FINALĂ:\n\nn = 12321\nogl = 12321\n\nComparăm: n == ogl ?\n12321 == 12321 → ADEVĂRAT! ✓",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "ogl",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 17,
+      "explanation": "✓ REZULTAT: 12321 ESTE palindrom!\n\n📊 VIZUALIZARE:\n\nOriginal:  1 2 3 2 1\n           ↓ ↓ ↓ ↓ ↓\nOglindit:  1 2 3 2 1\n           ─────────\n           IDENTICE!\n\n💡 Contra-exemplu: n = 1234\nOglindit: 4321\n1234 ≠ 4321 → NU e palindrom",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 12321,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "12321 este palindrom"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Modificarea valorii inițiale",
+      "wrong": "while (n > 0) {\n    ogl = ogl * 10 + n % 10;\n    n = n / 10;  // n devine 0!\n}\nif (n == ogl)  // n e 0, nu valoarea initiala!",
+      "correct": "int copie = n;  // Salvam originalul!\nwhile (copie > 0) {\n    ogl = ogl * 10 + copie % 10;\n    copie = copie / 10;\n}\nif (n == ogl)  // n e intact!",
+      "explanation": "Trebuie să lucrezi pe o COPIE și să compari cu ORIGINALUL, altfel compari 0 cu oglinditul!"
+    },
+    {
+      "description": "Folosirea = în loc de ==",
+      "wrong": "if (n = ogl)  // ATRIBUIE, nu compara!",
+      "correct": "if (n == ogl)  // COMPARA corect!",
+      "explanation": "= este atribuire, == este comparație. La BAC, această eroare se penalizează!"
+    },
+    {
+      "description": "Numere cu zerouri la final",
+      "wrong": "n = 1200\n// Oglindit: 0021 = 21\n// 1200 != 21 → corect, dar atentie la logica",
+      "correct": "// Numerele cu 0 la final NU pot fi palindrom\n// 1200 oglindit e 21, nu 0021\n// Dar asta e comportamentul corect!",
+      "explanation": "Numerele terminare în 0 (ex: 100, 1200) nu sunt palindrom deoarece oglinditul lor începe cu 0, care se ignoră."
+    }
+  ],
+  "summary": "Un număr e palindrom dacă n == oglindit(n). IMPORTANT: păstrează o copie a lui n pentru comparație, deoarece construirea oglinditului distruge valoarea. Pattern: copie = n; ogl = 0; while(copie > 0) { ogl = ogl*10 + copie%10; copie /= 10; } if (n == ogl)...",
+  "nextLessonId": "divizori"
+}

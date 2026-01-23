@@ -1,0 +1,260 @@
+{
+  "id": "numar-prim",
+  "title": "Verificarea unui număr prim",
+  "version": 1,
+  "category": "prelucrare-numere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 22,
+  "objectives": [
+    "Să verifici dacă un număr este prim",
+    "Să optimizezi verificarea până la √n",
+    "Să tratezi cazurile speciale (0, 1, 2)"
+  ],
+  "prerequisites": ["divizori", "parcurgere-for", "if-else"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 17;\n    bool prim = true;\n    \n    if (n < 2) {\n        prim = false;\n    } else {\n        for (int d = 2; d * d <= n; d++) {\n            if (n % d == 0) {\n                prim = false;\n                break;\n            }\n        }\n    }\n    \n    if (prim)\n        cout << n << \" este PRIM\";\n    else\n        cout << n << \" NU este prim\";\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "🎯 Verificăm dacă n = 17 este număr prim.\n\n📚 DEFINIȚIE: Un număr prim are EXACT 2 divizori: 1 și el însuși.\n\nExemple prime: 2, 3, 5, 7, 11, 13, 17, 19, 23...\nExemple ne-prime: 1 (un singur divizor), 4=2×2, 6=2×3, 9=3×3...",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "📌 STRATEGIA: Presupunem că e prim (prim = true).\n\nDacă găsim UN SINGUR divizor (în afară de 1 și n), atunci NU e prim.\n\n💡 De ce presupunem prim?\nE mai ușor să căutăm contra-exemple decât să numărăm toți divizorii.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "⚠️ CAZURI SPECIALE:\n\nn < 2: NU sunt prime!\n• 0: are infinit de divizori (orice număr divide 0)\n• 1: are un singur divizor (doar 1)\n• Numere negative: nu se consideră prime\n\n17 >= 2 → continuăm verificarea normală",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 11,
+      "explanation": "📌 OPTIMIZARE CRUCIALĂ: d * d <= n\n\nDe ce nu parcurgem până la n?\n\n💡 Dacă n are un divizor d > √n, atunci n/d < √n.\nDeci unul din perechea (d, n/d) este mereu ≤ √n!\n\nPentru n=17: √17 ≈ 4.12\nVerificăm: d=2, d=3, d=4 (pentru că 4*4=16 ≤ 17)\nNU verificăm d=5 (pentru că 5*5=25 > 17)",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004"
+        },
+        {
+          "name": "d",
+          "value": 2,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 12,
+      "explanation": "🔍 d = 2: Verificăm 17 % 2\n\n2 * 2 = 4 ≤ 17 ✓ (continuăm bucla)\n17 % 2 = 1 ≠ 0 → 2 NU este divizor\n\n17 nu e par, deci 2 nu-l divide.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004"
+        },
+        {
+          "name": "d",
+          "value": 2,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 12,
+      "explanation": "🔍 d = 3: Verificăm 17 % 3\n\n3 * 3 = 9 ≤ 17 ✓ (continuăm bucla)\n17 % 3 = 2 ≠ 0 → 3 NU este divizor\n\n17 = 3 × 5 + 2 (restul e 2)",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004"
+        },
+        {
+          "name": "d",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 12,
+      "explanation": "🔍 d = 4: Verificăm 17 % 4\n\n4 * 4 = 16 ≤ 17 ✓ (continuăm bucla)\n17 % 4 = 1 ≠ 0 → 4 NU este divizor\n\n17 = 4 × 4 + 1 (restul e 1)",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004"
+        },
+        {
+          "name": "d",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "⛔ d = 5: Verificăm condiția buclei\n\n5 * 5 = 25 > 17 → FALS!\n\nBucla se oprește. Nu am găsit niciun divizor!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "d",
+          "value": 5,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 19,
+      "explanation": "✓ REZULTAT: prim = true\n\n17 ESTE PRIM!\n\n📊 VERIFICARE:\n17 % 2 = 1 ✗\n17 % 3 = 2 ✗\n17 % 4 = 1 ✗\n(17 % 5, 17 % 6... nu e nevoie, am verificat până la √17)",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ],
+      "output": "17 este PRIM"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 19,
+      "explanation": "💡 CONTRA-EXEMPLU: n = 15\n\nd=2: 15 % 2 = 1 ✗\nd=3: 15 % 3 = 0 ✓ → GĂSIT DIVIZOR!\n      prim = false, break\n\nRezultat: 15 NU este prim (15 = 3 × 5)\n\n🎯 La BAC: Optimizarea d*d<=n economisește timp și arată că înțelegi matematica!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004"
+        }
+      ],
+      "output": "17 este PRIM"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Neacoperirea cazurilor mici",
+      "wrong": "for (int d = 2; d * d <= n; d++)\n    if (n % d == 0) prim = false;\n// Pentru n=1: bucla nu ruleaza, prim ramane true!",
+      "correct": "if (n < 2) prim = false;\nelse for (int d = 2; d * d <= n; d++)\n    if (n % d == 0) prim = false;",
+      "explanation": "0 și 1 NU sunt prime! Trebuie tratate separat înainte de buclă."
+    },
+    {
+      "description": "Verificare până la n (ineficient)",
+      "wrong": "for (int d = 2; d < n; d++)  // FOARTE LENT pentru n mare!",
+      "correct": "for (int d = 2; d * d <= n; d++)  // Rapid!",
+      "explanation": "Verificarea până la √n e suficientă și mult mai rapidă. Pentru n=1000000, verifici 1000 numere în loc de 999998!"
+    },
+    {
+      "description": "Lipsa break-ului",
+      "wrong": "for (int d = 2; d * d <= n; d++)\n    if (n % d == 0) prim = false;\n// Continua sa verifice dupa ce a gasit divizor!",
+      "correct": "for (int d = 2; d * d <= n; d++)\n    if (n % d == 0) { prim = false; break; }",
+      "explanation": "Odată ce ai găsit un divizor, nu mai are sens să cauți altele. break oprește bucla imediat."
+    }
+  ],
+  "summary": "Un număr e prim dacă are exact 2 divizori (1 și el însuși). Verificare: presupui prim=true, apoi cauți un divizor d între 2 și √n (d*d<=n). Dacă găsești, prim=false și break. ATENȚIE: 0 și 1 NU sunt prime - tratează-le separat!",
+  "nextLessonId": "cmmdc-cmmmc"
+}

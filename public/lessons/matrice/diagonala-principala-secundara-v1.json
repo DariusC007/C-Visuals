@@ -1,0 +1,159 @@
+{
+  "id": "diagonala-principala-secundara",
+  "title": "Diagonala principală și secundară",
+  "version": 1,
+  "category": "matrice",
+  "difficulty": "mediu",
+  "estimatedMinutes": 28,
+  "objectives": [
+    "Să identifici elementele de pe diagonala principală",
+    "Să identifici elementele de pe diagonala secundară",
+    "Să aplici condițiile i==j și i+j==n-1"
+  ],
+  "prerequisites": ["parcurgere-linii-coloane"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[4][4] = {\n        {1, 2, 3, 4},\n        {5, 6, 7, 8},\n        {9, 10, 11, 12},\n        {13, 14, 15, 16}\n    };\n    int n = 4;\n    \n    // Diagonala PRINCIPALA: i == j\n    cout << \"Diagonala principala: \";\n    for (int i = 0; i < n; i++) {\n        cout << a[i][i] << \" \";\n    }\n    cout << endl;\n    \n    // Diagonala SECUNDARA: i + j == n - 1\n    cout << \"Diagonala secundara: \";\n    for (int i = 0; i < n; i++) {\n        cout << a[i][n-1-i] << \" \";\n    }\n    cout << endl;\n    \n    // Suma diagonalei principale\n    int suma = 0;\n    for (int i = 0; i < n; i++) {\n        suma += a[i][i];\n    }\n    cout << \"Suma diag. principale: \" << suma << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "📊 Matrice PĂTRATICĂ 4×4 (n=n linii și coloane)\n\n       j=0  j=1  j=2  j=3\ni=0  [ [1]   2    3   [4] ]\ni=1  [  5   [6]  [7]   8  ]\ni=2  [  9  [10] [11]  12  ]\ni=3  [[13]  14   15  [16] ]\n\n[X] = elemente pe diagonale",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 13,
+      "explanation": "📐 DIAGONALA PRINCIPALĂ:\n\nCondiție: i == j (linia = coloana)\n\nElemente: a[0][0], a[1][1], a[2][2], a[3][3]\nValori:      1,      6,     11,     16\n\n↘ Merge din colțul stânga-sus spre dreapta-jos",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ],
+      "output": "Diagonala principala: "
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 15,
+      "explanation": "Parcurgem cu o singură buclă!\n\ni=0: a[0][0] = 1\ni=1: a[1][1] = 6\ni=2: a[2][2] = 11\ni=3: a[3][3] = 16\n\n📌 TRUCUL: a[i][i] - același indice pentru linie și coloană!",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": "0→3",
+          "type": "int",
+          "address": "0x2004"
+        }
+      ],
+      "output": "Diagonala principala: 1 6 11 16 "
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 20,
+      "explanation": "📐 DIAGONALA SECUNDARĂ:\n\nCondiție: i + j == n - 1  (adică j = n - 1 - i)\n\nPentru n=4: i + j == 3\n\na[0][3]=4, a[1][2]=7, a[2][1]=10, a[3][0]=13\n\n↙ Merge din colțul dreapta-sus spre stânga-jos",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ],
+      "output": "Diagonala principala: 1 6 11 16 \nDiagonala secundara: "
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 22,
+      "explanation": "Parcurgem diagonala secundară:\n\ni=0: j = 4-1-0 = 3 → a[0][3] = 4\ni=1: j = 4-1-1 = 2 → a[1][2] = 7\ni=2: j = 4-1-2 = 1 → a[2][1] = 10\ni=3: j = 4-1-3 = 0 → a[3][0] = 13\n\n📌 TRUCUL: a[i][n-1-i]",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": "0→3",
+          "type": "int",
+          "address": "0x2004"
+        }
+      ],
+      "output": "Diagonala principala: 1 6 11 16 \nDiagonala secundara: 4 7 10 13 "
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 27,
+      "explanation": "📊 Calculăm SUMA diagonalei principale:\n\nsuma = 0\ni=0: suma += a[0][0] = 0 + 1 = 1\ni=1: suma += a[1][1] = 1 + 6 = 7\ni=2: suma += a[2][2] = 7 + 11 = 18\ni=3: suma += a[3][3] = 18 + 16 = 34",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 29,
+      "explanation": "Suma finală a diagonalei principale: 1 + 6 + 11 + 16 = 34",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 34,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ],
+      "output": "Diagonala principala: 1 6 11 16 \nDiagonala secundara: 4 7 10 13 \nSuma diag. principale: 34"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 33,
+      "explanation": "📝 REZUMAT - Diagonale:\n\n📐 DIAGONALA PRINCIPALĂ (↘):\n• Condiție: i == j\n• Acces direct: a[i][i]\n\n📐 DIAGONALA SECUNDARĂ (↙):\n• Condiție: i + j == n - 1\n• Acces direct: a[i][n-1-i]\n\n⚠️ IMPORTANT: Diagonalele există doar în matrice PĂTRATICE (n×n)!\n\n🎯 La BAC: Cerințe FOARTE frecvente!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Folosirea greșită a lui n la diagonala secundară",
+      "wrong": "// Pentru diagonala secundara\nif (i + j == n)  // GRESIT!\ncout << a[i][n-i];  // GRESIT!",
+      "correct": "// Pentru diagonala secundara\nif (i + j == n - 1)  // CORECT!\ncout << a[i][n-1-i];  // CORECT!",
+      "explanation": "Indexarea începe de la 0, deci ultima coloană e n-1, nu n. Condiția corectă e i+j==n-1."
+    },
+    {
+      "description": "Aplicarea pe matrice nepătratică",
+      "wrong": "int a[3][5];  // 3 linii, 5 coloane\n// Diagonala principala?  NU EXISTA propriu-zis!",
+      "correct": "int a[4][4];  // Matrice PATRATA\n// Acum diagonalele au sens",
+      "explanation": "Diagonalele propriu-zise există doar în matrici pătratice (n×n). Pentru n≠m, se vorbește de 'diagonale parțiale'."
+    }
+  ],
+  "summary": "Diagonala principală: elementele unde i==j, accesate cu a[i][i]. Diagonala secundară: elementele unde i+j==n-1, accesate cu a[i][n-1-i]. Ambele necesită matrice pătratică și se parcurg cu o singură buclă.",
+  "nextLessonId": "triunghiuri-matrice"
+}

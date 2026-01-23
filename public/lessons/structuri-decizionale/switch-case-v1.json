@@ -156,5 +156,5 @@
     }
   ],
   "summary": "În această lecție ai învățat structura switch-case care permite selectarea unui bloc de cod din mai multe opțiuni bazate pe valoarea unei variabile. Este utilă când ai multe valori posibile de verificat. Nu uita de break după fiecare case!",
-  "nextLessonId": null
+  "nextLessonId": "erori-frecvente-structuri-decizionale"
 }

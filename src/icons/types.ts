@@ -9,6 +9,7 @@ export type IconName =
   | 'grid'
   | 'toolbox'
   | 'graph'
+  | 'network'
   | 'book'
   | 'printer'
   | 'bulb'
@@ -31,3 +32,4 @@ export type IconName =
   | 'category'
   | 'undo'
   | 'redo'
+  | 'numbers'

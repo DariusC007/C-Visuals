@@ -1,0 +1,952 @@
+{
+  "id": "sortare-crescatoare-descrescatoare",
+  "title": "Sortare crescătoare și descrescătoare",
+  "version": 1,
+  "category": "algoritmi-sortare",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi diferența dintre sortarea crescătoare și descrescătoare",
+    "Să știi cum să modifici condiția de comparare pentru fiecare tip",
+    "Să eviți greșeala frecventă de a inversa condiția"
+  ],
+  "prerequisites": ["bubble-sort", "selection-sort"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[5] = {3, 1, 4, 1, 5};\n    int n = 5;\n    \n    // Sortare CRESCĂTOARE (mic → mare)\n    for (int i = 0; i < n-1; i++)\n        for (int j = 0; j < n-i-1; j++)\n            if (v[j] > v[j+1]) {  // > pentru CRESCĂTOR\n                int aux = v[j];\n                v[j] = v[j+1];\n                v[j+1] = aux;\n            }\n    \n    cout << \"Crescător: \";\n    for (int i = 0; i < n; i++)\n        cout << v[i] << \" \";\n    \n    // Resetăm vectorul\n    int w[5] = {3, 1, 4, 1, 5};\n    \n    // Sortare DESCRESCĂTOARE (mare → mic)\n    for (int i = 0; i < n-1; i++)\n        for (int j = 0; j < n-i-1; j++)\n            if (w[j] < w[j+1]) {  // < pentru DESCRESCĂTOR\n                int aux = w[j];\n                w[j] = w[j+1];\n                w[j+1] = aux;\n            }\n    \n    cout << \"\\nDescrescător: \";\n    for (int i = 0; i < n; i++)\n        cout << w[i] << \" \";\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm vectorul v = {3, 1, 4, 1, 5}. Vom demonstra cum să-l sortăm atât crescător cât și descrescător.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 8,
+      "explanation": "📈 SORTARE CRESCĂTOARE: Elementele vor fi aranjate de la cel mai mic la cel mai mare (1, 1, 3, 4, 5).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "Țintă",
+          "value": "1 1 3 4 5",
+          "type": "string",
+          "address": "goal"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "Prima trecere (i=0). Vom parcurge și compara perechi vecine.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 11,
+      "explanation": "j=0: Comparăm v[0]=3 cu v[1]=1. Condiția: 3 > 1? DA! Pentru sortare CRESCĂTOARE, dacă primul e MAI MARE, interschimbăm.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "Condiție",
+          "value": "v[j] > v[j+1]",
+          "type": "string",
+          "address": "cond"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 14,
+      "explanation": "După swap: {1, 3, 4, 1, 5}. Am 'împins' valoarea mai mare (3) spre dreapta.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1],
+          "swap": {"from": 0, "to": 1}
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 10,
+      "explanation": "j++ → j = 1",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 11,
+      "explanation": "j=1: Comparăm v[1]=3 cu v[2]=4. Este 3 > 4? NU! Nu interschimbăm.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2]
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "j++ → j = 2",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 11,
+      "explanation": "j=2: Comparăm v[2]=4 cu v[3]=1. Este 4 > 1? DA! Interschimbăm.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3]
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 14,
+      "explanation": "După swap: {1, 3, 1, 4, 5}",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 1, 4, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3],
+          "swap": {"from": 2, "to": 3}
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 10,
+      "explanation": "j++ → j = 3",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 1, 4, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "j",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 11,
+      "explanation": "j=3: Comparăm v[3]=4 cu v[4]=5. Este 4 > 5? NU! Trecerea 1 completă. Maximul (5) e pe ultima poziție.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 1, 4, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3, 4]
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 9,
+      "explanation": "i++ → i = 1. Trecerea 2.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 1, 4, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 11,
+      "explanation": "j=0: 1 > 3? NU!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 1, 4, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 10,
+      "explanation": "j++ → j = 1",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 1, 4, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 11,
+      "explanation": "j=1: 3 > 1? DA! Interschimbăm.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 3, 1, 4, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2]
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 14,
+      "explanation": "După swap: {1, 1, 3, 4, 5}",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 1, 3, 4, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1, 2],
+          "swap": {"from": 1, "to": 2}
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 10,
+      "explanation": "j++ → j = 2",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 1, 3, 4, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 11,
+      "explanation": "j=2: 3 > 4? NU! Trecerea 2 completă.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 1, 3, 4, 5],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3]
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 9,
+      "explanation": "Trecerile 3 și 4 nu mai fac swap-uri. Vectorul este deja sortat crescător!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 1, 3, 4, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 17,
+      "explanation": "Afișăm vectorul sortat crescător.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [1, 1, 3, 4, 5],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Crescător: 1 1 3 4 5 "
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 21,
+      "explanation": "📉 SORTARE DESCRESCĂTOARE: Acum sortăm același vector original de la cel mai mare la cel mai mic.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "Țintă",
+          "value": "5 4 3 1 1",
+          "type": "string",
+          "address": "goal"
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 24,
+      "explanation": "⚠️ DIFERENȚA CHEIE: Acum condiția este w[j] < w[j+1]. Dacă primul e MAI MIC, interschimbăm (îl 'împingem' spre dreapta pe cel mic).",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "Condiție",
+          "value": "w[j] < w[j+1]",
+          "type": "string",
+          "address": "cond",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 26,
+      "explanation": "j=0: w[0]=3 < w[1]=1? NU! (3 nu e mai mic ca 1)",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x201C"
+        }
+      ]
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 25,
+      "explanation": "j++ → j = 1",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x201C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 26,
+      "explanation": "j=1: w[1]=1 < w[2]=4? DA! Interschimbăm pentru a pune valoarea mai mică spre dreapta.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 1, 4, 1, 5],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [1, 2]
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x201C"
+        }
+      ]
+    },
+    {
+      "id": "step-27",
+      "lineNumber": 29,
+      "explanation": "După swap: {3, 4, 1, 1, 5}",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 4, 1, 1, 5],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [1, 2],
+          "swap": {"from": 1, "to": 2}
+        }
+      ]
+    },
+    {
+      "id": "step-28",
+      "lineNumber": 25,
+      "explanation": "j++ → j = 2",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 4, 1, 1, 5],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x201C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-29",
+      "lineNumber": 26,
+      "explanation": "j=2: w[2]=1 < w[3]=1? NU! (sunt egale)",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 4, 1, 1, 5],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [2, 3]
+        }
+      ]
+    },
+    {
+      "id": "step-30",
+      "lineNumber": 25,
+      "explanation": "j++ → j = 3",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 4, 1, 1, 5],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 3,
+          "type": "int",
+          "address": "0x201C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-31",
+      "lineNumber": 26,
+      "explanation": "j=3: w[3]=1 < w[4]=5? DA! Interschimbăm.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 4, 1, 1, 5],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [3, 4]
+        },
+        {
+          "name": "j",
+          "value": 3,
+          "type": "int",
+          "address": "0x201C"
+        }
+      ]
+    },
+    {
+      "id": "step-32",
+      "lineNumber": 29,
+      "explanation": "După swap: {3, 4, 1, 5, 1}. Trecerea 1 completă. MINIMUL (1) e pe ultima poziție!",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 4, 1, 5, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [3, 4],
+          "swap": {"from": 3, "to": 4}
+        }
+      ]
+    },
+    {
+      "id": "step-33",
+      "lineNumber": 24,
+      "explanation": "i++ → i = 1. Trecerea 2.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 4, 1, 5, 1],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-34",
+      "lineNumber": 26,
+      "explanation": "j=0: 3 < 4? DA! Swap.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [3, 4, 1, 5, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x201C"
+        }
+      ]
+    },
+    {
+      "id": "step-35",
+      "lineNumber": 29,
+      "explanation": "După swap: {4, 3, 1, 5, 1}",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 1, 5, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [0, 1],
+          "swap": {"from": 0, "to": 1}
+        }
+      ]
+    },
+    {
+      "id": "step-36",
+      "lineNumber": 25,
+      "explanation": "j++ → j = 1",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 1, 5, 1],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x201C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-37",
+      "lineNumber": 26,
+      "explanation": "j=1: 3 < 1? NU!",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 1, 5, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [1, 2]
+        }
+      ]
+    },
+    {
+      "id": "step-38",
+      "lineNumber": 25,
+      "explanation": "j++ → j = 2",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 1, 5, 1],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x201C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-39",
+      "lineNumber": 26,
+      "explanation": "j=2: 1 < 5? DA! Swap.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 1, 5, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [2, 3]
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x201C"
+        }
+      ]
+    },
+    {
+      "id": "step-40",
+      "lineNumber": 29,
+      "explanation": "După swap: {4, 3, 5, 1, 1}. Al 2-lea cel mai mic e pe penultima poziție.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 5, 1, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [2, 3],
+          "swap": {"from": 2, "to": 3}
+        }
+      ]
+    },
+    {
+      "id": "step-41",
+      "lineNumber": 24,
+      "explanation": "i++ → i = 2. Trecerea 3.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 5, 1, 1],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x2018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-42",
+      "lineNumber": 26,
+      "explanation": "j=0: 4 < 3? NU!",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 5, 1, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x201C"
+        }
+      ]
+    },
+    {
+      "id": "step-43",
+      "lineNumber": 25,
+      "explanation": "j++ → j = 1",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 5, 1, 1],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x201C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-44",
+      "lineNumber": 26,
+      "explanation": "j=1: 3 < 5? DA! Swap.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 3, 5, 1, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [1, 2]
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x201C"
+        }
+      ]
+    },
+    {
+      "id": "step-45",
+      "lineNumber": 29,
+      "explanation": "După swap: {4, 5, 3, 1, 1}",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 5, 3, 1, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [1, 2],
+          "swap": {"from": 1, "to": 2}
+        }
+      ]
+    },
+    {
+      "id": "step-46",
+      "lineNumber": 24,
+      "explanation": "i++ → i = 3. Trecerea 4 (ultima).",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 5, 3, 1, 1],
+          "type": "int[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x2018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-47",
+      "lineNumber": 26,
+      "explanation": "j=0: 4 < 5? DA! Ultimul swap necesar.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [4, 5, 3, 1, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [0, 1]
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x201C"
+        }
+      ]
+    },
+    {
+      "id": "step-48",
+      "lineNumber": 29,
+      "explanation": "După swap: {5, 4, 3, 1, 1}. Vectorul este sortat DESCRESCĂTOR!",
+      "memory": [
+        {
+          "name": "w",
+          "value": [5, 4, 3, 1, 1],
+          "type": "int[]",
+          "address": "0x2000",
+          "highlightedIndices": [0, 1],
+          "swap": {"from": 0, "to": 1}
+        }
+      ]
+    },
+    {
+      "id": "step-49",
+      "lineNumber": 32,
+      "explanation": "Afișăm vectorul sortat descrescător.",
+      "memory": [
+        {
+          "name": "w",
+          "value": [5, 4, 3, 1, 1],
+          "type": "int[]",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Crescător: 1 1 3 4 5 \nDescrescător: 5 4 3 1 1 "
+    },
+    {
+      "id": "step-50",
+      "lineNumber": 35,
+      "explanation": "📝 REZUMAT:\n\n• CRESCĂTOR: if(v[j] > v[j+1]) → împinge valoarea MARE la dreapta → cel mai mare ajunge pe ultima poziție\n\n• DESCRESCĂTOR: if(v[j] < v[j+1]) → împinge valoarea MICĂ la dreapta → cel mai mic ajunge pe ultima poziție\n\n⚠️ La Bac: citește cerința cu atenție! 'Crescător' și 'descrescător' pot fi inversate în formulare.",
+      "memory": [
+        {
+          "name": "Crescător",
+          "value": "> (mare dreapta)",
+          "type": "string",
+          "address": "rule"
+        },
+        {
+          "name": "Descrescător",
+          "value": "< (mic dreapta)",
+          "type": "string",
+          "address": "rule"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Inversarea operatorului de comparație",
+      "wrong": "// Vreau crescător, dar am scris:\nif (v[j] < v[j+1]) swap(...);",
+      "correct": "// Pentru crescător:\nif (v[j] > v[j+1]) swap(...);",
+      "explanation": "Pentru CRESCĂTOR folosim >, pentru DESCRESCĂTOR folosim <. E ușor de confundat! Gândește-te ce vrei să 'împingi' spre dreapta."
+    },
+    {
+      "description": "Schimbarea limitelor în loc de operator",
+      "wrong": "// Încerc descrescător schimbând for:\nfor(i = n-1; i >= 0; i--)",
+      "correct": "// Descrescător se face schimbând CONDIȚIA:\nif(v[j] < v[j+1])",
+      "explanation": "Limitele buclelor rămân la fel! Doar operatorul de comparație se schimbă pentru a inversa ordinea."
+    },
+    {
+      "description": "Confuzie la Selection Sort",
+      "wrong": "// Pentru crescător Selection Sort:\nif(v[j] > v[poz]) poz = j;  // GREȘIT!",
+      "correct": "// Pentru crescător, căutăm MINIM:\nif(v[j] < v[poz]) poz = j;",
+      "explanation": "La Selection Sort, pentru CRESCĂTOR căutăm MINIM (operatorul <). Pentru DESCRESCĂTOR căutăm MAXIM (operatorul >). E invers față de Bubble Sort!"
+    }
+  ],
+  "summary": "Diferența între sortarea crescătoare și descrescătoare este UN SINGUR OPERATOR:\n\n• Bubble Sort CRESCĂTOR: if(v[j] > v[j+1]) - împinge marele la dreapta\n• Bubble Sort DESCRESCĂTOR: if(v[j] < v[j+1]) - împinge micul la dreapta\n\n• Selection Sort CRESCĂTOR: caută MINIM cu <\n• Selection Sort DESCRESCĂTOR: caută MAXIM cu >\n\nLa Bac, verifică de două ori operatorul de comparație!",
+  "nextLessonId": "erori-frecvente-sortare"
+}

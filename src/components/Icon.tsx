@@ -114,6 +114,56 @@ export function Icon({
           <path d="M7 9l0 6" />
         </svg>
       )
+    case 'network':
+      return (
+        <svg viewBox="0 0 32 32" {...common}>
+          {/* Edges */}
+          <path d="M8 5.5 24 5.5" strokeWidth={strokeWidth} />
+          <path d="M8 5.5 4 14" strokeWidth={strokeWidth} />
+          <path d="M8 5.5 12 14" strokeWidth={strokeWidth} />
+          <path d="M24 5.5 20 14" strokeWidth={strokeWidth} />
+          <path d="M24 5.5 28 14" strokeWidth={strokeWidth} />
+          <path d="M4 14 12 14" strokeWidth={strokeWidth} />
+          <path d="M4 14 4 24" strokeWidth={strokeWidth} />
+          <path d="M12 14 4 24" strokeWidth={strokeWidth} />
+          <path d="M12 14 16 18" strokeWidth={strokeWidth} />
+          <path d="M20 14 16 18" strokeWidth={strokeWidth} />
+          <path d="M20 14 28 14" strokeWidth={strokeWidth} />
+          <path d="M28 14 28 24" strokeWidth={strokeWidth} />
+          <path d="M4 24 12 28" strokeWidth={strokeWidth} />
+          <path d="M4 24 16 24" strokeWidth={strokeWidth} />
+          <path d="M16 18 16 24" strokeWidth={strokeWidth} />
+          <path d="M16 24 28 24" strokeWidth={strokeWidth} />
+          <path d="M16 24 24 28" strokeWidth={strokeWidth} />
+          <path d="M12 28 24 28" strokeWidth={strokeWidth} />
+
+          {/* Nodes */}
+          <circle cx="8" cy="5.5" r="2.2" fill={color} />
+          <circle cx="8" cy="5.5" r="0.9" fill="white" />
+          <circle cx="24" cy="5.5" r="2.2" fill={color} />
+          <circle cx="24" cy="5.5" r="0.9" fill="white" />
+          <circle cx="4" cy="14" r="2.2" fill={color} />
+          <circle cx="4" cy="14" r="0.9" fill="white" />
+          <circle cx="28" cy="14" r="2.2" fill={color} />
+          <circle cx="28" cy="14" r="0.9" fill="white" />
+          <circle cx="12" cy="14" r="2.2" fill={color} />
+          <circle cx="12" cy="14" r="0.9" fill="white" />
+          <circle cx="20" cy="14" r="2.2" fill={color} />
+          <circle cx="20" cy="14" r="0.9" fill="white" />
+          <circle cx="4" cy="24" r="2.2" fill={color} />
+          <circle cx="4" cy="24" r="0.9" fill="white" />
+          <circle cx="16" cy="18" r="2.2" fill={color} />
+          <circle cx="16" cy="18" r="0.9" fill="white" />
+          <circle cx="16" cy="24" r="2.2" fill={color} />
+          <circle cx="16" cy="24" r="0.9" fill="white" />
+          <circle cx="28" cy="24" r="2.2" fill={color} />
+          <circle cx="28" cy="24" r="0.9" fill="white" />
+          <circle cx="12" cy="28" r="2.2" fill={color} />
+          <circle cx="12" cy="28" r="0.9" fill="white" />
+          <circle cx="24" cy="28" r="2.2" fill={color} />
+          <circle cx="24" cy="28" r="0.9" fill="white" />
+        </svg>
+      )
     case 'book':
       return (
         <svg viewBox="0 0 24 24" {...common}>
@@ -286,6 +336,14 @@ export function Icon({
         <svg viewBox="0 0 24 24" {...common}>
           <path d="M21 7v6h-6" />
           <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 7.7 4.3L21 13" />
+        </svg>
+      )
+    case 'numbers':
+      return (
+        <svg viewBox="0 0 24 24" {...common}>
+          <text x="4" y="12" fontSize="8" fill={color} stroke="none" fontWeight="bold">12</text>
+          <text x="12" y="20" fontSize="8" fill={color} stroke="none" fontWeight="bold">34</text>
+          <path d="M8 14l8-8" />
         </svg>
       )
     default:

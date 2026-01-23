@@ -1,0 +1,96 @@
+{
+  "id": "if-else-imbricat",
+  "title": "Structuri if-else Imbricate",
+  "version": 1,
+  "category": "structuri-decizionale",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să construiești decizii multiple folosind if-uri imbricate",
+    "Să urmărești corect prioritatea evaluării condițiilor",
+    "Să identifici care ramură se execută în structuri complexe"
+  ],
+  "prerequisites": ["if-else", "operatori-logici"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 8;\n\n    if (a > 0) {\n        if (a % 2 == 0) {\n            cout << \"Pozitiv si par\" << endl;\n        } else {\n            cout << \"Pozitiv si impar\" << endl;\n        }\n    } else {\n        cout << \"Negativ sau zero\" << endl;\n    }\n\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm a = 8. Vom testa dacă este pozitiv și dacă este par sau impar.",
+      "memory": [
+        { "name": "a", "value": 8, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Prima condiție: a > 0, adică 8 > 0. ADEVĂRAT! Intrăm în blocul if exterior.",
+      "memory": [
+        { "name": "a", "value": 8, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "If imbricat: evaluăm a % 2 == 0, adică 8 % 2 == 0, deci 0 == 0. ADEVĂRAT! a este par.",
+      "memory": [
+        { "name": "a", "value": 8, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Ambele condiții au fost adevărate, deci afișăm mesajul pentru număr pozitiv și par.",
+      "memory": [
+        { "name": "a", "value": 8, "type": "int", "address": "0x1000" }
+      ],
+      "output": "Pozitiv si par"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "Else-ul interior (liniile 10-11) NU se execută deoarece condiția a % 2 == 0 a fost adevărată.",
+      "memory": [
+        { "name": "a", "value": 8, "type": "int", "address": "0x1000" }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 13,
+      "explanation": "Else-ul exterior (liniile 13-14) NU se execută deoarece condiția a > 0 a fost adevărată.",
+      "memory": [
+        { "name": "a", "value": 8, "type": "int", "address": "0x1000" }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 17,
+      "explanation": "Programul se termină. Am trecut prin 2 condiții: a > 0 (true) și a % 2 == 0 (true).",
+      "memory": [
+        { "name": "a", "value": 8, "type": "int", "address": "0x1000" }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia la care else aparține fiecare if",
+      "wrong": "if (a > 0)\n    if (a < 10)\n        cout << \"Mic pozitiv\";\nelse\n    cout << \"???\"  // La care if aparține?",
+      "correct": "if (a > 0) {\n    if (a < 10) {\n        cout << \"Mic pozitiv\";\n    }\n} else {\n    cout << \"Negativ\";\n}",
+      "explanation": "Fără acolade, else-ul se atașează la cel mai apropiat if. Folosește acolade pentru claritate!"
+    },
+    {
+      "description": "Lipsa acoladelor în if-uri imbricate",
+      "wrong": "if (a > 0)\n    if (b > 0)\n        cout << \"Ambele pozitive\";",
+      "correct": "if (a > 0) {\n    if (b > 0) {\n        cout << \"Ambele pozitive\";\n    }\n}",
+      "explanation": "La Bac, acoladele fac codul mai clar și evită confuziile despre care bloc aparține căruia."
+    },
+    {
+      "description": "Neînțelegerea ordinii de evaluare",
+      "wrong": "// Credem că se evaluează simultan",
+      "correct": "// Se evaluează de sus în jos, pas cu pas",
+      "explanation": "Condițiile se evaluează în ordine. If-ul interior se evaluează DOAR dacă if-ul exterior a fost adevărat."
+    }
+  ],
+  "summary": "Structurile if-else imbricate permit decizii pe mai multe niveluri. Condiția interioară se evaluează DOAR dacă cea exterioară a fost adevărată. La Bac, urmărește pas cu pas fiecare evaluare.",
+  "nextLessonId": "else-if"
+}

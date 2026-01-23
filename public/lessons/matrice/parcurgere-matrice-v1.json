@@ -550,5 +550,5 @@
     }
   ],
   "summary": "Parcurgerea unei matrice necesită două bucle for imbricate: bucla exterioară pentru linii (i) și cea interioară pentru coloane (j). Pattern-ul standard este: for i, for j, procesează mat[i][j]. Nu uita de endl între linii pentru afișare frumoasă!",
-  "nextLessonId": null
+  "nextLessonId": "citire-afisare-matrice"
 }

@@ -1,0 +1,241 @@
+{
+  "id": "citire-afisare-matrice",
+  "title": "Citirea și afișarea unei matrice",
+  "version": 1,
+  "category": "matrice",
+  "difficulty": "mediu",
+  "estimatedMinutes": 22,
+  "objectives": [
+    "Să citești corect elementele unei matrice de la tastatură",
+    "Să afișezi o matrice sub formă de tabel",
+    "Să înțelegi ordinea parcurgerii la citire"
+  ],
+  "prerequisites": ["declarare-matrice"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[10][10];\n    int n, m;\n    \n    // Citim dimensiunile\n    cout << \"Linii: \"; cin >> n;\n    cout << \"Coloane: \"; cin >> m;\n    \n    // Citim elementele\n    cout << \"Introduceti elementele:\" << endl;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            cin >> a[i][j];\n        }\n    }\n    \n    // Afisam matricea\n    cout << \"Matricea este:\" << endl;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            cout << a[i][j] << \" \";\n        }\n        cout << endl;\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "📦 Declarăm matricea a[10][10] - poate avea maxim 10 linii și 10 coloane.\n\nÎn C++, trebuie să declarăm dimensiunea maximă, apoi citim câte linii și coloane folosim efectiv.",
+      "memory": [
+        {
+          "name": "a[10][10]",
+          "value": "nedefinit",
+          "type": "int[][]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 9,
+      "explanation": "Citim dimensiunile: n = 2 linii, m = 3 coloane.\n\nUtilizatorul introduce: 2 și 3",
+      "memory": [
+        {
+          "name": "a[10][10]",
+          "value": "nedefinit",
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ],
+      "output": "Linii: 2\nColoane: 3"
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 14,
+      "explanation": "🔄 CITIREA: Două bucle imbricate\n\n• Bucla exterioară (i) → parcurge LINIILE\n• Bucla interioară (j) → parcurge COLOANELE\n\nOrdine: linia 0 complet, apoi linia 1, etc.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "m",
+          "value": 3,
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 16,
+      "explanation": "i=0, j=0: Citim a[0][0] = 1\n\nPrimul element (colțul stânga-sus)",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, "?", "?"], ["?", "?", "?"]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x200C"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 16,
+      "explanation": "i=0, j=1: Citim a[0][1] = 2\ni=0, j=2: Citim a[0][2] = 3\n\n→ Prima linie completă!",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3], ["?", "?", "?"]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x200C"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 16,
+      "explanation": "i=1: Trecem la a doua linie\n\nj=0: a[1][0] = 4\nj=1: a[1][1] = 5\nj=2: a[1][2] = 6",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3], [4, 5, 6]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x200C"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 21,
+      "explanation": "📤 AFIȘAREA: Aceleași bucle imbricate!\n\nPentru fiecare linie i:\n• Afișăm toate elementele j pe același rând\n• La final punem endl (linie nouă)",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3], [4, 5, 6]],
+          "type": "int[][]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 23,
+      "explanation": "i=0: Afișăm linia 0\n\na[0][0]=1, a[0][1]=2, a[0][2]=3\nPoi endl → trecem pe rând nou",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3], [4, 5, 6]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 "
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 23,
+      "explanation": "i=1: Afișăm linia 1\n\na[1][0]=4, a[1][1]=5, a[1][2]=6",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3], [4, 5, 6]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 \n4 5 6 "
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 28,
+      "explanation": "📝 REZUMAT - Citire/Afișare Matrice:\n\n🔑 Schema pentru CITIRE:\nfor(i=0; i<n; i++)\n  for(j=0; j<m; j++)\n    cin >> a[i][j];\n\n🔑 Schema pentru AFIȘARE:\nfor(i=0; i<n; i++) {\n  for(j=0; j<m; j++)\n    cout << a[i][j] << \" \";\n  cout << endl;\n}\n\n🎯 La BAC: Aproape TOATE problemele încep cu citirea matricei!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Ordinea greșită a buclelor",
+      "wrong": "for(j=0; j<m; j++)\n  for(i=0; i<n; i++)\n    cin >> a[i][j];  // Citeste pe COLOANE!",
+      "correct": "for(i=0; i<n; i++)\n  for(j=0; j<m; j++)\n    cin >> a[i][j];  // Citeste pe LINII",
+      "explanation": "În mod standard, citirea se face pe LINII: întâi completăm linia 0, apoi linia 1, etc."
+    },
+    {
+      "description": "Lipsa endl la afișare",
+      "wrong": "for(i=0;i<n;i++)\n  for(j=0;j<m;j++)\n    cout << a[i][j] << \" \";\n// Totul pe un singur rand!",
+      "correct": "for(i=0;i<n;i++) {\n  for(j=0;j<m;j++)\n    cout << a[i][j] << \" \";\n  cout << endl;  // Rand nou dupa fiecare linie!\n}",
+      "explanation": "Fără endl, toate elementele apar pe un singur rând, nu ca tabel."
+    }
+  ],
+  "summary": "Citirea și afișarea matricelor folosesc două bucle imbricate: bucla exterioară (i) pentru linii și bucla interioară (j) pentru coloane. La afișare, adăugăm endl după fiecare linie pentru format de tabel.",
+  "nextLessonId": "parcurgere-linii-coloane"
+}

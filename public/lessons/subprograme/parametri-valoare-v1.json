@@ -1,0 +1,337 @@
+{
+  "id": "parametri-valoare",
+  "title": "Parametri transmiși prin valoare",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi că parametrii prin valoare sunt COPII ale argumentelor",
+    "Să observi că modificările NU afectează variabilele originale",
+    "Să știi când să folosești transmiterea prin valoare"
+  ],
+  "prerequisites": ["apel-functie"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nvoid modifica(int x) {\n    cout << \"In functie, x initial: \" << x << endl;\n    x = 100;\n    cout << \"In functie, x modificat: \" << x << endl;\n}\n\nint calcul(int a) {\n    a = a * 2;\n    return a;\n}\n\nint main() {\n    int numar = 5;\n    cout << \"Inainte de apel: numar = \" << numar << endl;\n    \n    modifica(numar);\n    \n    cout << \"Dupa apel: numar = \" << numar << endl;\n    \n    int rezultat = calcul(numar);\n    cout << \"Dupa calcul: numar = \" << numar << endl;\n    cout << \"Rezultat: \" << rezultat << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "Funcția 'modifica' primește parametrul x PRIN VALOARE (fără &). Aceasta înseamnă că x este o COPIE a argumentului.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 10,
+      "explanation": "Funcția 'calcul' primește a prin valoare, îl modifică și returnează rezultatul.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 15,
+      "explanation": "În main(), declarăm numar = 5.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 16,
+      "explanation": "Afișăm valoarea inițială: 'Inainte de apel: numar = 5'",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Inainte de apel: numar = 5"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 18,
+      "explanation": "📞 APELĂM modifica(numar), adică modifica(5). Valoarea 5 va fi COPIATĂ în parametrul x.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 4,
+      "explanation": "➡️ INTRĂM în funcția modifica.\n\n⚠️ IMPORTANT: x este o COPIE independentă a lui numar!\nx și numar sunt în LOCAȚII DE MEMORIE DIFERITE.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x (COPIE)",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 5,
+      "explanation": "Afișăm: 'In functie, x initial: 5'",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x (COPIE)",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Inainte de apel: numar = 5\nIn functie, x initial: 5"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 6,
+      "explanation": "Modificăm x = 100. Dar x este doar o COPIE!\n\nObservă: numar RĂMÂNE 5! Modificarea lui x NU afectează numar.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x (COPIE)",
+          "value": 100,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 5
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 7,
+      "explanation": "Afișăm: 'In functie, x modificat: 100'",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "x (COPIE)",
+          "value": 100,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Inainte de apel: numar = 5\nIn functie, x initial: 5\nIn functie, x modificat: 100"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 8,
+      "explanation": "⬅️ Funcția se termină. x este DISTRUS. Ne întoarcem în main().",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 20,
+      "explanation": "✨ SURPRIZĂ pentru începători: numar este TOT 5!\n\nModificarea lui x în funcție NU a afectat numar, pentru că x era doar o COPIE.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ],
+      "output": "Inainte de apel: numar = 5\nIn functie, x initial: 5\nIn functie, x modificat: 100\nDupa apel: numar = 5"
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 22,
+      "explanation": "📞 Apelăm calcul(numar). Din nou, a va fi o COPIE a lui numar.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 10,
+      "explanation": "➡️ INTRĂM în calcul. a = 5 (copie).",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "a (COPIE)",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 11,
+      "explanation": "Modificăm a = a * 2 = 5 * 2 = 10. Dar numar rămâne 5!",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "a (COPIE)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 5
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 12,
+      "explanation": "Returnăm a = 10. Dacă vrem să folosim rezultatul, trebuie să-l salvăm!",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "return",
+          "value": 10,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 22,
+      "explanation": "⬅️ Ne întoarcem. rezultat = 10.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "rezultat",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 23,
+      "explanation": "numar este ÎNCĂ 5! Modificarea în funcție nu l-a afectat.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "rezultat",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Inainte de apel: numar = 5\nIn functie, x initial: 5\nIn functie, x modificat: 100\nDupa apel: numar = 5\nDupa calcul: numar = 5"
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 24,
+      "explanation": "Afișăm rezultatul returnat: 10.",
+      "memory": [
+        {
+          "name": "numar",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "rezultat",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Inainte de apel: numar = 5\nIn functie, x initial: 5\nIn functie, x modificat: 100\nDupa apel: numar = 5\nDupa calcul: numar = 5\nRezultat: 10"
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 26,
+      "explanation": "📝 REZUMAT - Transmitere prin VALOARE:\n\n• Parametrul este o COPIE a argumentului\n• Modificările în funcție NU afectează originalul\n• Folosit pentru funcții de CALCUL care returnează rezultate\n• Dacă vrei să modifici originalul, folosește REFERINȚĂ (&)",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Așteptarea modificării variabilei originale",
+      "wrong": "void seteazaZero(int x) { x = 0; }\nint n = 5;\nseteazaZero(n);\n// Greșit: n este ÎNCĂ 5!",
+      "correct": "void seteazaZero(int &x) { x = 0; }  // Cu referință\nint n = 5;\nseteazaZero(n);\n// Corect: n devine 0",
+      "explanation": "Fără &, parametrul e o copie. Modificarea nu afectează originalul. Folosește referință dacă vrei să modifici."
+    },
+    {
+      "description": "Confuzia între parametru și argument",
+      "wrong": "// Cred că numar și x sunt același lucru",
+      "correct": "// numar este la adresa 0x1000\n// x este la adresa 0x2000 (copie independentă)",
+      "explanation": "Chiar dacă au aceeași valoare inițial, parametrul (x) și argumentul (numar) sunt variabile DIFERITE în locații de memorie diferite."
+    }
+  ],
+  "summary": "La transmiterea prin VALOARE, funcția primește o COPIE a argumentului. Orice modificare a parametrului în funcție NU afectează variabila originală din apelant. Acest lucru este util pentru funcții de calcul care trebuie să returneze un rezultat fără să modifice datele de intrare.",
+  "nextLessonId": "parametri-referinta"
+}

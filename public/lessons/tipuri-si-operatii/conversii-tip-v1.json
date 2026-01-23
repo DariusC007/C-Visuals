@@ -1,0 +1,87 @@
+{
+  "id": "conversii-tip",
+  "title": "Conversii de Tip (Type Casting)",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "mediu",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să distingi conversiile implicite de cele explicite (cast)",
+    "Să eviți pierderea de informație la împărțiri între int-uri",
+    "Să aplici cast-uri corecte în calcule Bac"
+  ],
+  "prerequisites": ["tipuri-de-date", "operatori-aritmetici"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 5, b = 2;\n    double x = a / b;           // conversie implicita: int -> int, apoi rezultat promovat la double\n    double y = (double)a / b;   // conversie explicita pentru impartire reala\n\n    cout << \"a/b fara cast: \" << x << endl;\n    cout << \"a/b cu cast: \" << y << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Setăm a = 5 și b = 2 pentru a demonstra împărțirea întreagă versus reală.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 2, "type": "int", "address": "0x1004" }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "x = a / b; ambele operanzi sunt int, deci rezultatul intermediar este tot int (5/2 = 2). Abia apoi 2 este promovat la double. Se pierde partea zecimală.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "x", "value": 2.0, "type": "float", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "y = (double)a / b; cast-ul face ca primul operand( a ) să fie double, deci împărțirea se face în virgulă: 5.0 / 2 = 2.5.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "x", "value": 2.0, "type": "float", "address": "0x1008" },
+        { "name": "y", "value": 2.5, "type": "float", "address": "0x1010", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Afișăm rezultatele pentru a evidenția diferența dintre conversie implicită și explicită.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "x", "value": 2.0, "type": "float", "address": "0x1008" },
+        { "name": "y", "value": 2.5, "type": "float", "address": "0x1010" }
+      ],
+      "output": "a/b fara cast: 2"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "Afișăm rezultatele pentru a evidenția diferența dintre conversie implicită și explicită.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "x", "value": 2.0, "type": "float", "address": "0x1008" },
+        { "name": "y", "value": 2.5, "type": "float", "address": "0x1010" }
+      ],
+      "output": "a/b cu cast: 2.5"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Împărțire între int-uri când se dorește zecimal",
+      "wrong": "double medie = suma / n; // suma si n sunt int",
+      "correct": "double medie = (double)suma / n;",
+      "explanation": "Fără cast, rezultatul intermediar trunchiază zecimalele și media devine greșită."
+    },
+    {
+      "description": "Cast după operație, prea târziu",
+      "wrong": "double r = (double)(a / b);",
+      "correct": "double r = (double)a / b;",
+      "explanation": "Dacă împărțirea s-a făcut deja între int-uri, cast-ul doar convertește rezultatul trunchiat."
+    }
+  ],
+  "summary": "Conversiile implicite pot pierde informație (ex: împărțire întreagă). Cast-ul explicit promovează operanzii înainte de calcul, păstrând rezultatul corect în Bac.",
+  "nextLessonId": "tipul-char-ascii"
+}

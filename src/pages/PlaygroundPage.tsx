@@ -46,6 +46,7 @@ export function PlaygroundPage() {
     if (currentState?.explanation) {
       announce(currentState.explanation)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentState?.stepIndex])
 
   useEffect(() => {

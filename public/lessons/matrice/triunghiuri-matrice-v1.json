@@ -1,0 +1,163 @@
+{
+  "id": "triunghiuri-matrice",
+  "title": "Triunghiuri în matrice",
+  "version": 1,
+  "category": "matrice",
+  "difficulty": "mediu",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Să identifici zonele triunghiulare ale unei matrici",
+    "Să aplici condițiile i<j, i>j pentru diagonala principală",
+    "Să aplici condițiile pentru diagonala secundară"
+  ],
+  "prerequisites": ["diagonala-principala-secundara"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[4][4] = {\n        {1, 2, 3, 4},\n        {5, 6, 7, 8},\n        {9, 10, 11, 12},\n        {13, 14, 15, 16}\n    };\n    int n = 4;\n    \n    // Deasupra diagonalei principale: i < j\n    cout << \"Deasupra diag. principale (i<j):\" << endl;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            if (i < j)\n                cout << a[i][j] << \" \";\n        }\n    }\n    cout << endl;\n    \n    // Sub diagonala principala: i > j\n    cout << \"Sub diag. principala (i>j):\" << endl;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            if (i > j)\n                cout << a[i][j] << \" \";\n        }\n    }\n    cout << endl;\n    \n    // Suma elementelor de sub diagonala principala\n    int suma = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            suma += a[i][j];\n        }\n    }\n    cout << \"Suma sub diag. principala: \" << suma << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "📊 Matrice 4×4 cu zonele colorate:\n\n       j=0  j=1  j=2  j=3\ni=0  [ [1]   2    3    4  ]  ← 2,3,4 DEASUPRA\ni=1  [  5   [6]   7    8  ]  ← 7,8 DEASUPRA\ni=2  [  9   10  [11]  12  ]  ← 12 DEASUPRA\ni=3  [ 13   14   15  [16] ]\n       ↑    ↑    ↑\n      SUB  SUB  SUB\n\n[X] = diagonala principală",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 13,
+      "explanation": "🔺 DEASUPRA DIAGONALEI PRINCIPALE:\n\nCondiție: i < j (linia mai mică decât coloana)\n\nElemente: a[0][1]=2, a[0][2]=3, a[0][3]=4\n          a[1][2]=7, a[1][3]=8\n          a[2][3]=12\n\n→ Formează un TRIUNGHI în colțul dreapta-sus",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ],
+      "output": "Deasupra diag. principale (i<j):"
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 17,
+      "explanation": "Parcurgem și verificăm i < j:\n\ni=0: j=1,2,3 → a[0][1]=2, a[0][2]=3, a[0][3]=4\ni=1: j=2,3 → a[1][2]=7, a[1][3]=8\ni=2: j=3 → a[2][3]=12\ni=3: niciun j > 3",
+      "memory": [
+        {
+          "name": "i",
+          "value": "0→3",
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "j",
+          "value": "0→3",
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Deasupra diag. principale (i<j):\n2 3 4 7 8 12 "
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 23,
+      "explanation": "🔻 SUB DIAGONALA PRINCIPALĂ:\n\nCondiție: i > j (linia mai mare decât coloana)\n\nElemente: a[1][0]=5\n          a[2][0]=9, a[2][1]=10\n          a[3][0]=13, a[3][1]=14, a[3][2]=15\n\n→ Formează un TRIUNGHI în colțul stânga-jos",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ],
+      "output": "Deasupra diag. principale (i<j):\n2 3 4 7 8 12 \nSub diag. principala (i>j):"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 27,
+      "explanation": "Parcurgem și verificăm i > j:\n\ni=0: niciun j < 0\ni=1: j=0 → a[1][0]=5\ni=2: j=0,1 → a[2][0]=9, a[2][1]=10\ni=3: j=0,1,2 → a[3][0]=13, a[3][1]=14, a[3][2]=15",
+      "memory": [
+        {
+          "name": "i",
+          "value": "0→3",
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "j",
+          "value": "0→3",
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Deasupra diag. principale (i<j):\n2 3 4 7 8 12 \nSub diag. principala (i>j):\n5 9 10 13 14 15 "
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 33,
+      "explanation": "💡 OPTIMIZARE: Parcurgere directă (fără if)\n\nPentru SUB diagonală:\nfor(i=1; i<n; i++)     // de la linia 1\n  for(j=0; j<i; j++)   // j merge doar până la i-1\n\nAstfel parcurgem DOAR elementele dorite!",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x200C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 35,
+      "explanation": "i=1: j=0 → suma += 5 = 5\ni=2: j=0,1 → suma += 9 + 10 = 24\ni=3: j=0,1,2 → suma += 13 + 14 + 15 = 66",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 66,
+          "type": "int",
+          "address": "0x200C",
+          "highlighted": true
+        }
+      ],
+      "output": "Deasupra diag. principale (i<j):\n2 3 4 7 8 12 \nSub diag. principala (i>j):\n5 9 10 13 14 15 \nSuma sub diag. principala: 66"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 40,
+      "explanation": "📝 REZUMAT - Zonele Matricei (diag. principală):\n\n🔺 DEASUPRA: i < j\n• Triunghi dreapta-sus\n• Optimizat: for(i) for(j=i+1; j<n)\n\n🔻 SUB: i > j\n• Triunghi stânga-jos\n• Optimizat: for(i=1) for(j=0; j<i)\n\n📐 PE DIAGONALĂ: i == j\n\n🎯 La BAC: \"Elementele de sub/deasupra diagonalei\" - CLASIC!",
+      "memory": []
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 40,
+      "explanation": "📊 BONUS - Zone față de diagonala SECUNDARĂ:\n\n       j=0  j=1  j=2  j=3\ni=0  [  1    2    3   [4] ]  ← 1,2,3 DEASUPRA sec.\ni=1  [  5    6   [7]   8  ]  ← 5,6 DEASUPRA sec.\ni=2  [  9   [10]  11   12 ]  ← 9 DEASUPRA sec.\ni=3  [[13]  14   15   16  ]\n                  ↑    ↑\n               SUB   SUB sec.\n\n🔺 DEASUPRA diag. sec.: i + j < n - 1\n🔻 SUB diag. sec.: i + j > n - 1",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între < și <= la condiții",
+      "wrong": "if (i <= j)  // Include si diagonala!\ncout << a[i][j];",
+      "correct": "if (i < j)   // STRICT deasupra diagonalei\ncout << a[i][j];",
+      "explanation": "i <= j include și diagonala (i==j). Folosește < sau > pentru a exclude diagonala."
+    },
+    {
+      "description": "Limite greșite la parcurgerea optimizată",
+      "wrong": "// Pentru deasupra diagonalei\nfor(i=0;i<n;i++)\n  for(j=i;j<n;j++)  // Include diagonala!",
+      "correct": "// Pentru deasupra diagonalei\nfor(i=0;i<n;i++)\n  for(j=i+1;j<n;j++)  // Exclude diagonala",
+      "explanation": "La optimizare, j trebuie să înceapă de la i+1 pentru a exclude diagonala."
+    }
+  ],
+  "summary": "Zonele triunghiulare: DEASUPRA diagonalei principale (i<j) - colț dreapta-sus; SUB diagonala principală (i>j) - colț stânga-jos. Pentru diagonala secundară: deasupra (i+j<n-1), sub (i+j>n-1). Se pot parcurge optimizat fără if.",
+  "nextLessonId": "prelucrari-elementare-matrice"
+}

@@ -1,0 +1,202 @@
+{
+  "id": "erori-frecvente-bucle",
+  "title": "Erori Frecvente la Bac – Structuri Repetitive",
+  "version": 1,
+  "category": "structuri-repetitive",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să identifici buclele infinite înainte de a le scrie",
+    "Să numeri corect iterațiile unei bucle",
+    "Să eviți greșelile tipice de la Bac"
+  ],
+  "prerequisites": ["parcurgere-for", "while-loop", "structura-do-while"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Eroare 1: Bucla infinita - conditie gresita\n    int i = 1;\n    // while (i >= 1) { cout << i; i++; }  // ATENTIE: bucla infinita!\n\n    // Eroare 2: = in loc de == in conditie\n    int n = 5;\n    while (n = 0) {  // GRESIT: atribuie, nu compara!\n        cout << \"Nu se afiseaza niciodata\" << endl;\n    }\n    cout << \"n dupa while: \" << n << endl;\n\n    // Eroare 3: Numar gresit de iteratii\n    for (int j = 1; j < 5; j++) {  // 4 iteratii, nu 5!\n        cout << j << \" \";\n    }\n    cout << endl;\n\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 6,
+      "explanation": "Declarăm i = 1. Următoarea linie (comentată) ar crea o BUCLĂ INFINITĂ!",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "EROARE CLASICĂ: while (i >= 1) cu i++ în interior. Condiția NU devine NICIODATĂ falsă! i crește la infinit: 1, 2, 3, 4, ... Programul se blochează.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 10,
+      "explanation": "Declarăm n = 5 pentru a demonstra a doua eroare.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 5, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 11,
+      "explanation": "EROARE CLASICĂ: while (n = 0) folosește = (atribuire) în loc de == (comparație). Aceasta ATRIBUIE 0 lui n!",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "Valoarea expresiei (n = 0) este 0, care este FALS. Bucla NU se execută deloc! Elevul credea că verifică n == 0, dar de fapt a schimbat n în 0.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 14,
+      "explanation": "Afișăm valoarea lui n pentru a vedea efectul greșelii. n a fost schimbat din 5 în 0!",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" }
+      ],
+      "output": "n dupa while: 0"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 17,
+      "explanation": "A treia eroare: j = 1, j < 5. Câte iterații? j = 1, 2, 3, 4. DOAR 4 iterații, nu 5!",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 1, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 18,
+      "explanation": "Iterația 1: j = 1, afișăm 1.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 1, "type": "int", "address": "0x1008" }
+      ],
+      "output": "n dupa while: 0\n1 "
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 17,
+      "explanation": "j++ → j = 2. Verificăm: 2 < 5? ADEVĂRAT, continuăm bucla.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 2, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 18,
+      "explanation": "Iterația 2: j = 2, afișăm 2.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 2, "type": "int", "address": "0x1008" }
+      ],
+      "output": "n dupa while: 0\n1 2 "
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 17,
+      "explanation": "j++ → j = 3. Verificăm: 3 < 5? ADEVĂRAT, continuăm.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 3, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 18,
+      "explanation": "Iterația 3: j = 3, afișăm 3.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 3, "type": "int", "address": "0x1008" }
+      ],
+      "output": "n dupa while: 0\n1 2 3 "
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 17,
+      "explanation": "j++ → j = 4. Verificăm: 4 < 5? ADEVĂRAT, ultima iterație.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 18,
+      "explanation": "Iterația 4: j = 4, afișăm 4. Aceasta este ULTIMA iterație!",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008" }
+      ],
+      "output": "n dupa while: 0\n1 2 3 4 "
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 17,
+      "explanation": "j++ → j = 5. Verificăm: 5 < 5? FALS! Bucla se oprește. ATENȚIE: dacă voiai 5 iterații, trebuia j <= 5, nu j < 5!",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 5, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 20,
+      "explanation": "Afișăm endl. Programul se termină. GREȘELI IDENTIFICATE: 1) Buclă infinită cu condiție greșită 2) = în loc de == 3) Număr greșit de iterații.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000" },
+        { "name": "n", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 5, "type": "int", "address": "0x1008" }
+      ],
+      "output": "n dupa while: 0\n1 2 3 4 \n"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Buclă infinită - condiție care nu devine niciodată falsă",
+      "wrong": "int i = 1;\nwhile (i >= 1) { i++; }  // i crește mereu, condiția e mereu adevărată",
+      "correct": "int i = 1;\nwhile (i <= 10) { i++; }  // i va depăși 10 și bucla se oprește",
+      "explanation": "Verifică ÎNTOTDEAUNA că există un moment când condiția devine falsă. La Bac, buclele infinite = 0 puncte pe întrebarea respectivă."
+    },
+    {
+      "description": "= în loc de == în condiția while",
+      "wrong": "while (x = 0) { ... }  // ATRIBUIE 0 lui x, condiție mereu falsă!",
+      "correct": "while (x == 0) { ... }  // COMPARĂ x cu 0",
+      "explanation": "Aceasta este greșeala cea mai frecventă la Bac. Expresia (x = 0) atribuie și returnează 0, care este fals."
+    },
+    {
+      "description": "Confuzia între < și <= (număr greșit de iterații)",
+      "wrong": "for (int i = 1; i < n; i++)  // n-1 iterații",
+      "correct": "for (int i = 1; i <= n; i++)  // n iterații",
+      "explanation": "Trucul: for (i = 1; i <= n; i++) face n iterații. for (i = 0; i < n; i++) face tot n iterații. Alege varianta potrivită și fii consistent."
+    },
+    {
+      "description": "Uitarea incrementării în while",
+      "wrong": "int i = 0;\nwhile (i < 5) {\n    cout << i;  // Lipsește i++!\n}",
+      "correct": "int i = 0;\nwhile (i < 5) {\n    cout << i;\n    i++;  // OBLIGATORIU!\n}",
+      "explanation": "La for, incrementarea e în structură. La while, trebuie pusă manual în corp. Uitarea ei = buclă infinită."
+    }
+  ],
+  "summary": "Greșelile comune la Bac cu bucle: condiții care nu devin false (buclă infinită), = în loc de == (atribuire vs comparație), < vs <= (număr greșit de pași). Verifică mental fiecare buclă înainte de a o scrie!"
+}

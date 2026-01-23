@@ -1,0 +1,326 @@
+{
+  "id": "operatii-elementare-sir",
+  "title": "Operații elementare cu șiruri de caractere",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să folosești funcția strlen pentru lungime",
+    "Să numeri caractere specifice într-un șir",
+    "Să înlocuiești caractere în șir"
+  ],
+  "prerequisites": ["parcurgere-sir"],
+  "codeTemplate": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char s[] = \"Bacalaureat 2024\";\n    \n    // 1. Lungimea sirului\n    int lung = strlen(s);\n    cout << \"Lungime: \" << lung << endl;\n    \n    // 2. Numaram vocalele\n    int vocale = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i]=='a' || s[i]=='e' || s[i]=='i' || s[i]=='o' || s[i]=='u' ||\n            s[i]=='A' || s[i]=='E' || s[i]=='I' || s[i]=='O' || s[i]=='U') {\n            vocale++;\n        }\n    }\n    cout << \"Vocale: \" << vocale << endl;\n    \n    // 3. Inlocuim spatiile cu '_'\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] == ' ') {\n            s[i] = '_';\n        }\n    }\n    cout << \"Dupa inlocuire: \" << s << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 6,
+      "explanation": "Declarăm șirul \"Bacalaureat 2024\" - 16 caractere + '\\0'.",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'c'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3..10]",
+          "value": "\"alaureat\"",
+          "type": "char",
+          "address": "0x1003"
+        },
+        {
+          "name": "s[11]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x100B"
+        },
+        {
+          "name": "s[12..15]",
+          "value": "\"2024\"",
+          "type": "char",
+          "address": "0x100C"
+        },
+        {
+          "name": "s[16]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 9,
+      "explanation": "📏 OPERAȚIA 1: strlen(s)\n\nstrlen parcurge șirul până la '\\0' și returnează numărul de caractere.\n\nlung = 16 (nu numără terminatorul!)",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Bacalaureat 2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "lung",
+          "value": 16,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 10,
+      "explanation": "Afișăm lungimea.",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Bacalaureat 2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "lung",
+          "value": 16,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Lungime: 16"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 13,
+      "explanation": "📊 OPERAȚIA 2: Numărăm vocalele\n\nInițializăm contorul: vocale = 0",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Bacalaureat 2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "vocale",
+          "value": 0,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 14,
+      "explanation": "Parcurgem șirul și verificăm fiecare caracter.\n\ni=0: 'B' - NU e vocală\ni=1: 'a' - ESTE vocală! vocale = 1",
+      "memory": [
+        {
+          "name": "s[1]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1001",
+          "highlighted": true
+        },
+        {
+          "name": "vocale",
+          "value": 1,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 15,
+      "explanation": "Condiția verifică dacă s[i] este vocală (mică SAU mare).\n\ni=2: 'c' - NU\ni=3: 'a' - DA! vocale = 2",
+      "memory": [
+        {
+          "name": "s[3]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1003",
+          "highlighted": true
+        },
+        {
+          "name": "vocale",
+          "value": 2,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 1
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 17,
+      "explanation": "Continuăm parcurgerea:\n'l' - NU, 'a' - DA (3), 'u' - DA (4), 'r' - NU,\n'e' - DA (5), 'a' - DA (6), 't' - NU,\n' ' - NU, '2','0','2','4' - NU",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Bacalaureat 2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "vocale",
+          "value": 6,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 2
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 20,
+      "explanation": "Afișăm: 6 vocale găsite (a, a, a, u, e, a).",
+      "memory": [
+        {
+          "name": "vocale",
+          "value": 6,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ],
+      "output": "Lungime: 16\nVocale: 6"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 23,
+      "explanation": "🔄 OPERAȚIA 3: Înlocuim spațiile cu '_'\n\nParcurgem și modificăm DIRECT în șir.",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Bacalaureat 2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x200C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 24,
+      "explanation": "i=0..10: Caractere diferite de ' ', nu modificăm.\ni=11: s[11] == ' ' (spațiu găsit!)",
+      "memory": [
+        {
+          "name": "s[11]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x100B",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 11,
+          "type": "int",
+          "address": "0x200C"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 25,
+      "explanation": "⚡ ÎNLOCUIRE: s[11] = '_'\n\nCaracterul ' ' devine '_' direct în memorie!",
+      "memory": [
+        {
+          "name": "s[10]",
+          "value": "'t'",
+          "type": "char",
+          "address": "0x100A"
+        },
+        {
+          "name": "s[11]",
+          "value": "'_'",
+          "type": "char",
+          "address": "0x100B",
+          "highlighted": true,
+          "previousValue": "' '"
+        },
+        {
+          "name": "s[12]",
+          "value": "'2'",
+          "type": "char",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 28,
+      "explanation": "Afișăm șirul modificat.",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"Bacalaureat_2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Lungime: 16\nVocale: 6\nDupa inlocuire: Bacalaureat_2024"
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 30,
+      "explanation": "📝 REZUMAT - Operații elementare:\n\n• strlen(s) - lungimea (fără '\\0')\n• Numărare: parcurge și if (condiție) cnt++;\n• Înlocuire: parcurge și s[i] = caracter_nou;\n\n🎯 La BAC:\n• Numără vocale/consoane/cifre\n• Înlocuiește caractere\n• Transformă majuscule ↔ minuscule",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Apelul strlen fără #include <cstring>",
+      "wrong": "#include <iostream>\n// Lipsește cstring!\nint n = strlen(s);  // Eroare de compilare",
+      "correct": "#include <iostream>\n#include <cstring>\nint n = strlen(s);  // OK",
+      "explanation": "Funcțiile pentru șiruri (strlen, strcpy, strcmp, etc.) sunt în biblioteca <cstring>."
+    },
+    {
+      "description": "Uitarea să verifici ambele cazuri (majusculă/minusculă)",
+      "wrong": "if (s[i] == 'a')  // Numără doar 'a' minuscul!",
+      "correct": "if (s[i] == 'a' || s[i] == 'A')  // Ambele cazuri",
+      "explanation": "'a' și 'A' sunt caractere DIFERITE. Pentru a număra toate vocalele, verifică ambele variante."
+    },
+    {
+      "description": "Încercarea de a modifica un șir constant",
+      "wrong": "char *s = \"test\";\ns[0] = 'T';  // CRASH! Șirul e în memorie read-only",
+      "correct": "char s[] = \"test\";\ns[0] = 'T';  // OK, s e un array modificabil",
+      "explanation": "char *s = \"...\" creează un pointer la memorie read-only. char s[] = \"...\" creează un array modificabil."
+    }
+  ],
+  "summary": "Operațiile elementare pe șiruri includ: strlen() pentru lungime, parcurgere cu numărare pentru a contoriza caractere specifice, și parcurgere cu modificare pentru a înlocui caractere. Toate se bazează pe modelul for(i=0; s[i]!='\\0'; i++) și verificări cu condiții pentru tipul caracterului.",
+  "nextLessonId": "comparare-siruri"
+}

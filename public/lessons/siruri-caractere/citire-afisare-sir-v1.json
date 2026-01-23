@@ -1,0 +1,289 @@
+{
+  "id": "citire-afisare-sir",
+  "title": "Citirea și afișarea șirurilor de caractere",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să știi diferența între cin >> și cin.getline",
+    "Să înțelegi când se oprește fiecare metodă de citire",
+    "Să afișezi corect șirurile de caractere"
+  ],
+  "prerequisites": ["reprezentare-sir"],
+  "codeTemplate": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char s1[100];\n    char s2[100];\n    \n    // Metoda 1: cin >> (se opreste la spatiu)\n    cout << \"Introdu un cuvant: \";\n    cin >> s1;\n    cout << \"Ai scris: \" << s1 << endl;\n    \n    cin.ignore();  // Curata buffer-ul\n    \n    // Metoda 2: cin.getline (citeste linia intreaga)\n    cout << \"Introdu o propozitie: \";\n    cin.getline(s2, 100);\n    cout << \"Ai scris: \" << s2 << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 6,
+      "explanation": "Declarăm s1 - vector de 100 caractere pentru prima citire.",
+      "memory": [
+        {
+          "name": "s1[0..99]",
+          "value": "???",
+          "type": "char[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Declarăm s2 - vector de 100 caractere pentru a doua citire.",
+      "memory": [
+        {
+          "name": "s1[0..99]",
+          "value": "???",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2[0..99]",
+          "value": "???",
+          "type": "char[]",
+          "address": "0x1064"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 10,
+      "explanation": "Afișăm mesajul pentru utilizator.",
+      "memory": [
+        {
+          "name": "s1[0..99]",
+          "value": "???",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2[0..99]",
+          "value": "???",
+          "type": "char[]",
+          "address": "0x1064"
+        }
+      ],
+      "output": "Introdu un cuvant: "
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 11,
+      "explanation": "📥 METODA 1: cin >> s1\n\nUtilizatorul scrie: \"Salut lume\"\n\n⚠️ cin >> se OPREȘTE la PRIMUL SPAȚIU!\nDeci s1 primește DOAR \"Salut\".",
+      "memory": [
+        {
+          "name": "s1[0]",
+          "value": "'S'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s1[1]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1001",
+          "highlighted": true
+        },
+        {
+          "name": "s1[2]",
+          "value": "'l'",
+          "type": "char",
+          "address": "0x1002",
+          "highlighted": true
+        },
+        {
+          "name": "s1[3]",
+          "value": "'u'",
+          "type": "char",
+          "address": "0x1003",
+          "highlighted": true
+        },
+        {
+          "name": "s1[4]",
+          "value": "'t'",
+          "type": "char",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "s1[5]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1005",
+          "highlighted": true
+        }
+      ],
+      "output": "Introdu un cuvant: Salut lume"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 12,
+      "explanation": "Afișăm ce s-a citit: doar \"Salut\"!\n\n⚠️ \" lume\" a RĂMAS în buffer-ul de intrare.",
+      "memory": [
+        {
+          "name": "s1[0]",
+          "value": "'S'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s1[1]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s1[2]",
+          "value": "'l'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s1[3]",
+          "value": "'u'",
+          "type": "char",
+          "address": "0x1003"
+        },
+        {
+          "name": "s1[4]",
+          "value": "'t'",
+          "type": "char",
+          "address": "0x1004"
+        },
+        {
+          "name": "s1[5]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1005"
+        }
+      ],
+      "output": "Introdu un cuvant: Salut lume\nAi scris: Salut"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 14,
+      "explanation": "🧹 cin.ignore() curăță buffer-ul!\n\nFără aceasta, cin.getline ar citi \" lume\" rămas de la citirea anterioară.",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "\"Salut\"",
+          "type": "char[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 17,
+      "explanation": "Afișăm mesajul pentru propoziție.",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "\"Salut\"",
+          "type": "char[]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Introdu un cuvant: Salut lume\nAi scris: Salut\nIntrodu o propozitie: "
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 18,
+      "explanation": "📥 METODA 2: cin.getline(s2, 100)\n\nUtilizatorul scrie: \"Bac 2024 succes!\"\n\n✅ cin.getline citește TOATĂ linia, inclusiv spațiile!\nSe oprește la ENTER (newline) sau după 99 caractere.",
+      "memory": [
+        {
+          "name": "s2[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1064",
+          "highlighted": true
+        },
+        {
+          "name": "s2[1]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1065",
+          "highlighted": true
+        },
+        {
+          "name": "s2[2]",
+          "value": "'c'",
+          "type": "char",
+          "address": "0x1066",
+          "highlighted": true
+        },
+        {
+          "name": "s2[3]",
+          "value": "' '",
+          "type": "char",
+          "address": "0x1067",
+          "highlighted": true
+        },
+        {
+          "name": "s2[4..14]",
+          "value": "\"2024 succes\"",
+          "type": "char",
+          "address": "0x1068",
+          "highlighted": true
+        },
+        {
+          "name": "s2[15]",
+          "value": "'!'",
+          "type": "char",
+          "address": "0x1073",
+          "highlighted": true
+        },
+        {
+          "name": "s2[16]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1074",
+          "highlighted": true
+        }
+      ],
+      "output": "Introdu un cuvant: Salut lume\nAi scris: Salut\nIntrodu o propozitie: Bac 2024 succes!"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 19,
+      "explanation": "Afișăm TOATĂ propoziția, inclusiv spațiile!",
+      "memory": [
+        {
+          "name": "s2",
+          "value": "\"Bac 2024 succes!\"",
+          "type": "char[]",
+          "address": "0x1064"
+        }
+      ],
+      "output": "Introdu un cuvant: Salut lume\nAi scris: Salut\nIntrodu o propozitie: Bac 2024 succes!\nAi scris: Bac 2024 succes!"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 21,
+      "explanation": "📝 REZUMAT - Citire șiruri:\n\n┌─────────────────┬──────────────────────┐\n│ cin >> s        │ cin.getline(s, n)    │\n├─────────────────┼──────────────────────┤\n│ Se oprește la   │ Se oprește la        │\n│ SPAȚIU sau TAB  │ ENTER                │\n├─────────────────┼──────────────────────┤\n│ Un singur cuvânt│ Linie completă       │\n└─────────────────┴──────────────────────┘\n\n🎯 La BAC: Folosește cin.getline pentru propoziții!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Folosirea cin >> pentru propoziții",
+      "wrong": "char s[100];\ncin >> s;  // Input: \"Ana are mere\"\n// s = \"Ana\" (doar primul cuvânt!)",
+      "correct": "char s[100];\ncin.getline(s, 100);  // Input: \"Ana are mere\"\n// s = \"Ana are mere\" (toată linia!)",
+      "explanation": "cin >> se oprește la primul spațiu. Pentru propoziții, folosește cin.getline."
+    },
+    {
+      "description": "Combinarea cin >> cu cin.getline fără ignore",
+      "wrong": "int n;\ncin >> n;\nchar s[100];\ncin.getline(s, 100);  // Citește linie goală!",
+      "correct": "int n;\ncin >> n;\ncin.ignore();  // Curăță newline-ul rămas\nchar s[100];\ncin.getline(s, 100);  // Funcționează corect",
+      "explanation": "După cin >>, în buffer rămâne caracterul newline. cin.getline îl citește și se oprește imediat. Folosește cin.ignore() între ele."
+    },
+    {
+      "description": "Dimensiune insuficientă pentru getline",
+      "wrong": "char s[10];\ncin.getline(s, 10);  // Max 9 caractere!",
+      "correct": "char s[100];\ncin.getline(s, 100);  // Max 99 caractere",
+      "explanation": "cin.getline(s, n) citește maxim n-1 caractere (rezervă loc pentru '\\0'). Folosește un buffer suficient de mare."
+    }
+  ],
+  "summary": "Există două metode principale de citire a șirurilor: cin >> (se oprește la spațiu, citește un cuvânt) și cin.getline(s, n) (citește toată linia până la Enter). Când combini cin >> cu cin.getline, folosește cin.ignore() între ele pentru a curăța buffer-ul.",
+  "nextLessonId": "parcurgere-sir"
+}

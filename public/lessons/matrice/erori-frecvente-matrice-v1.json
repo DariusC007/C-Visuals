@@ -1,0 +1,151 @@
+{
+  "id": "erori-frecvente-matrice",
+  "title": "Erori frecvente la Bac – Matrice",
+  "version": 1,
+  "category": "matrice",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să recunoști cele mai comune greșeli cu matrice",
+    "Să eviți inversarea indicilor i și j",
+    "Să folosești corect limitele buclelor"
+  ],
+  "prerequisites": ["linii-coloane-speciale"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[3][4] = {\n        {1, 2, 3, 4},\n        {5, 6, 7, 8},\n        {9, 10, 11, 12}\n    };\n    int n = 3, m = 4;  // 3 linii, 4 coloane\n    \n    // EROARE 1: Inversarea indicilor\n    // GRESIT: a[j][i] in loc de a[i][j]\n    cout << \"GRESIT (a[j][i]):\" << endl;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            // cout << a[j][i];  // PERICOL! j poate fi >= n\n        }\n    }\n    \n    // EROARE 2: Limite inversate\n    // GRESIT: for(i<m) for(j<n) in loc de for(i<n) for(j<m)\n    \n    // EROARE 3: Confuzia linie/coloana la diagonala\n    // GRESIT pentru diag. secundara\n    // if (i + j == n) in loc de if (i + j == n - 1)\n    \n    // CORECT:\n    cout << \"CORECT (a[i][j]):\" << endl;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            cout << a[i][j] << \" \";\n        }\n        cout << endl;\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "📊 Matricea 3×4 (3 linii, 4 coloane):\n\n     j=0  j=1  j=2  j=3\ni=0 [ 1    2    3    4  ]\ni=1 [ 5    6    7    8  ]\ni=2 [ 9   10   11   12  ]\n\n⚠️ n=3 (linii), m=4 (coloane) - sunt DIFERITE!",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "m",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 13,
+      "explanation": "❌ EROARE 1: INVERSAREA INDICILOR a[j][i]\n\nCând scriem a[j][i] în loc de a[i][j]:\n\n• j poate fi 0,1,2,3 (până la m=4)\n• i poate fi 0,1,2 (până la n=3)\n\nDacă j=3 și scriem a[3][i] → DEPĂȘIRE!\n(matricea are doar 3 linii: 0, 1, 2)",
+      "memory": [
+        {
+          "name": "a[j][i]",
+          "value": "EROARE!",
+          "type": "int",
+          "address": "????",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 15,
+      "explanation": "📌 Regula de aur:\n\n✓ PRIMUL indice = LINIA (merge până la n)\n✓ AL DOILEA indice = COLOANA (merge până la m)\n\na[LINIE][COLOANA] = a[i][j]\n\nNICIODATĂ a[j][i]!",
+      "memory": [
+        {
+          "name": "a[i][j]",
+          "value": "CORECT",
+          "type": "int",
+          "address": "OK",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 21,
+      "explanation": "❌ EROARE 2: LIMITE INVERSATE la bucle\n\n⚠️ GREȘIT:\nfor(i=0; i<m; i++)   // m=4, dar avem doar 3 linii!\n  for(j=0; j<n; j++) // n=3, dar avem 4 coloane!\n\n✓ CORECT:\nfor(i=0; i<n; i++)   // n=linii\n  for(j=0; j<m; j++) // m=coloane",
+      "memory": [
+        {
+          "name": "GREȘIT",
+          "value": "i<m, j<n",
+          "type": "string",
+          "address": "❌"
+        },
+        {
+          "name": "CORECT",
+          "value": "i<n, j<m",
+          "type": "string",
+          "address": "✓",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 24,
+      "explanation": "❌ EROARE 3: DIAGONALA SECUNDARĂ greșită\n\n⚠️ GREȘIT: if (i + j == n)\nPentru n=4: i+j==4 → dar indicii merg doar 0-3!\n\n✓ CORECT: if (i + j == n - 1)\nPentru n=4: i+j==3 → a[0][3], a[1][2], a[2][1], a[3][0]",
+      "memory": [
+        {
+          "name": "GREȘIT",
+          "value": "i+j==n",
+          "type": "string",
+          "address": "❌"
+        },
+        {
+          "name": "CORECT",
+          "value": "i+j==n-1",
+          "type": "string",
+          "address": "✓",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 28,
+      "explanation": "✓ COD CORECT pentru afișare:\n\nfor(i=0; i<n; i++)      // i parcurge LINIILE (0 la n-1)\n  for(j=0; j<m; j++)    // j parcurge COLOANELE (0 la m-1)\n    cout << a[i][j];    // a[LINIE][COLOANA]",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "CORECT (a[i][j]):\n1 2 3 4 \n5 6 7 8 \n9 10 11 12 "
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 35,
+      "explanation": "❌ EROARE 4: Confuzia la matrice PĂTRATICĂ\n\nLa matrice n×n (pătratică):\n• Diagonala principală: i == j ✓\n• Diagonala secundară: i + j == n - 1 ✓\n\n⚠️ Pentru matrice n×m (nepătratică):\n• Diagonalele NU au sens matematic!\n• Dacă n ≠ m, diagonalele sunt incomplete",
+      "memory": []
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 35,
+      "explanation": "❌ EROARE 5: Parcurgerea coloanelor fără schimbarea buclelor\n\n⚠️ GREȘIT (pare pe coloane, dar e pe linii):\nfor(i=0;i<n;i++)\n  for(j=0;j<m;j++)\n    // procesez a[i][j] - parcurgere pe LINII!\n\n✓ CORECT pentru coloane:\nfor(j=0;j<m;j++)      // EXTERIOR: coloane\n  for(i=0;i<n;i++)    // INTERIOR: linii\n    // procesez a[i][j] - parcurgere pe COLOANE!",
+      "memory": []
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 35,
+      "explanation": "📝 REZUMAT - Erori de evitat:\n\n❌ a[j][i] → ✓ a[i][j]\n❌ i<m, j<n → ✓ i<n, j<m\n❌ i+j==n → ✓ i+j==n-1\n❌ Diagonale în matrice nepătratice\n❌ Ordinea greșită a buclelor\n\n🎯 La BAC: Aceste erori costă MULTE PUNCTE!\n\n📌 MEMOREAZĂ:\ni = LINIE (row)\nj = COLOANĂ (column)\na[i][j] = element la linia i, coloana j",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Toate erorile într-un singur cod",
+      "wrong": "int a[3][4];\nfor(j=0;j<n;j++)     // GRESIT: j e coloana!\n  for(i=0;i<m;i++)   // GRESIT: i e linia!\n    cin >> a[j][i];  // GRESIT: indici inversati!",
+      "correct": "int a[3][4];\nfor(i=0;i<n;i++)     // i = linie, merge pana la n\n  for(j=0;j<m;j++)   // j = coloana, merge pana la m\n    cin >> a[i][j];  // a[linie][coloana]",
+      "explanation": "Respectă convenția: i=linie (primul indice), j=coloană (al doilea indice). Limitele: i<n, j<m."
+    }
+  ],
+  "summary": "Erori frecvente la BAC: 1) Inversarea a[j][i] în loc de a[i][j], 2) Limite greșite (i<m în loc de i<n), 3) Diagonala secundară i+j==n în loc de i+j==n-1, 4) Ordinea buclelor pentru parcurgere pe coloane. Memorează: i=linie, j=coloană, a[i][j]."
+}

@@ -1,0 +1,404 @@
+{
+  "id": "parcurgere-sir",
+  "title": "Parcurgerea unui șir de caractere",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "incepator",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "Să parcurgi un șir folosind condiția s[i] != '\\0'",
+    "Să înțelegi de ce ne oprim la terminator",
+    "Să accesezi și să procesezi fiecare caracter"
+  ],
+  "prerequisites": ["citire-afisare-sir"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char s[] = \"BAC2024\";\n    \n    cout << \"Parcurgem sirul caracter cu caracter:\" << endl;\n    \n    for (int i = 0; s[i] != '\\0'; i++) {\n        cout << \"s[\" << i << \"] = '\" << s[i] << \"'\" << endl;\n    }\n    \n    // Numaram cifrele din sir\n    int cifre = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] >= '0' && s[i] <= '9') {\n            cifre++;\n        }\n    }\n    cout << \"Numar de cifre: \" << cifre << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm șirul \"BAC2024\" - 7 caractere + '\\0'.\n\nVom parcurge fiecare caracter pentru a-l afișa.",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'2'",
+          "type": "char",
+          "address": "0x1003"
+        },
+        {
+          "name": "s[4]",
+          "value": "'0'",
+          "type": "char",
+          "address": "0x1004"
+        },
+        {
+          "name": "s[5]",
+          "value": "'2'",
+          "type": "char",
+          "address": "0x1005"
+        },
+        {
+          "name": "s[6]",
+          "value": "'4'",
+          "type": "char",
+          "address": "0x1006"
+        },
+        {
+          "name": "s[7]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1007"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Afișăm mesajul introductiv.",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"BAC2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Parcurgem sirul caracter cu caracter:"
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "🔄 PARCURGEREA ȘIRULUI:\n\nfor (int i = 0; s[i] != '\\0'; i++)\n\n• Începem de la i = 0 (primul caracter)\n• CONTINUĂM cât timp s[i] != '\\0'\n• Ne oprim CÂND întâlnim terminatorul!",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"BAC2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 10,
+      "explanation": "i=0: s[0] = 'B' ≠ '\\0' ✓\n\nAfișăm: s[0] = 'B'",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s[1..7]",
+          "value": "\"AC2024\\0\"",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Parcurgem sirul caracter cu caracter:\ns[0] = 'B'"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "i=1: s[1] = 'A' ≠ '\\0' ✓\n\nAfișăm: s[1] = 'A'",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001",
+          "highlighted": true
+        },
+        {
+          "name": "s[2..7]",
+          "value": "\"C2024\\0\"",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Parcurgem sirul caracter cu caracter:\ns[0] = 'B'\ns[1] = 'A'"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 10,
+      "explanation": "i=2: s[2] = 'C' ≠ '\\0' ✓",
+      "memory": [
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Parcurgem sirul caracter cu caracter:\ns[0] = 'B'\ns[1] = 'A'\ns[2] = 'C'"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 10,
+      "explanation": "i=3: s[3] = '2' ≠ '\\0' ✓\n\n⚠️ '2' este un CARACTER, nu numărul 2!",
+      "memory": [
+        {
+          "name": "s[3]",
+          "value": "'2'",
+          "type": "char",
+          "address": "0x1003",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Parcurgem sirul caracter cu caracter:\ns[0] = 'B'\ns[1] = 'A'\ns[2] = 'C'\ns[3] = '2'"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "i=4,5,6: Continuăm cu '0', '2', '4'",
+      "memory": [
+        {
+          "name": "s[4]",
+          "value": "'0'",
+          "type": "char",
+          "address": "0x1004"
+        },
+        {
+          "name": "s[5]",
+          "value": "'2'",
+          "type": "char",
+          "address": "0x1005"
+        },
+        {
+          "name": "s[6]",
+          "value": "'4'",
+          "type": "char",
+          "address": "0x1006",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 6,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Parcurgem sirul caracter cu caracter:\ns[0] = 'B'\ns[1] = 'A'\ns[2] = 'C'\ns[3] = '2'\ns[4] = '0'\ns[5] = '2'\ns[6] = '4'"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 9,
+      "explanation": "i=7: s[7] = '\\0'\n\n🛑 STOP! Condiția s[i] != '\\0' este FALSĂ!\nBucla se termină - nu procesăm terminatorul.",
+      "memory": [
+        {
+          "name": "s[7]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1007",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 7,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 14,
+      "explanation": "Acum numărăm CIFRELE din șir.\n\ncifre = 0 inițial.",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"BAC2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "cifre",
+          "value": 0,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 15,
+      "explanation": "Parcurgem din nou șirul pentru a număra cifrele.\n\ni=0: s[0]='B' - NU e cifră (nu e între '0' și '9')",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "cifre",
+          "value": 0,
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 16,
+      "explanation": "Condiția pentru cifră:\ns[i] >= '0' && s[i] <= '9'\n\ni=1,2: 'A','C' - NU sunt cifre\ni=3: '2' >= '0' && '2' <= '9' ✓ → cifre++",
+      "memory": [
+        {
+          "name": "s[3]",
+          "value": "'2'",
+          "type": "char",
+          "address": "0x1003",
+          "highlighted": true
+        },
+        {
+          "name": "cifre",
+          "value": 1,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 17,
+      "explanation": "i=4: '0' este cifră → cifre = 2\ni=5: '2' este cifră → cifre = 3\ni=6: '4' este cifră → cifre = 4",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"BAC2024\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "cifre",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 1
+        },
+        {
+          "name": "i",
+          "value": 6,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 20,
+      "explanation": "Afișăm rezultatul: 4 cifre găsite!",
+      "memory": [
+        {
+          "name": "cifre",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ],
+      "output": "Parcurgem sirul caracter cu caracter:\ns[0] = 'B'\ns[1] = 'A'\ns[2] = 'C'\ns[3] = '2'\ns[4] = '0'\ns[5] = '2'\ns[6] = '4'\nNumar de cifre: 4"
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 22,
+      "explanation": "📝 REZUMAT - Parcurgere șir:\n\nMODEL STANDARD:\nfor (int i = 0; s[i] != '\\0'; i++) {\n    // procesează s[i]\n}\n\n🎯 La BAC:\n• Verificare cifră: s[i] >= '0' && s[i] <= '9'\n• Verificare literă mică: s[i] >= 'a' && s[i] <= 'z'\n• Verificare literă mare: s[i] >= 'A' && s[i] <= 'Z'",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Condiție greșită de oprire (folosirea <= în loc de !=)",
+      "wrong": "for (int i = 0; i <= strlen(s); i++)\n    cout << s[i];  // Procesează și '\\0'!",
+      "correct": "for (int i = 0; s[i] != '\\0'; i++)\n    cout << s[i];  // Se oprește înainte de '\\0'",
+      "explanation": "Folosind i <= strlen(s), procesezi și terminatorul. Cu s[i] != '\\0', te oprești exact înainte de el."
+    },
+    {
+      "description": "Apelarea strlen în condiția buclei (ineficient)",
+      "wrong": "for (int i = 0; i < strlen(s); i++)  // strlen se apelează la FIECARE iterație!",
+      "correct": "int n = strlen(s);\nfor (int i = 0; i < n; i++)  // strlen se apelează O SINGURĂ dată\n// SAU:\nfor (int i = 0; s[i] != '\\0'; i++)  // Fără strlen!",
+      "explanation": "strlen parcurge tot șirul la fiecare apel. Salvează lungimea într-o variabilă sau folosește condiția cu '\\0'."
+    },
+    {
+      "description": "Confuzia între caracterul '0' și terminatorul '\\0'",
+      "wrong": "if (s[i] == 0)  // Verifică terminatorul!\nif (s[i] == '0')  // Verifică cifra zero!",
+      "correct": "if (s[i] == '\\0')  // Terminator (cod ASCII 0)\nif (s[i] == '0')   // Cifra '0' (cod ASCII 48)",
+      "explanation": "'\\0' (terminator) are cod ASCII 0. '0' (cifra) are cod ASCII 48. Sunt caractere DIFERITE!"
+    }
+  ],
+  "summary": "Parcurgerea unui șir se face cu for (int i = 0; s[i] != '\\0'; i++), oprindu-ne ÎNAINTE de terminator. Pentru a verifica tipul caracterului, folosim comparații cu coduri ASCII: cifre ('0'-'9'), litere mici ('a'-'z'), litere mari ('A'-'Z').",
+  "nextLessonId": "operatii-elementare-sir"
+}

@@ -1,0 +1,338 @@
+{
+  "id": "bucle-imbricate",
+  "title": "Bucle Imbricate",
+  "version": 1,
+  "category": "structuri-repetitive",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să înțelegi execuția buclelor una în interiorul alteia",
+    "Să calculezi numărul total de iterații",
+    "Să aplici bucle imbricate pentru matrici și perechi"
+  ],
+  "prerequisites": ["parcurgere-for", "while-loop"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 3;\n\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            cout << i << \",\" << j << \" \";\n        }\n        cout << endl;\n    }\n\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Setăm n = 3. Vom avea 3×3 = 9 perechi afișate în total.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Bucla EXTERNĂ: i = 1. Verificăm: 1 <= 3? ADEVĂRAT. Intrăm în bucla exterioară.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "Bucla INTERNĂ: j = 1. Pentru fiecare valoare a lui i, j parcurge de la 1 la n. Verificăm: 1 <= 3? ADEVĂRAT.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 1, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (i,j) = (1,1).",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 1, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 "
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 2. Verificăm: 2 <= 3? ADEVĂRAT.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 2, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (1,2).",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 2, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 "
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 3. Verificăm: 3 <= 3? ADEVĂRAT.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 3, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (1,3).",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 3, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 "
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 4. Verificăm: 4 <= 3? FALS! Bucla internă se termină.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 11,
+      "explanation": "Afișăm endl pentru a trece pe linia următoare. Prima linie completă: 1,1 1,2 1,3",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n"
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 7,
+      "explanation": "Bucla EXTERNĂ: i++ → i = 2. Verificăm: 2 <= 3? ADEVĂRAT. Bucla internă se va RESETA la j = 1!",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008" }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 8,
+      "explanation": "Bucla internă se reinițializează: j = 1. Aceasta este cheia buclelor imbricate!",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 1, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (2,1). Bucla internă parcurge din nou toate valorile pentru noul i.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 1, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n2,1 "
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 2. Verificăm: 2 <= 3? ADEVĂRAT.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 2, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (2,2).",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 2, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n2,1 2,2 "
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 3. Verificăm: 3 <= 3? ADEVĂRAT.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 3, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (2,3).",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 3, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n2,1 2,2 2,3 "
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 4. Verificăm: 4 <= 3? FALS! Bucla internă s-a terminat.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 11,
+      "explanation": "Afișăm endl. A doua linie completă: 2,1 2,2 2,3",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n2,1 2,2 2,3 \n"
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 7,
+      "explanation": "Bucla externă: i++ → i = 3. Verificăm: 3 <= 3? ADEVĂRAT. Ultima iterație a buclei exterioare.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008" }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 8,
+      "explanation": "Bucla internă se reinițializează: j = 1. Verificăm: 1 <= 3? ADEVĂRAT.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 1, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (3,1).",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 1, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n2,1 2,2 2,3 \n3,1 "
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 2. Verificăm: 2 <= 3? ADEVĂRAT.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 2, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (3,2).",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 2, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n2,1 2,2 2,3 \n3,1 3,2 "
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 3. Verificăm: 3 <= 3? ADEVĂRAT.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 3, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 9,
+      "explanation": "Afișăm perechea (3,3). Aceasta este ultima pereche!",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 3, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n2,1 2,2 2,3 \n3,1 3,2 3,3 "
+    },
+    {
+      "id": "step-27",
+      "lineNumber": 8,
+      "explanation": "Bucla internă: j++ → j = 4. Verificăm: 4 <= 3? FALS! Bucla internă s-a terminat.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-28",
+      "lineNumber": 11,
+      "explanation": "Afișăm endl. A treia linie completă: 3,1 3,2 3,3",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008" }
+      ],
+      "output": "1,1 1,2 1,3 \n2,1 2,2 2,3 \n3,1 3,2 3,3 \n"
+    },
+    {
+      "id": "step-29",
+      "lineNumber": 7,
+      "explanation": "Bucla externă: i++ → i = 4. Verificăm: 4 <= 3? FALS! Ambele bucle s-au terminat. Total: 3×3 = 9 perechi.",
+      "memory": [
+        { "name": "n", "value": 3, "type": "int", "address": "0x1000" },
+        { "name": "i", "value": 4, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "j", "value": 4, "type": "int", "address": "0x1008" }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Folosirea aceleiași variabile pentru ambele bucle",
+      "wrong": "for (int i = 1; i <= n; i++)\n    for (int i = 1; i <= m; i++)  // EROARE: i redeclarat!",
+      "correct": "for (int i = 1; i <= n; i++)\n    for (int j = 1; j <= m; j++)  // Variabile diferite",
+      "explanation": "Fiecare buclă trebuie să aibă propria variabilă de control. Altfel, valorile se suprascriu și bucla nu funcționează corect."
+    },
+    {
+      "description": "Neînțelegerea numărului total de pași",
+      "wrong": "// Cred că se execută n + m pași",
+      "correct": "// Se execută n × m pași (produsul, nu suma!)",
+      "explanation": "La bucle imbricate, numărul total de execuții ale corpului interior este produsul iterațiilor celor două bucle."
+    },
+    {
+      "description": "Uitarea că bucla internă se resetează",
+      "wrong": "// Cred că j continuă de unde a rămas",
+      "correct": "// j se reinițializează la fiecare iterație a lui i",
+      "explanation": "La Bac, trebuie să urmărești că bucla internă începe de la capăt pentru fiecare valoare a variabilei externe."
+    }
+  ],
+  "summary": "Buclele imbricate execută bucla internă complet pentru fiecare iterație a buclei externe. Numărul total de pași = produs, nu sumă. Esențiale pentru matrici și toate perechile.",
+  "nextLessonId": "break-continue"
+}

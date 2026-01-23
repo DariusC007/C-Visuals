@@ -565,5 +565,5 @@
     }
   ],
   "summary": "În această lecție ai învățat operatorii aritmetici de bază din C++: adunare (+), scădere (-), înmulțire (*), împărțire (/) și modulo (%). Ai văzut cum funcționează împărțirea întreagă și cum operatorul % poate fi folosit pentru a obține restul împărțirii.",
-  "nextLessonId": null
+  "nextLessonId": "operatori-atribuire"
 }

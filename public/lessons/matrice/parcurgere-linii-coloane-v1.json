@@ -1,0 +1,230 @@
+{
+  "id": "parcurgere-linii-coloane",
+  "title": "Parcurgerea matricelor pe linii și coloane",
+  "version": 1,
+  "category": "matrice",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să diferențiezi parcurgerea pe linii de cea pe coloane",
+    "Să înțelegi când se folosește fiecare tip",
+    "Să vizualizezi traseul indicilor i și j"
+  ],
+  "prerequisites": ["citire-afisare-matrice"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[3][4] = {\n        {1, 2, 3, 4},\n        {5, 6, 7, 8},\n        {9, 10, 11, 12}\n    };\n    int n = 3, m = 4;\n    \n    // Parcurgere pe LINII (standard)\n    cout << \"Pe linii:\" << endl;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            cout << a[i][j] << \" \";\n        }\n        cout << endl;\n    }\n    \n    // Parcurgere pe COLOANE\n    cout << \"\\nPe coloane:\" << endl;\n    for (int j = 0; j < m; j++) {\n        for (int i = 0; i < n; i++) {\n            cout << a[i][j] << \" \";\n        }\n        cout << endl;\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "📊 Matricea 3×4:\n\n     j=0  j=1  j=2  j=3\ni=0 [ 1    2    3    4  ]\ni=1 [ 5    6    7    8  ]\ni=2 [ 9   10   11   12  ]\n\n• i = indice LINIE (rând)\n• j = indice COLOANĂ",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "m",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 14,
+      "explanation": "🔄 PARCURGERE PE LINII (standard):\n\nfor(i=0; i<n; i++)      ← bucla LINIILOR (exterioară)\n  for(j=0; j<m; j++)    ← bucla COLOANELOR (interioară)\n\nOrdine: 1→2→3→4, apoi 5→6→7→8, apoi 9→10→11→12",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Pe linii:"
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 15,
+      "explanation": "i=0 (prima linie): j parcurge 0,1,2,3\n\na[0][0]=1 → a[0][1]=2 → a[0][2]=3 → a[0][3]=4",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008"
+        },
+        {
+          "name": "j",
+          "value": "0→3",
+          "type": "int",
+          "address": "0x200C"
+        }
+      ],
+      "output": "Pe linii:\n1 2 3 4 "
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 15,
+      "explanation": "i=1 (a doua linie): j parcurge 0,1,2,3\n\na[1][0]=5 → a[1][1]=6 → a[1][2]=7 → a[1][3]=8",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Pe linii:\n1 2 3 4 \n5 6 7 8 "
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 15,
+      "explanation": "i=2 (a treia linie): j parcurge 0,1,2,3\n\na[2][0]=9 → a[2][1]=10 → a[2][2]=11 → a[2][3]=12",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Pe linii:\n1 2 3 4 \n5 6 7 8 \n9 10 11 12 "
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 23,
+      "explanation": "🔄 PARCURGERE PE COLOANE:\n\nfor(j=0; j<m; j++)      ← bucla COLOANELOR (exterioară)\n  for(i=0; i<n; i++)    ← bucla LINIILOR (interioară)\n\nOrdine: 1→5→9, apoi 2→6→10, apoi 3→7→11, apoi 4→8→12",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000"
+        }
+      ],
+      "output": "Pe linii:\n1 2 3 4 \n5 6 7 8 \n9 10 11 12 \n\nPe coloane:"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 24,
+      "explanation": "j=0 (prima coloană): i parcurge 0,1,2\n\na[0][0]=1 → a[1][0]=5 → a[2][0]=9",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x200C"
+        },
+        {
+          "name": "i",
+          "value": "0→2",
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Pe linii:\n1 2 3 4 \n5 6 7 8 \n9 10 11 12 \n\nPe coloane:\n1 5 9 "
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 24,
+      "explanation": "j=1 (a doua coloană): a[0][1]=2 → a[1][1]=6 → a[2][1]=10\nj=2 (a treia coloană): a[0][2]=3 → a[1][2]=7 → a[2][2]=11",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x200C"
+        }
+      ],
+      "output": "Pe linii:\n1 2 3 4 \n5 6 7 8 \n9 10 11 12 \n\nPe coloane:\n1 5 9 \n2 6 10 \n3 7 11 "
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 24,
+      "explanation": "j=3 (a patra coloană): a[0][3]=4 → a[1][3]=8 → a[2][3]=12",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "j",
+          "value": 3,
+          "type": "int",
+          "address": "0x200C"
+        }
+      ],
+      "output": "Pe linii:\n1 2 3 4 \n5 6 7 8 \n9 10 11 12 \n\nPe coloane:\n1 5 9 \n2 6 10 \n3 7 11 \n4 8 12 "
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 30,
+      "explanation": "📝 REZUMAT - Parcurgeri:\n\n📌 PE LINII (standard):\nfor(i=0;i<n;i++)  // linii\n  for(j=0;j<m;j++)  // coloane\n\n📌 PE COLOANE:\nfor(j=0;j<m;j++)  // coloane\n  for(i=0;i<n;i++)  // linii\n\n⚠️ ATENȚIE: Indiferent de ordinea buclelor, accesul este MEREU a[i][j]!\n\n🎯 La BAC: Unele probleme cer explicit parcurgere pe coloane!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între i și j la acces",
+      "wrong": "for(j=0;j<m;j++)\n  for(i=0;i<n;i++)\n    cout << a[j][i];  // GRESIT: j si i inversati!",
+      "correct": "for(j=0;j<m;j++)\n  for(i=0;i<n;i++)\n    cout << a[i][j];  // CORECT: mereu a[linie][coloana]",
+      "explanation": "Ordinea la ACCES este mereu a[i][j] = a[linie][coloană], indiferent de ordinea buclelor!"
+    },
+    {
+      "description": "Folosirea limitelor greșite",
+      "wrong": "for(j=0;j<n;j++)  // GRESIT: n e nr de linii!\n  for(i=0;i<m;i++)  // GRESIT: m e nr de coloane!",
+      "correct": "for(j=0;j<m;j++)  // m = coloane\n  for(i=0;i<n;i++)  // n = linii",
+      "explanation": "Când parcurgi pe coloane, j merge până la m (nr coloane), i merge până la n (nr linii)."
+    }
+  ],
+  "summary": "Parcurgerea pe linii: for(i) for(j) - standard, se procesează rând cu rând. Parcurgerea pe coloane: for(j) for(i) - se procesează coloană cu coloană. Accesul rămâne mereu a[i][j] indiferent de tipul parcurgerii.",
+  "nextLessonId": "diagonala-principala-secundara"
+}

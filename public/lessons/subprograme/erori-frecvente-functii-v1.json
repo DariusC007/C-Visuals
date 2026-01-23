@@ -1,0 +1,590 @@
+{
+  "id": "erori-frecvente-functii",
+  "title": "Erori frecvente cu funcții la BAC",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să recunoști și să eviți cele mai comune greșeli cu funcții",
+    "Să înțelegi de ce apar aceste erori",
+    "Să știi cum să le corectezi rapid"
+  ],
+  "prerequisites": ["subprograme-bac"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\n// EROARE 1: Uitarea & la swap\nvoid swapGresit(int a, int b) {\n    int aux = a;\n    a = b;\n    b = aux;\n}\n\nvoid swapCorect(int &a, int &b) {\n    int aux = a;\n    a = b;\n    b = aux;\n}\n\n// EROARE 2: Folosirea variabilei locale in afara functiei\nint calcul() {\n    int rezultat = 42;\n    return rezultat;\n}\n\n// EROARE 3: Uitarea return\nint maxGresit(int a, int b) {\n    if (a > b) {\n        a;  // Uitat return!\n    }\n    return b;\n}\n\nint main() {\n    // Demonstram EROARE 1\n    int x = 5, y = 10;\n    cout << \"Inainte: x=\" << x << \", y=\" << y << endl;\n    swapGresit(x, y);\n    cout << \"Dupa swapGresit: x=\" << x << \", y=\" << y << endl;\n    \n    swapCorect(x, y);\n    cout << \"Dupa swapCorect: x=\" << x << \", y=\" << y << endl;\n    \n    // Demonstram EROARE 2 - corecta\n    int rez = calcul();\n    cout << \"Rezultat: \" << rez << endl;\n    \n    // Demonstram EROARE 3\n    cout << \"Max(15, 10) gresit: \" << maxGresit(15, 10) << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "🚫 EROARE 1: swapGresit - funcție de interschimbare FĂRĂ &!\n\nParametrii a și b sunt COPII. Modificările nu vor afecta originalele.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 11,
+      "explanation": "✅ swapCorect - CU & la parametri.\n\na și b sunt REFERINȚE la variabilele originale.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 30,
+      "explanation": "În main(), declarăm x = 5, y = 10.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "y",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 31,
+      "explanation": "Afișăm valorile inițiale.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Inainte: x=5, y=10"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 32,
+      "explanation": "📞 Apelăm swapGresit(x, y). Să vedem ce se întâmplă...",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 5,
+      "explanation": "➡️ INTRĂM în swapGresit.\n\na = 5 (COPIE a lui x)\nb = 10 (COPIE a lui y)\n\n⚠️ a și b sunt variabile SEPARATE de x și y!",
+      "memory": [
+        {
+          "name": "x (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y (main)",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a (copie)",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b (copie)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 6,
+      "explanation": "aux = a = 5",
+      "memory": [
+        {
+          "name": "x (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y (main)",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a (copie)",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "b (copie)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "aux",
+          "value": 5,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 7,
+      "explanation": "a = b = 10 (modificăm COPIA, nu x!)",
+      "memory": [
+        {
+          "name": "x (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y (main)",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a (copie)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 5
+        },
+        {
+          "name": "b (copie)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "aux",
+          "value": 5,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 8,
+      "explanation": "b = aux = 5 (modificăm COPIA, nu y!)\n\nCopiile a și b au fost interschimbate... dar x și y sunt NESCHIMBATE!",
+      "memory": [
+        {
+          "name": "x (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y (main)",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a (copie)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "b (copie)",
+          "value": 5,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 10
+        },
+        {
+          "name": "aux",
+          "value": 5,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 9,
+      "explanation": "⬅️ swapGresit se termină. Copiile sunt DISTRUSE.\n\n❌ x și y sunt NESCHIMBATE!",
+      "memory": [
+        {
+          "name": "x (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "y (main)",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 33,
+      "explanation": "🚫 REZULTAT GREȘIT: x și y sunt TOT 5 și 10!\n\nInterschimbarea NU a funcționat pentru că lipsea &.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Inainte: x=5, y=10\nDupa swapGresit: x=5, y=10"
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 35,
+      "explanation": "📞 Acum apelăm swapCorect(x, y) - cu &!",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 11,
+      "explanation": "➡️ INTRĂM în swapCorect.\n\na ESTE x (referință, aceeași locație de memorie!)\nb ESTE y (referință, aceeași locație de memorie!)",
+      "memory": [
+        {
+          "name": "x/a",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "y/b",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 12,
+      "explanation": "aux = a = 5",
+      "memory": [
+        {
+          "name": "x/a",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y/b",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "aux",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 13,
+      "explanation": "a = b = 10. Dar a ESTE x! Deci x devine 10!",
+      "memory": [
+        {
+          "name": "x/a",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true,
+          "previousValue": 5
+        },
+        {
+          "name": "y/b",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "aux",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 14,
+      "explanation": "b = aux = 5. Dar b ESTE y! Deci y devine 5!",
+      "memory": [
+        {
+          "name": "x/a",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y/b",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true,
+          "previousValue": 10
+        },
+        {
+          "name": "aux",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 15,
+      "explanation": "⬅️ swapCorect se termină.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 36,
+      "explanation": "✅ CORECT: x=10, y=5. Interschimbarea A FUNCȚIONAT!",
+      "memory": [
+        {
+          "name": "x",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Inainte: x=5, y=10\nDupa swapGresit: x=5, y=10\nDupa swapCorect: x=10, y=5"
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 39,
+      "explanation": "📞 Apelăm calcul() și salvăm rezultatul.\n\nAceasta este utilizarea CORECTĂ - nu încercăm să accesăm variabila locală 'rezultat' din calcul().",
+      "memory": [
+        {
+          "name": "x",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 18,
+      "explanation": "➡️ În calcul(), rezultat = 42 și returnăm valoarea.",
+      "memory": [
+        {
+          "name": "rezultat",
+          "value": 42,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 39,
+      "explanation": "⬅️ rez primește valoarea returnată (42).",
+      "memory": [
+        {
+          "name": "x",
+          "value": 10,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "rez",
+          "value": 42,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ],
+      "output": "Inainte: x=5, y=10\nDupa swapGresit: x=5, y=10\nDupa swapCorect: x=10, y=5\nRezultat: 42"
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 43,
+      "explanation": "📞 maxGresit(15, 10).\n\n🚫 EROARE 3: Linia 25 are 'a;' în loc de 'return a;'",
+      "memory": []
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 24,
+      "explanation": "➡️ În maxGresit(15, 10).\na > b? 15 > 10? DA!",
+      "memory": [
+        {
+          "name": "a",
+          "value": 15,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "b",
+          "value": 10,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 25,
+      "explanation": "⚠️ Linia 'a;' nu face NIMIC! Doar evaluează a și ignoră rezultatul.\n\nAm uitat 'return'! Execuția CONTINUĂ...",
+      "memory": [
+        {
+          "name": "a",
+          "value": 15,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "b",
+          "value": 10,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 27,
+      "explanation": "return b = 10.\n\n❌ GREȘIT! Ar fi trebuit să returneze 15 (maximul)!",
+      "memory": [
+        {
+          "name": "return",
+          "value": 10,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 43,
+      "explanation": "🚫 Max(15, 10) returnează 10 în loc de 15!\n\nCorecția: 'return a;' în loc de 'a;'",
+      "memory": [],
+      "output": "Inainte: x=5, y=10\nDupa swapGresit: x=5, y=10\nDupa swapCorect: x=10, y=5\nRezultat: 42\nMax(15, 10) gresit: 10"
+    },
+    {
+      "id": "step-27",
+      "lineNumber": 45,
+      "explanation": "📝 REZUMAT - Erori frecvente:\n\n1️⃣ SWAP fără & → nu funcționează\n2️⃣ Accesare variabilă locală după funcție → imposibil\n3️⃣ Uitarea 'return' → valoare greșită sau nedefinită\n\n🎯 La BAC: Verifică & în funcții și return în toate ramurile!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Funcție swap fără referință",
+      "wrong": "void swap(int a, int b) {\n    int aux = a; a = b; b = aux;\n}",
+      "correct": "void swap(int &a, int &b) {\n    int aux = a; a = b; b = aux;\n}",
+      "explanation": "FĂRĂ &, parametrii sunt copii. Interschimbarea se face pe copii și se pierde când funcția se termină."
+    },
+    {
+      "description": "Uitarea instrucțiunii return",
+      "wrong": "int maxim(int a, int b) {\n    if (a > b) a;  // Lipsește return!\n    return b;\n}",
+      "correct": "int maxim(int a, int b) {\n    if (a > b) return a;\n    return b;\n}",
+      "explanation": "Fără return, codul continuă și returnează valoarea greșită. Fiecare cale din funcție trebuie să aibă return."
+    },
+    {
+      "description": "Confuzia între local și global",
+      "wrong": "int n;  // global\nvoid f() {\n    int n = 5;  // local - ASCUNDE global!\n    cout << n;  // Afiseaza local, nu global\n}",
+      "correct": "int g_n;  // global (cu prefix)\nvoid f() {\n    int n = 5;  // local\n    cout << g_n;  // Explicit global\n}",
+      "explanation": "Variabila locală cu același nume ascunde globala. Folosește nume diferite sau referă explicit."
+    }
+  ],
+  "summary": "Cele mai frecvente erori cu funcții la BAC: (1) swap fără & - interschimbarea nu funcționează, (2) uitarea return - funcția returnează valoare greșită, (3) confuzia local/global - variabilele cu același nume sunt diferite. Verifică întotdeauna & pentru referințe și return pentru valori!"
+}

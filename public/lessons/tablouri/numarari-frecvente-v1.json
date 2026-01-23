@@ -1,0 +1,579 @@
+{
+  "id": "numarari-frecvente",
+  "title": "Numărări și Frecvențe în Vectori",
+  "version": 1,
+  "category": "tablouri",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să numeri elementele care îndeplinesc o condiție",
+    "Să folosești un contor inițializat corect",
+    "Să rezolvi probleme de numărare de tip Bac"
+  ],
+  "prerequisites": ["parcurgere-vector", "citire-afisare-vector"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[5] = {12, 7, 18, 3, 24};\n    int n = 5;\n    int cnt = 0;\n    \n    for (int i = 0; i < n; i++) {\n        if (v[i] % 2 == 0) {\n            cnt++;\n        }\n    }\n    \n    cout << \"Numere pare: \" << cnt << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm vectorul v = {12, 7, 18, 3, 24}. Vom număra câte elemente pare conține.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "Declarăm n = 5 (numărul de elemente din vector).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "IMPORTANT: Inițializăm contorul cnt = 0 ÎNAINTE de buclă! Aceasta este o greșeală frecventă la Bac.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Începem bucla: i = 0. Verificăm: 0 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "Verificăm: v[0] % 2 == 0? 12 % 2 = 0 == 0? ADEVĂRAT! 12 este par.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "Condiția este adevărată, deci incrementăm contorul: cnt++ → cnt = 1.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 9,
+      "explanation": "i++ → i = 1. Verificăm: 1 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "Verificăm: v[1] % 2 == 0? 7 % 2 = 1 == 0? FALS! 7 este impar, nu incrementăm cnt.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 9,
+      "explanation": "i++ → i = 2. Verificăm: 2 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 10,
+      "explanation": "Verificăm: v[2] % 2 == 0? 18 % 2 = 0 == 0? ADEVĂRAT! 18 este par.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 11,
+      "explanation": "Incrementăm contorul: cnt++ → cnt = 2.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 9,
+      "explanation": "i++ → i = 3. Verificăm: 3 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 10,
+      "explanation": "Verificăm: v[3] % 2 == 0? 3 % 2 = 1 == 0? FALS! 3 este impar, nu incrementăm cnt.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 9,
+      "explanation": "i++ → i = 4. Verificăm: 4 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 10,
+      "explanation": "Verificăm: v[4] % 2 == 0? 24 % 2 = 0 == 0? ADEVĂRAT! 24 este par.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 11,
+      "explanation": "Incrementăm contorul: cnt++ → cnt = 3.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 9,
+      "explanation": "i++ → i = 5. Verificăm: 5 < 5? FALS! Bucla s-a terminat.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 15,
+      "explanation": "Afișăm rezultatul: cnt = 3. Am găsit 3 numere pare în vector: 12, 18 și 24.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [12, 7, 18, 3, 24],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Numere pare: 3"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Neinițializarea contorului cu 0",
+      "wrong": "int cnt;  // GREȘIT: valoare nedefinită!\nfor (...) if (cond) cnt++;",
+      "correct": "int cnt = 0;  // OBLIGATORIU!\nfor (...) if (cond) cnt++;",
+      "explanation": "Fără inițializare, cnt poate avea orice valoare reziduală din memorie. Rezultatul va fi imprevizibil."
+    },
+    {
+      "description": "Inițializarea contorului în interiorul buclei",
+      "wrong": "for (...) {\n    int cnt = 0;  // Se resetează la FIECARE iterație!\n    if (cond) cnt++;\n}",
+      "correct": "int cnt = 0;\nfor (...) {\n    if (cond) cnt++;\n}",
+      "explanation": "Dacă declari contorul în buclă, el se recreează și se resetează la 0 în fiecare iterație."
+    },
+    {
+      "description": "Confuzia între = și == în condiție",
+      "wrong": "if (v[i] % 2 = 0)  // ATRIBUIRE, nu comparație!",
+      "correct": "if (v[i] % 2 == 0)  // Comparație corectă",
+      "explanation": "= atribuie o valoare, == compară două valori. În condiții, folosim mereu ==."
+    }
+  ],
+  "summary": "Pentru numărare: 1) Inițializăm cnt = 0 ÎNAINTE de buclă, 2) Parcurgem vectorul, 3) La fiecare element care îndeplinește condiția, facem cnt++. Rezultatul este în cnt după buclă.",
+  "nextLessonId": "cautare-vector"
+}

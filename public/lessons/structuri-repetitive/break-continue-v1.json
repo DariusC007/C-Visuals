@@ -1,0 +1,187 @@
+{
+  "id": "break-continue",
+  "title": "Instrucțiunile break și continue",
+  "version": 1,
+  "category": "structuri-repetitive",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să folosești break pentru a opri complet o buclă",
+    "Să folosești continue pentru a sări o iterație",
+    "Să înțelegi efectul în bucle imbricate"
+  ],
+  "prerequisites": ["parcurgere-for", "while-loop"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Exemplu break: gasim primul numar par\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) {\n            cout << \"Primul par: \" << i << endl;\n            break;\n        }\n    }\n\n    // Exemplu continue: sarim numerele pare\n    cout << \"Impare: \";\n    for (int i = 1; i <= 6; i++) {\n        if (i % 2 == 0) {\n            continue;\n        }\n        cout << i << \" \";\n    }\n    cout << endl;\n\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 6,
+      "explanation": "Începem prima buclă: căutăm primul număr par. i = 1.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Verificăm: i % 2 == 0, adică 1 % 2 = 1 == 0? FALS. Nu este par, continuăm bucla normal.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 6,
+      "explanation": "i++ → i = 2. Verificăm condiția buclei: 2 <= 10? ADEVĂRAT.",
+      "memory": [
+        { "name": "i", "value": 2, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 7,
+      "explanation": "Verificăm: 2 % 2 = 0 == 0? ADEVĂRAT! Am găsit primul număr par.",
+      "memory": [
+        { "name": "i", "value": 2, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 8,
+      "explanation": "Afișăm primul număr par găsit.",
+      "memory": [
+        { "name": "i", "value": 2, "type": "int", "address": "0x1000" }
+      ],
+      "output": "Primul par: 2"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 9,
+      "explanation": "BREAK! Bucla se oprește COMPLET. Nu mai verificăm 3, 4, ..., 10. Economisim iterații inutile.",
+      "memory": [
+        { "name": "i", "value": 2, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 14,
+      "explanation": "Afișăm eticheta pentru a doua parte. Acum vom demonstra continue.",
+      "memory": [],
+      "output": "Primul par: 2\nImpare: "
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 15,
+      "explanation": "A doua buclă: i = 1. Vom afișa doar numerele impare.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 16,
+      "explanation": "Verificăm: 1 % 2 = 1 == 0? FALS. Nu este par, deci NU executăm continue.",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 19,
+      "explanation": "Afișăm 1 (este impar).",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x1004" }
+      ],
+      "output": "Primul par: 2\nImpare: 1 "
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 15,
+      "explanation": "i++ → i = 2.",
+      "memory": [
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 16,
+      "explanation": "Verificăm: 2 % 2 = 0 == 0? ADEVĂRAT. Este par!",
+      "memory": [
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 17,
+      "explanation": "CONTINUE! Sărim restul corpului (cout << i) și mergem DIRECT la incrementare. Nu afișăm 2.",
+      "memory": [
+        { "name": "i", "value": 2, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 15,
+      "explanation": "i++ → i = 3. Observă: am sărit afișarea lui 2, dar bucla CONTINUĂ (nu s-a oprit ca la break).",
+      "memory": [
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 16,
+      "explanation": "Verificăm: 3 % 2 = 1 != 0, deci nu este par. Nu executăm continue, continuăm cu afișarea.",
+      "memory": [
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 19,
+      "explanation": "Afișăm valoarea 3 pe ecran deoarece este un număr impar și nu a fost sărit cu continue.",
+      "memory": [
+        { "name": "i", "value": 3, "type": "int", "address": "0x1004" }
+      ],
+      "output": "Primul par: 2\nImpare: 1 3 "
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 15,
+      "explanation": "Continuăm: 4 (par - sărim cu continue), 5 (impar - afișăm), 6 (par - sărim).",
+      "memory": [
+        { "name": "i", "value": 6, "type": "int", "address": "0x1004" }
+      ],
+      "output": "Primul par: 2\nImpare: 1 3 5 "
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 21,
+      "explanation": "Bucla s-a terminat. Afișăm endl. Rezultat final: doar numerele impare 1, 3, 5.",
+      "memory": [
+        { "name": "i", "value": 7, "type": "int", "address": "0x1004" }
+      ],
+      "output": "Primul par: 2\nImpare: 1 3 5 \n"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între break și continue",
+      "wrong": "// Vreau să sar o iterație\nif (cond) break;  // GREȘIT: oprește toată bucla!",
+      "correct": "// Pentru a sări o iterație\nif (cond) continue;  // Corect: sare la următoarea iterație",
+      "explanation": "break OPREȘTE bucla complet. continue SARE doar iterația curentă și continuă cu următoarea."
+    },
+    {
+      "description": "Break în bucle imbricate afectează doar bucla cea mai apropiată",
+      "wrong": "for (i...)\n    for (j...)\n        if (cond) break;  // Oprește doar bucla cu j, nu și pe i!",
+      "correct": "// Pentru a ieși din ambele bucle, folosește flag sau goto (rar)",
+      "explanation": "La Bac, break oprește doar bucla în care se află direct. Bucla exterioară continuă normal."
+    },
+    {
+      "description": "Continue plasat după instrucțiuni importante",
+      "wrong": "for (int i = 1; i <= n; i++) {\n    cout << i;  // Se execută mereu\n    if (cond) continue;\n    // Cod care nu se execută niciodată dacă cond e mereu true\n}",
+      "correct": "for (int i = 1; i <= n; i++) {\n    if (cond) continue;  // Verifică ÎNAINTE de orice acțiune\n    cout << i;\n}",
+      "explanation": "Plasează continue la începutul corpului dacă vrei să sări toată iterația pentru anumite cazuri."
+    }
+  ],
+  "summary": "break oprește bucla complet și iese din ea. continue sare doar iterația curentă și trece la următoarea. În bucle imbricate, afectează doar bucla cea mai interioară.",
+  "nextLessonId": "erori-frecvente-bucle"
+}

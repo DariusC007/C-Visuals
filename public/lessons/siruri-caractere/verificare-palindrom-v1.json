@@ -476,6 +476,5 @@
       "explanation": "Odată ce găsim o nepotrivire, știm sigur că nu e palindrom. break oprește bucla pentru eficiență."
     }
   ],
-  "summary": "Pentru a verifica dacă un șir este palindrom, comparăm caracterele de la capete spre centru folosind doi indici (st și dr). Dacă toate perechile se potrivesc, șirul este palindrom. Exemple: \"radar\", \"apa\", \"cojoc\".",
-  "nextLessonId": null
+  "summary": "Pentru a verifica dacă un șir este palindrom, comparăm caracterele de la capete spre centru folosind doi indici (st și dr). Dacă toate perechile se potrivesc, șirul este palindrom. Exemple: \"radar\", \"apa\", \"cojoc\"."
 }

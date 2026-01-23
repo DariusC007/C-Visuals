@@ -1,0 +1,114 @@
+{
+  "id": "operatori-relationali",
+  "title": "Operatori Relaționali",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "mediu",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să evaluezi expresii care returnează true sau false",
+    "Să folosești corect <, >, <=, >=, ==, != în condiții",
+    "Să citești rapid un tabel de adevăr pentru comparații"
+  ],
+  "prerequisites": ["tipuri-de-date", "operatori-aritmetici"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 4, b = 6;\n\n    bool c1 = a < b;\n    bool c2 = a == b;\n    bool c3 = b >= 6;\n\n    cout << \"a < b: \" << c1 << endl;\n    cout << \"a == b: \" << c2 << endl;\n    cout << \"b >= 6: \" << c3 << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Setăm a = 4 și b = 6. Aceste valori vor fi comparate în condiții diferite.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 6, "type": "int", "address": "0x1004" }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Evaluăm a < b: 4 < 6 este adevărat, deci c1 devine true (1).",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000", "highlighted": true },
+        { "name": "b", "value": 6, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "c1", "value": "true", "type": "bool", "address": "0x1008" }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "Evaluăm a == b: 4 este egal cu 6? Fals, deci c2 devine false (0).",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000", "highlighted": true },
+        { "name": "b", "value": 6, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "c1", "value": "true", "type": "bool", "address": "0x1008" },
+        { "name": "c2", "value": "false", "type": "bool", "address": "0x100C" }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Evaluăm b >= 6: 6 este mai mare sau egal cu 6? Adevărat, deci c3 devine true.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 6, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "c1", "value": "true", "type": "bool", "address": "0x1008" },
+        { "name": "c2", "value": "false", "type": "bool", "address": "0x100C" },
+        { "name": "c3", "value": "true", "type": "bool", "address": "0x1010" }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "Afișăm prima comparație: c1 (a < b) este true, deci se afișează 1.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 6, "type": "int", "address": "0x1004" },
+        { "name": "c1", "value": "true", "type": "bool", "address": "0x1008", "highlighted": true },
+        { "name": "c2", "value": "false", "type": "bool", "address": "0x100C" },
+        { "name": "c3", "value": "true", "type": "bool", "address": "0x1010" }
+      ],
+      "output": "a < b: 1"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 12,
+      "explanation": "Afișăm a doua comparație: c2 (a == b) este false, deci se afișează 0.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 6, "type": "int", "address": "0x1004" },
+        { "name": "c1", "value": "true", "type": "bool", "address": "0x1008" },
+        { "name": "c2", "value": "false", "type": "bool", "address": "0x100C", "highlighted": true },
+        { "name": "c3", "value": "true", "type": "bool", "address": "0x1010" }
+      ],
+      "output": "a < b: 1\na == b: 0"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 13,
+      "explanation": "Afișăm ultima comparație: c3 (b >= 6) este true, deci se afișează 1.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 6, "type": "int", "address": "0x1004" },
+        { "name": "c1", "value": "true", "type": "bool", "address": "0x1008" },
+        { "name": "c2", "value": "false", "type": "bool", "address": "0x100C" },
+        { "name": "c3", "value": "true", "type": "bool", "address": "0x1010", "highlighted": true }
+      ],
+      "output": "a < b: 1\na == b: 0\nb >= 6: 1"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Folosirea = în loc de == în condiții",
+      "wrong": "if (a = b) { /* ... */ }",
+      "correct": "if (a == b) { /* ... */ }",
+      "explanation": "= atribuie lui a valoarea lui b și condiția devine true dacă b este nenul. == compară fără a modifica variabilele."
+    },
+    {
+      "description": "Compararea unui int cu un char fără a ști codul ASCII",
+      "wrong": "if (c == 1) { /* ... */ } // c este '1'",
+      "correct": "if (c == '1') { /* ... */ }",
+      "explanation": "'1' are cod ASCII 49, nu valoarea numerică 1. Comparația greșită duce la condiții false neașteptate."
+    }
+  ],
+  "summary": "Operatorii relaționali compară valori și returnează booleeni. În condiții Bac, ei decid ramurile if și continuarea buclelor.",
+  "nextLessonId": "operatori-logici"
+}

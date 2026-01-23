@@ -1,0 +1,276 @@
+{
+  "id": "numar-cifre",
+  "title": "Numărul de cifre ale unui număr",
+  "version": 1,
+  "category": "prelucrare-numere",
+  "difficulty": "incepator",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să numeri cifrele unui număr",
+    "Să tratezi cazul special n = 0",
+    "Să folosești un contor pentru numărare"
+  ],
+  "prerequisites": ["cifre-numar", "while-loop"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 12345;\n    int cnt = 0;\n    int copie = n;\n    \n    while (copie > 0) {\n        cnt++;\n        copie = copie / 10;\n    }\n    \n    cout << \"Numarul \" << n << \" are \" << cnt << \" cifre\";\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Pornim cu numărul n = 12345.\n\n🎯 OBIECTIV: Să numărăm câte cifre are.\n\n📌 IMPORTANT: Vom lucra pe o COPIE pentru a păstra valoarea originală!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "Inițializăm contorul cnt = 0.\n\n💡 Contorul va număra de câte ori putem elimina o cifră din număr.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "Creăm o copie a numărului.\n\n❓ De ce copie?\nPentru că bucla while va distruge valoarea (o reduce la 0).\nDacă vrem să afișăm numărul original la final, avem nevoie de copie!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 1: copie = 12345 > 0 ✓\n\nIncrementăm contorul: cnt = 1\nEliminăm ultima cifră: copie = 12345 / 10 = 1234",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 2: copie = 1234 > 0 ✓\n\ncnt = 2\ncopie = 1234 / 10 = 123",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 3: copie = 123 > 0 ✓\n\ncnt = 3\ncopie = 123 / 10 = 12",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 4: copie = 12 > 0 ✓\n\ncnt = 4\ncopie = 12 / 10 = 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 5: copie = 1 > 0 ✓\n\ncnt = 5\ncopie = 1 / 10 = 0",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 14,
+      "explanation": "⛔ OPRIRE: copie = 0, condiția while este FALSĂ\n\n✓ Rezultat: cnt = 5 cifre\n\n📊 VIZUALIZARE:\n12345 → elimină 5 → cnt=1\n1234  → elimină 4 → cnt=2\n123   → elimină 3 → cnt=3\n12    → elimină 2 → cnt=4\n1     → elimină 1 → cnt=5\n0     → STOP",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ],
+      "output": "Numarul 12345 are 5 cifre"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 14,
+      "explanation": "⚠️ ATENȚIE - CAZUL SPECIAL: n = 0\n\nDacă n = 0, bucla while(copie > 0) nu se execută deloc!\nRezultat: cnt = 0 cifre - GREȘIT!\n\n✓ SOLUȚIE pentru n = 0:\nif (n == 0) cnt = 1;\nelse { while(...) }\n\nSau folosește do-while în loc de while.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "Numarul 12345 are 5 cifre"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Netratatrea cazului n = 0",
+      "wrong": "int cnt = 0;\nwhile (n > 0) cnt++, n /= 10;\n// Pentru n=0: cnt ramane 0!",
+      "correct": "int cnt = 0;\nif (n == 0) cnt = 1;\nelse while (n > 0) cnt++, n /= 10;",
+      "explanation": "Numărul 0 are 1 cifră, nu 0 cifre! Trebuie tratat separat."
+    },
+    {
+      "description": "Modificarea numărului original",
+      "wrong": "while (n > 0) {\n    cnt++;\n    n = n / 10;\n}\ncout << n;  // Afiseaza 0, nu valoarea initiala!",
+      "correct": "int copie = n;\nwhile (copie > 0) {\n    cnt++;\n    copie = copie / 10;\n}\ncout << n;  // Afiseaza valoarea initiala",
+      "explanation": "Dacă ai nevoie de valoarea originală, lucrează pe o copie!"
+    },
+    {
+      "description": "Inițializarea greșită a contorului",
+      "wrong": "int cnt = 1;  // GRESIT: pornesti de la 1\nwhile (n > 0) cnt++, n /= 10;",
+      "correct": "int cnt = 0;  // Corect: pornesti de la 0\nwhile (n > 0) cnt++, n /= 10;",
+      "explanation": "Contorul trebuie să pornească de la 0 și să crească o dată pentru fiecare cifră."
+    }
+  ],
+  "summary": "Pentru a număra cifrele: folosește un contor inițializat cu 0, apoi în bucla while incrementează contorul și elimină ultima cifră (n/10). ATENȚIE: tratează separat cazul n=0 (are 1 cifră, nu 0). Dacă ai nevoie de valoarea originală, lucrează pe o copie!",
+  "nextLessonId": "suma-cifre"
+}

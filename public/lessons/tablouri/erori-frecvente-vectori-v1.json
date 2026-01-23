@@ -1,0 +1,753 @@
+{
+  "id": "erori-frecvente-vectori",
+  "title": "Erori Frecvente la Bac – Vectori",
+  "version": 1,
+  "category": "tablouri",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să eviți depășirea limitelor vectorului",
+    "Să folosești corect indexarea de la 0",
+    "Să identifici greșelile tipice de la Bac"
+  ],
+  "prerequisites": ["parcurgere-vector", "inserare-stergere"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[5] = {10, 20, 30, 40, 50};\n    int n = 5;\n    \n    // Eroare 1: Indexare de la 1\n    cout << \"Indexare gresita: \";\n    for (int i = 1; i <= n; i++) {\n        cout << v[i] << \" \";\n    }\n    cout << endl;\n    \n    // Indexare corecta\n    cout << \"Indexare corecta: \";\n    for (int i = 0; i < n; i++) {\n        cout << v[i] << \" \";\n    }\n    cout << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm vectorul v = {10, 20, 30, 40, 50}. Indicii VALIZI sunt 0, 1, 2, 3, 4. v[5] NU EXISTĂ!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "n = 5 (avem 5 elemente, dar ultimul index valid este n - 1 = 4).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "Afișăm eticheta pentru prima parcurgere (GREȘITĂ).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Indexare gresita: "
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 10,
+      "explanation": "EROARE CLASICĂ: for (i = 1; i <= n). Începem cu i = 1. Verificăm: 1 <= 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "Afișăm v[1] = 20. Am SĂRIT v[0] = 10! Primul element nu va fi afișat.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 "
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 10,
+      "explanation": "i++ → i = 2. Verificăm: 2 <= 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 11,
+      "explanation": "Afișăm v[2] = 30.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 "
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "i++ → i = 3. Verificăm: 3 <= 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 11,
+      "explanation": "Afișăm v[3] = 40.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 "
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 10,
+      "explanation": "i++ → i = 4. Verificăm: 4 <= 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 11,
+      "explanation": "Afișăm v[4] = 50.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 "
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 10,
+      "explanation": "i++ → i = 5. Verificăm: 5 <= 5? ADEVĂRAT! Bucla continuă, dar i = 5 este INVALID!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 11,
+      "explanation": "EROARE GRAVĂ: Accesăm v[5] care NU EXISTĂ! Afișăm o valoare NEDEFINITĂ (gunoi din memorie). Comportament imprevizibil!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50, "???"],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [5]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? "
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 10,
+      "explanation": "i++ → i = 6. Verificăm: 6 <= 5? FALS! Bucla greșită s-a terminat. REZULTAT: Am sărit v[0]=10 și am accesat v[5] inexistent!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 6,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 13,
+      "explanation": "Afișăm endl după parcurgerea greșită.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \n"
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 16,
+      "explanation": "Acum demonstrăm parcurgerea CORECTĂ. Afișăm eticheta.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: "
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 17,
+      "explanation": "CORECT: for (i = 0; i < n). Începem cu i = 0. Verificăm: 0 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 18,
+      "explanation": "Afișăm v[0] = 10. De data aceasta, TOATE elementele vor fi afișate!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 "
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 17,
+      "explanation": "i++ → i = 1. Verificăm: 1 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 "
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 18,
+      "explanation": "Afișăm v[1] = 20.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 "
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 17,
+      "explanation": "i++ → i = 2. Verificăm: 2 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 "
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 18,
+      "explanation": "Afișăm v[2] = 30.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 30 "
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 17,
+      "explanation": "i++ → i = 3. Verificăm: 3 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 30 "
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 18,
+      "explanation": "Afișăm v[3] = 40.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 30 40 "
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 17,
+      "explanation": "i++ → i = 4. Verificăm: 4 < 5? ADEVĂRAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 30 40 "
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 18,
+      "explanation": "Afișăm v[4] = 50.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1018"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 30 40 50 "
+    },
+    {
+      "id": "step-27",
+      "lineNumber": 17,
+      "explanation": "i++ → i = 5. Verificăm: 5 < 5? FALS! Bucla se oprește CORECT, fără a accesa v[5].",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 30 40 50 "
+    },
+    {
+      "id": "step-28",
+      "lineNumber": 20,
+      "explanation": "Afișăm endl. CONCLUZIE: for (i = 0; i < n) afișează TOATE elementele fără erori. for (i = 1; i <= n) sare primul și accesează memorie invalidă!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [10, 20, 30, 40, 50],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ],
+      "output": "Indexare gresita: 20 30 40 50 ??? \nIndexare corecta: 10 20 30 40 50 \n"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Indexare de la 1 în loc de 0",
+      "wrong": "for (int i = 1; i <= n; i++)\n    cout << v[i];  // Sare v[0], accesează v[n] invalid!",
+      "correct": "for (int i = 0; i < n; i++)\n    cout << v[i];  // Corect: de la 0 la n-1",
+      "explanation": "În C++, vectorii sunt ÎNTOTDEAUNA indexați de la 0. Pentru n elemente, indicii sunt 0, 1, ..., n-1."
+    },
+    {
+      "description": "Folosirea <= în loc de < în condiție",
+      "wrong": "for (int i = 0; i <= n; i++)  // Accesează v[n] care NU există!",
+      "correct": "for (int i = 0; i < n; i++)  // Ultimul index valid este n-1",
+      "explanation": "i < n înseamnă că i ia valorile 0, 1, ..., n-1. i <= n ar include și n, care este invalid."
+    },
+    {
+      "description": "Accesarea v[n] (primul index invalid)",
+      "wrong": "cout << v[n];  // v[5] pentru un vector de 5 elemente NU există!",
+      "correct": "cout << v[n - 1];  // Ultimul element valid",
+      "explanation": "Dacă vectorul are n elemente, ultimul index valid este n - 1, nu n. Aceasta este eroarea nr. 1 la Bac!"
+    },
+    {
+      "description": "Dimensiune greșită la declarare",
+      "wrong": "int v[n];  // GREȘIT: n nu este constantă!",
+      "correct": "int v[100];  // Dimensiune maximă fixă\nint n; cin >> n;  // Numărul real de elemente",
+      "explanation": "La declarare, dimensiunea trebuie să fie o constantă (ex: 100). Variabila n reține câte elemente folosim efectiv."
+    }
+  ],
+  "summary": "REGULA DE AUR: for (i = 0; i < n; i++) parcurge CORECT vectorul. GREȘELI FATALE: indexare de la 1, folosirea <=, accesarea v[n]. La Bac, aceste greșeli costă puncte importante!",
+  "nextLessonId": "bubble-sort"
+}

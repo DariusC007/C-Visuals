@@ -1,0 +1,313 @@
+{
+  "id": "erori-frecvente-siruri",
+  "title": "Erori frecvente cu șiruri de caractere",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să recunoști și să eviți cele mai comune greșeli cu șiruri",
+    "Să înțelegi de ce apar aceste erori",
+    "Să aplici soluțiile corecte în cod"
+  ],
+  "prerequisites": ["palindrom-sir"],
+  "codeTemplate": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    // EROARE 1: Depasirea dimensiunii\n    char s1[5];  // Spatiu pentru 4 caractere + '\\0'\n    strcpy(s1, \"Bac\");  // OK: 3 + 1 = 4 <= 5\n    // strcpy(s1, \"Bacalaureat\");  // GRESIT! 11 + 1 = 12 > 5\n    \n    // EROARE 2: Comparare cu == (compara adrese, nu continut)\n    char a[] = \"ana\";\n    char b[] = \"ana\";\n    // if (a == b)  // GRESIT! Compara adresele, nu sirul\n    if (strcmp(a, b) == 0)  // CORECT!\n        cout << \"Sirurile sunt egale\" << endl;\n    \n    // EROARE 3: strlen() in conditia for (recalculare la fiecare pas)\n    char text[] = \"Exemplu\";\n    int len = strlen(text);  // Calculam O SINGURA DATA\n    for (int i = 0; i < len; i++) {  // CORECT\n        cout << text[i];\n    }\n    cout << endl;\n    \n    // EROARE 4: Uitarea terminatorului '\\0'\n    char sir[10];\n    sir[0] = 'A';\n    sir[1] = 'B';\n    sir[2] = 'C';\n    sir[3] = '\\0';  // OBLIGATORIU! Fara el, nu e sir valid\n    cout << sir << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 7,
+      "explanation": "❌ EROARE 1: Depășirea dimensiunii arrayului\n\nchar s1[5] rezervă 5 octeți → 4 caractere utile + '\\0'\n\nDacă punem \"Bacalaureat\" (11 caractere + '\\0' = 12), depășim memoria!",
+      "memory": [
+        {
+          "name": "s1[0]",
+          "value": "?",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s1[1]",
+          "value": "?",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s1[2]",
+          "value": "?",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s1[3]",
+          "value": "?",
+          "type": "char",
+          "address": "0x1003"
+        },
+        {
+          "name": "s1[4]",
+          "value": "?",
+          "type": "char",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 8,
+      "explanation": "strcpy(s1, \"Bac\") - OK!\n\n\"Bac\" = 3 caractere + '\\0' = 4 octeți\nArray are 5 octeți → Încape!",
+      "memory": [
+        {
+          "name": "s1[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s1[1]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s1[2]",
+          "value": "'c'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s1[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        },
+        {
+          "name": "s1[4]",
+          "value": "?",
+          "type": "char",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "⚠️ GREȘIT: strcpy(s1, \"Bacalaureat\")\n\n\"Bacalaureat\" = 11 + 1 = 12 octeți\nArray are doar 5 → DEPĂȘIRE!\n\n→ Scrie în memoria altor variabile (BUFFER OVERFLOW)\n→ Comportament IMPREVIZIBIL!",
+      "memory": [
+        {
+          "name": "s1[0..4]",
+          "value": "\"Baca\"",
+          "type": "char[]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "DEPĂȘIRE!",
+          "value": "\"laureat\\0\"",
+          "type": "char[]",
+          "address": "0x1005",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 12,
+      "explanation": "❌ EROARE 2: Compararea cu ==\n\nDeclarăm două șiruri cu același conținut \"ana\".\nDAR sunt stocate la ADRESE DIFERITE!",
+      "memory": [
+        {
+          "name": "a",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x2000"
+        },
+        {
+          "name": "b",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x3000"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 14,
+      "explanation": "⚠️ GREȘIT: if (a == b)\n\na = 0x2000 (adresa lui a)\nb = 0x3000 (adresa lui b)\n\n0x2000 != 0x3000 → FALSE!\n\nOperatorul == compară ADRESELE, nu conținutul!",
+      "memory": [
+        {
+          "name": "a",
+          "value": "0x2000",
+          "type": "char[]",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": "0x3000",
+          "type": "char[]",
+          "address": "0x3000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 15,
+      "explanation": "✅ CORECT: strcmp(a, b) == 0\n\nstrcmp compară caracter cu caracter:\na[0]='a' vs b[0]='a' → egal\na[1]='n' vs b[1]='n' → egal\na[2]='a' vs b[2]='a' → egal\na[3]='\\0' vs b[3]='\\0' → STOP\n\nReturnează 0 (egale)!",
+      "memory": [
+        {
+          "name": "strcmp(a, b)",
+          "value": 0,
+          "type": "int",
+          "address": "rezultat",
+          "highlighted": true
+        }
+      ],
+      "output": "Sirurile sunt egale"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 19,
+      "explanation": "❌ EROARE 3: strlen() în condiția for\n\n⚠️ GREȘIT:\nfor (int i = 0; i < strlen(text); i++)\n\nstrlen() se recalculează la FIECARE iterație!\nPentru un șir de 7 caractere și buclă de 7 ori:\n→ strlen se apelează de 8 ori (7 iterații + 1 verificare finală)!",
+      "memory": [
+        {
+          "name": "text",
+          "value": "\"Exemplu\"",
+          "type": "char[]",
+          "address": "0x4000"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 20,
+      "explanation": "✅ CORECT: Calculăm lungimea O SINGURĂ DATĂ\n\nint len = strlen(text);  // len = 7\n\nAcum len e stocat și reutilizat, fără recalculare!",
+      "memory": [
+        {
+          "name": "text",
+          "value": "\"Exemplu\"",
+          "type": "char[]",
+          "address": "0x4000"
+        },
+        {
+          "name": "len",
+          "value": 7,
+          "type": "int",
+          "address": "0x4100",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 21,
+      "explanation": "Bucla folosește len (deja calculat):\n\nfor (i = 0; i < len; i++)\n\nNu se mai apelează strlen() la fiecare pas!",
+      "memory": [
+        {
+          "name": "len",
+          "value": 7,
+          "type": "int",
+          "address": "0x4100"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x4104",
+          "highlighted": true
+        }
+      ],
+      "output": "Sirurile sunt egale\nExemplu"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 27,
+      "explanation": "❌ EROARE 4: Uitarea terminatorului '\\0'\n\nDeclarăm un array și punem caractere manual:",
+      "memory": [
+        {
+          "name": "sir[0..9]",
+          "value": "? ? ? ? ? ? ? ? ? ?",
+          "type": "char[]",
+          "address": "0x5000"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 28,
+      "explanation": "Punem 'A', 'B', 'C' la pozițiile 0, 1, 2:",
+      "memory": [
+        {
+          "name": "sir[0]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x5000"
+        },
+        {
+          "name": "sir[1]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x5001"
+        },
+        {
+          "name": "sir[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x5002"
+        },
+        {
+          "name": "sir[3..9]",
+          "value": "? ? ? ? ? ? ?",
+          "type": "char[]",
+          "address": "0x5003"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 31,
+      "explanation": "✅ OBLIGATORIU: Punem terminatorul!\n\nsir[3] = '\\0';\n\nFără el, cout << sir ar continua să citească memoria până găsește '\\0' undeva!",
+      "memory": [
+        {
+          "name": "sir[0]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x5000"
+        },
+        {
+          "name": "sir[1]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x5001"
+        },
+        {
+          "name": "sir[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x5002"
+        },
+        {
+          "name": "sir[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x5003",
+          "highlighted": true
+        }
+      ],
+      "output": "Sirurile sunt egale\nExemplu\nABC"
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 34,
+      "explanation": "📝 REZUMAT - Erori frecvente la BAC:\n\n❌ Depășire dimensiune: verifică strlen + 1 <= size\n❌ Comparare cu ==: folosește strcmp()\n❌ strlen() în for: salvează în variabilă\n❌ Lipsă '\\0': adaugă MEREU terminatorul\n\n🎯 Aceste greșeli PIERD PUNCTE la BAC!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Toate cele 4 erori într-un singur cod",
+      "wrong": "char s[5] = \"Examen\";  // Depasire!\nchar a[] = \"x\", b[] = \"x\";\nif (a == b) ...  // Gresit!\nfor (i = 0; i < strlen(s); i++)  // Ineficient!\nchar sir[5]; sir[0]='A'; cout<<sir;  // Fara \\0!",
+      "correct": "char s[10] = \"Examen\";  // Suficient spatiu\nif (strcmp(a, b) == 0) ...  // strcmp!\nint len = strlen(s);\nfor (i = 0; i < len; i++)  // O singura calc\nchar sir[5]; sir[0]='A'; sir[1]='\\0'; cout<<sir;",
+      "explanation": "Verifică întotdeauna: dimensiunea suficientă, strcmp pentru comparare, strlen salvat, terminator prezent."
+    }
+  ],
+  "summary": "Cele 4 erori frecvente cu șiruri: 1) Depășirea dimensiunii (verifică strlen+1 <= dimensiune), 2) Compararea cu == (compară adrese, nu conținut - folosește strcmp), 3) strlen() în condiția for (recalculare la fiecare pas - salvează în variabilă), 4) Lipsa terminatorului '\\0' (cout citește până găsește unul)."
+}

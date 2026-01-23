@@ -1,0 +1,666 @@
+{
+  "id": "subprograme-bac",
+  "title": "Subprograme în probleme de BAC",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "mediu",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Să recunoști tiparul problemelor cu subprograme de la BAC",
+    "Să urmărești pas cu pas apelurile și modificările",
+    "Să aplici corect regulile despre parametri și variabile"
+  ],
+  "prerequisites": ["variabile-locale-globale"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint n = 5;  // global\n\nvoid proc(int x, int &y) {\n    x = x + 1;\n    y = y + 2;\n    n = n + x + y;\n    cout << x << \" \" << y << \" \" << n << endl;\n}\n\nint functie(int a, int b) {\n    a = a * 2;\n    return a + b;\n}\n\nint main() {\n    int a = 1, b = 2;\n    \n    proc(a, b);\n    cout << a << \" \" << b << \" \" << n << endl;\n    \n    int rez = functie(a, b);\n    cout << a << \" \" << b << \" \" << rez << endl;\n    \n    n = functie(n, a);\n    cout << n << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "🎯 PROBLEMĂ TIP BAC: Urmărește ce afișează programul!\n\nPasul 1: Identificăm variabila GLOBALĂ: n = 5",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 5,
+          "type": "int",
+          "address": "0x0100",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "📋 Analizăm proc():\n• x = parametru prin VALOARE (copie)\n• y = parametru prin REFERINȚĂ (&)\n• Modifică n (global)",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 5,
+          "type": "int",
+          "address": "0x0100"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 13,
+      "explanation": "📋 Analizăm functie():\n• a, b = parametri prin VALOARE\n• Modifică a local (nu afectează originalul)\n• RETURNEAZĂ a + b",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 5,
+          "type": "int",
+          "address": "0x0100"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 18,
+      "explanation": "În main(), declarăm variabilele locale a = 1, b = 2.",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 5,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "b (main)",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 20,
+      "explanation": "📞 APEL 1: proc(a, b) = proc(1, 2)\n\n⚠️ ATENȚIE:\n• x primește COPIA lui a (valoare)\n• y primește REFERINȚA la b (modificări vor afecta b!)",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 5,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 6,
+      "explanation": "➡️ INTRĂM în proc().\n\nx = 1 (copie)\ny este ACELAȘI cu b din main (referință)",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 5,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b/y (main&ref)",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "x (copie)",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 7,
+      "explanation": "x = x + 1 = 1 + 1 = 2\n\n✅ x devine 2 (doar copia, a din main rămâne 1!)",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 5,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b/y (main&ref)",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "x (copie)",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 1
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 8,
+      "explanation": "y = y + 2 = 2 + 2 = 4\n\n⚠️ y ESTE b din main! Deci b devine 4!",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 5,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b/y (main&ref)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true,
+          "previousValue": 2
+        },
+        {
+          "name": "x (copie)",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 9,
+      "explanation": "n = n + x + y = 5 + 2 + 4 = 11\n\n🌍 n este GLOBAL, se modifică permanent!",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100",
+          "highlighted": true,
+          "previousValue": 5
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b/y (main&ref)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "x (copie)",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 10,
+      "explanation": "📤 AFIȘARE 1: x=2, y=4, n=11 → '2 4 11'",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b/y (main&ref)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "x (copie)",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "2 4 11"
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 11,
+      "explanation": "⬅️ proc() se termină. x (copia) este distrusă.",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 21,
+      "explanation": "📤 AFIȘARE 2: a=1, b=4, n=11 → '1 4 11'\n\n✨ Observă: a e neschimbat (valoare), b s-a modificat (referință)!",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "2 4 11\n1 4 11"
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 23,
+      "explanation": "📞 APEL 2: rez = functie(a, b) = functie(1, 4)\n\nToți parametrii sunt prin VALOARE.",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 13,
+      "explanation": "➡️ INTRĂM în functie(1, 4).\n\na = 1 (copie), b = 4 (copie)",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a (functie)",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b (functie)",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 14,
+      "explanation": "a = a * 2 = 1 * 2 = 2\n\n✅ Doar copia locală se modifică!",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a (functie)",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 1
+        },
+        {
+          "name": "b (functie)",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 15,
+      "explanation": "return a + b = 2 + 4 = 6",
+      "memory": [
+        {
+          "name": "return",
+          "value": 6,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 23,
+      "explanation": "⬅️ functie() a returnat 6. rez = 6.",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "rez",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 24,
+      "explanation": "📤 AFIȘARE 3: a=1, b=4, rez=6 → '1 4 6'\n\n✅ a și b din main sunt NESCHIMBATE (ambii parametri erau prin valoare)!",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "rez",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ],
+      "output": "2 4 11\n1 4 11\n1 4 6"
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 26,
+      "explanation": "📞 APEL 3: n = functie(n, a) = functie(11, 1)\n\nRezultatul va fi atribuit lui n (global)!",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 11,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 13,
+      "explanation": "➡️ INTRĂM în functie(11, 1).",
+      "memory": [
+        {
+          "name": "a (functie)",
+          "value": 11,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b (functie)",
+          "value": 1,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 14,
+      "explanation": "a = a * 2 = 11 * 2 = 22",
+      "memory": [
+        {
+          "name": "a (functie)",
+          "value": 22,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 11
+        },
+        {
+          "name": "b (functie)",
+          "value": 1,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 15,
+      "explanation": "return a + b = 22 + 1 = 23",
+      "memory": [
+        {
+          "name": "return",
+          "value": 23,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 26,
+      "explanation": "⬅️ n = 23 (valoarea returnată de functie).",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 23,
+          "type": "int",
+          "address": "0x0100",
+          "highlighted": true,
+          "previousValue": 11
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 27,
+      "explanation": "📤 AFIȘARE 4: n = 23 → '23'",
+      "memory": [
+        {
+          "name": "n (GLOBAL)",
+          "value": 23,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "a (main)",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b (main)",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "2 4 11\n1 4 11\n1 4 6\n23"
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 29,
+      "explanation": "🎯 RĂSPUNS COMPLET:\n\n2 4 11\n1 4 11\n1 4 6\n23\n\n📝 CHEIE PENTRU BAC:\n• Verifică & pentru referință\n• Urmărește variabilele globale\n• Parametrii prin valoare NU modifică originalul",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între parametru valoare și referință",
+      "wrong": "void proc(int x, int &y);\nproc(a, b);\n// Cred că a se modifică și el",
+      "correct": "void proc(int x, int &y);\nproc(a, b);\n// x este copie → a NESCHIMBAT\n// y este referință → b MODIFICAT",
+      "explanation": "DOAR parametrii cu & modifică variabilele originale. Cei fără & primesc copii."
+    },
+    {
+      "description": "Uitarea că globalele persistă între apeluri",
+      "wrong": "int n = 5;\nvoid f() { n++; }\nf(); f(); f();\n// n = 6?",
+      "correct": "int n = 5;\nvoid f() { n++; }\nf(); f(); f();\n// n = 8 (5+1+1+1)",
+      "explanation": "Variabilele globale își păstrează valoarea între apeluri. Fiecare apel modifică aceeași variabilă."
+    },
+    {
+      "description": "Confuzia între variabile locale cu același nume",
+      "wrong": "int a = 1;  // main\nvoid f() {\n    int a = 10;  // ALTA variabila!\n}",
+      "correct": "// a din main și a din f() sunt DIFERITE!\n// Modificarea lui a în f() nu afectează\n// variabila a din main",
+      "explanation": "Variabilele locale cu același nume în funcții diferite sunt variabile DIFERITE în locații de memorie diferite."
+    }
+  ],
+  "summary": "La BAC, problemele cu subprograme testează înțelegerea parametrilor (valoare vs referință), variabilelor (locale vs globale) și valorilor returnate. Urmărește atent: parametrii cu & modifică originalele, globalele persistă, iar copierea prin valoare lasă originalul neschimbat.",
+  "nextLessonId": "erori-frecvente-functii"
+}

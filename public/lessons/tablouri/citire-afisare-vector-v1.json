@@ -1,0 +1,603 @@
+{
+  "id": "citire-afisare-vector",
+  "title": "Citirea si Afisarea unui Vector",
+  "version": 1,
+  "category": "tablouri",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Sa citesti elementele unui vector de la tastatura",
+    "Sa afisezi elementele unui vector",
+    "Sa intelegi importanta dimensiunii n"
+  ],
+  "prerequisites": ["declarare-vector", "parcurgere-for"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[100], n;\n    \n    cin >> n;\n    \n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    \n    cout << \"Vector: \";\n    for (int i = 0; i < n; i++) {\n        cout << v[i] << \" \";\n    }\n    cout << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declaram vectorul v cu capacitate maxima 100 si variabila n pentru numarul real de elemente. La Bac, dimensiunea maxima este de obicei 100 sau 1000.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [0, 0, 0, 0, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": "?",
+          "type": "int",
+          "address": "0x1190"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Citim n = 4 (numarul de elemente pe care le vom introduce). IMPORTANT: n trebuie citit INAINTE de elementele vectorului!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [0, 0, 0, 0, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "Incepem bucla de citire: i = 0. Vom citi n = 4 elemente, de la v[0] la v[3].",
+      "memory": [
+        {
+          "name": "v",
+          "value": [0, 0, 0, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1194",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 10,
+      "explanation": "cin >> v[0]: citim prima valoare = 5. Vectorul devine {5, ?, ?, ?}.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 0, 0, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1194"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 9,
+      "explanation": "i++ => i = 1. Verificam: 1 < 4? ADEVARAT, continuam.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 0, 0, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1194",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 10,
+      "explanation": "cin >> v[1]: citim a doua valoare = 8. Vectorul devine {5, 8, ?, ?}.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 0, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1194"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 9,
+      "explanation": "i++ => i = 2. Verificam: 2 < 4? ADEVARAT, continuam.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 0, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1194",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "cin >> v[2]: citim a treia valoare = 3. Vectorul devine {5, 8, 3, ?}.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1194"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 9,
+      "explanation": "i++ => i = 3. Verificam: 3 < 4? ADEVARAT, continuam.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1194",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 10,
+      "explanation": "cin >> v[3]: citim a patra valoare = 12. Vectorul devine {5, 8, 3, 12}.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1194"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 9,
+      "explanation": "i++ => i = 4. Verificam: 4 < 4? FALS! Iesim din bucla de citire. Am citit toate cele 4 elemente.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1194",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 13,
+      "explanation": "Afisam eticheta \"Vector: \" pentru a indica inceputul afisarii.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        }
+      ],
+      "output": "Vector: "
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 14,
+      "explanation": "A doua bucla pentru afisare: i = 0. Vom afisa elementele pe rand.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1198",
+          "highlighted": true
+        }
+      ],
+      "output": "Vector: "
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 15,
+      "explanation": "Afisam v[0] = 5 urmat de spatiu.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1198"
+        }
+      ],
+      "output": "Vector: 5 "
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 14,
+      "explanation": "i++ => i = 1. Verificam: 1 < 4? ADEVARAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1198",
+          "highlighted": true
+        }
+      ],
+      "output": "Vector: 5 "
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 15,
+      "explanation": "Afisam v[1] = 8 urmat de spatiu.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1198"
+        }
+      ],
+      "output": "Vector: 5 8 "
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 14,
+      "explanation": "i++ => i = 2. Verificam: 2 < 4? ADEVARAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1198",
+          "highlighted": true
+        }
+      ],
+      "output": "Vector: 5 8 "
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 15,
+      "explanation": "Afisam v[2] = 3 urmat de spatiu.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1198"
+        }
+      ],
+      "output": "Vector: 5 8 3 "
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 14,
+      "explanation": "i++ => i = 3. Verificam: 3 < 4? ADEVARAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1198",
+          "highlighted": true
+        }
+      ],
+      "output": "Vector: 5 8 3 "
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 15,
+      "explanation": "Afisam v[3] = 12 urmat de spatiu.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1198"
+        }
+      ],
+      "output": "Vector: 5 8 3 12 "
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 14,
+      "explanation": "i++ => i = 4. Verificam: 4 < 4? FALS! Iesim din bucla de afisare.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1198",
+          "highlighted": true
+        }
+      ],
+      "output": "Vector: 5 8 3 12 "
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 17,
+      "explanation": "endl trece la linie noua. Programul s-a terminat! Am citit si afisat cu succes vectorul.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 3, 12, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1190"
+        }
+      ],
+      "output": "Vector: 5 8 3 12"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Citirea elementelor inainte de n",
+      "wrong": "cin >> v[i];  // Dar n nu a fost citit inca!\ncin >> n;",
+      "correct": "cin >> n;  // Mai intai n\nfor (...) cin >> v[i];  // Apoi elementele",
+      "explanation": "Trebuie sa stim CATE elemente citim (n) inainte de a incepe citirea lor. Altfel, bucla nu stie cand sa se opreasca."
+    },
+    {
+      "description": "Folosirea <= in loc de < in bucla",
+      "wrong": "for (int i = 0; i <= n; i++)  // GRESIT: citeste n+1 elemente!",
+      "correct": "for (int i = 0; i < n; i++)  // CORECT: citeste exact n elemente",
+      "explanation": "Cu <= citim de la 0 la n, adica n+1 elemente. Cu < citim de la 0 la n-1, adica exact n elemente."
+    },
+    {
+      "description": "Lipsa spatiului la afisare",
+      "wrong": "cout << v[i];  // Rezultat: 581312 (nelizibil)",
+      "correct": "cout << v[i] << \" \";  // Rezultat: 5 8 13 12",
+      "explanation": "Fara spatiu intre elemente, numerele se lipesc si nu mai pot fi distinse."
+    }
+  ],
+  "summary": "Am invatat sa citim un vector folosind cin intr-o bucla for, si sa il afisam element cu element. Ordinea corecta: citim n (numarul de elemente), apoi citim cele n elemente. La afisare, punem spatiu intre elemente pentru lizibilitate.",
+  "nextLessonId": "numarari-frecvente"
+}

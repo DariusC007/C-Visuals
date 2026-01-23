@@ -1,0 +1,66 @@
+{
+  "id": "operatori-atribuire",
+  "title": "Operatori de Atribuire",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "incepator",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să folosești corect operatorul = și versiunile compuse +=, -=, *=, /=",
+    "Să urmărești cum se modifică valoarea unei variabile la fiecare atribuire",
+    "Să aplici operatori compuși în bucle pentru acumulări rapide"
+  ],
+  "prerequisites": ["tipuri-de-date", "operatori-aritmetici"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 5;\n    a += 3;\n    a *= 2;\n\n    cout << \"Valoare finala: \" << a << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm o variabilă întreagă a și îi atribuim valoarea 5 folosind operatorul simplu = (se suprascrie orice valoare anterioară).",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "Aplicăm a += 3: citim valoarea veche (5), adunăm 3 și scriem în aceeași variabilă. Rezultatul devine 8 fără a crea o variabilă nouă.",
+      "memory": [
+        { "name": "a", "value": 8, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "Aplicăm a *= 2: valoarea curentă (8) se înmulțește cu 2 și se rescrie. Acum a devine 16.",
+      "memory": [
+        { "name": "a", "value": 16, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Afișăm valoarea finală pentru a verifica rezultatul după toate atribuțiile compuse.",
+      "memory": [
+        { "name": "a", "value": 16, "type": "int", "address": "0x1000", "highlighted": true }
+      ],
+      "output": "Valoare finala: 16"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între = (atribuire) și == (comparație)",
+      "wrong": "if (a = 5) { /* ... */ }",
+      "correct": "if (a == 5) { /* ... */ }",
+      "explanation": "= schimbă valoarea lui a și condiția devine mereu adevărată dacă 5 e diferit de 0. == compară fără să modifice variabila."
+    },
+    {
+      "description": "Ignorarea efectului cumulativ al operatorilor compuși",
+      "wrong": "suma += x; // dar x nu a fost actualizat corect",
+      "correct": "Actualizează întâi x, apoi folosește suma += x;",
+      "explanation": "Operatorii compuși citesc valoarea curentă și o rescriu. Dacă operandul nu este pregătit, rezultatul final devine greșit."
+    }
+  ],
+  "summary": "Operatorii de atribuire (simpli și compuși) rescriu variabila pe loc, folosind valoarea anterioară și un operator aritmetic. Sunt esențiali în bucle pentru acumulări rapide.",
+  "nextLessonId": "incrementare-decrementare"
+}

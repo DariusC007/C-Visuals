@@ -85,6 +85,14 @@ export function useGraphPlayground() {
   // === Undo/Redo Stack ===
   const historyRef = useRef<{ nodes: GraphNode[]; edges: GraphEdge[] }[]>([])
   const historyIndexRef = useRef(-1)
+  const [canUndo, setCanUndo] = useState(false)
+  const [canRedo, setCanRedo] = useState(false)
+
+  // Update undo/redo availability
+  const updateUndoRedoState = useCallback(() => {
+    setCanUndo(historyIndexRef.current > 0)
+    setCanRedo(historyIndexRef.current < historyRef.current.length - 1)
+  }, [])
 
   // === Computed Properties (Memoized) ===
   
@@ -149,7 +157,8 @@ export function useGraphPlayground() {
       historyRef.current.shift()
       historyIndexRef.current--
     }
-  }, [nodes, edges])
+    updateUndoRedoState()
+  }, [nodes, edges, updateUndoRedoState])
 
   const undo = useCallback(() => {
     if (historyIndexRef.current > 0) {
@@ -157,8 +166,9 @@ export function useGraphPlayground() {
       const prevState = historyRef.current[historyIndexRef.current]
       setNodes(prevState.nodes)
       setEdges(prevState.edges)
+      updateUndoRedoState()
     }
-  }, [])
+  }, [updateUndoRedoState])
 
   const redo = useCallback(() => {
     if (historyIndexRef.current < historyRef.current.length - 1) {
@@ -166,11 +176,9 @@ export function useGraphPlayground() {
       const nextState = historyRef.current[historyIndexRef.current]
       setNodes(nextState.nodes)
       setEdges(nextState.edges)
+      updateUndoRedoState()
     }
-  }, [])
-
-  const canUndo = historyIndexRef.current > 0
-  const canRedo = historyIndexRef.current < historyRef.current.length - 1
+  }, [updateUndoRedoState])
 
   // === Node Operations ===
 

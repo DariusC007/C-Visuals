@@ -1,0 +1,81 @@
+{
+  "id": "if-simplu",
+  "title": "Structura Decizională if",
+  "version": 1,
+  "category": "structuri-decizionale",
+  "difficulty": "incepator",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să înțelegi execuția condiționată a unui bloc de cod",
+    "Să evaluezi corect condiții booleene simple",
+    "Să identifici când se execută și când se sare peste blocul if"
+  ],
+  "prerequisites": ["tipuri-de-date", "operatori-relationali"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 7;\n\n    if (a > 0) {\n        cout << \"Numarul este pozitiv\" << endl;\n    }\n\n    if (a > 10) {\n        cout << \"Numarul este mare\" << endl;\n    }\n\n    cout << \"Sfarsit program\" << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm variabila a = 7. Aceasta este valoarea pe care o vom testa în condițiile if.",
+      "memory": [
+        { "name": "a", "value": 7, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Evaluăm condiția: a > 0, adică 7 > 0. Condiția este ADEVĂRATĂ (true), deci vom executa blocul if.",
+      "memory": [
+        { "name": "a", "value": 7, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "Condiția a fost adevărată, deci executăm instrucțiunea din blocul if și afișăm mesajul.",
+      "memory": [
+        { "name": "a", "value": 7, "type": "int", "address": "0x1000" }
+      ],
+      "output": "Numarul este pozitiv"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 11,
+      "explanation": "Evaluăm a doua condiție: a > 10, adică 7 > 10. Condiția este FALSĂ (false), deci vom SĂRI peste blocul if.",
+      "memory": [
+        { "name": "a", "value": 7, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 15,
+      "explanation": "Am sărit blocul de la linia 12 deoarece condiția era falsă. Continuăm cu instrucțiunea de după if.",
+      "memory": [
+        { "name": "a", "value": 7, "type": "int", "address": "0x1000" }
+      ],
+      "output": "Numarul este pozitiv\nSfarsit program"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea acoladelor pentru mai multe instrucțiuni",
+      "wrong": "if (a > 0)\n    cout << \"Pozitiv\";\n    a = a + 1;  // Se execută MEREU!",
+      "correct": "if (a > 0) {\n    cout << \"Pozitiv\";\n    a = a + 1;\n}",
+      "explanation": "Fără acolade, doar prima instrucțiune aparține if-ului. A doua se execută indiferent de condiție."
+    },
+    {
+      "description": "Punct și virgulă după condiție",
+      "wrong": "if (a > 0);  // Punct și virgulă greșit!\n    cout << \"Pozitiv\";",
+      "correct": "if (a > 0)\n    cout << \"Pozitiv\";",
+      "explanation": "Punct și virgulă după if creează un if gol. Cout-ul se execută mereu, indiferent de condiție."
+    },
+    {
+      "description": "Condiție întotdeauna adevărată sau falsă",
+      "wrong": "if (5 > 3) { ... }  // Mereu adevărat\nif (2 > 7) { ... }  // Mereu fals",
+      "correct": "if (a > 3) { ... }  // Depinde de valoarea lui a",
+      "explanation": "La Bac, condițiile trebuie să depindă de variabile, nu de constante fixe."
+    }
+  ],
+  "summary": "Structura if execută un bloc de cod DOAR când condiția este adevărată. Dacă este falsă, blocul se sare complet. La Bac, trebuie să urmărești pas cu pas ce ramură se execută.",
+  "nextLessonId": "if-else"
+}

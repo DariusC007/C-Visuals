@@ -1,0 +1,287 @@
+{
+  "id": "functii-void",
+  "title": "Funcții void - fără valoare returnată",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "incepator",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "Să înțelegi când folosești funcții void",
+    "Să știi că void înseamnă 'fără valoare returnată'",
+    "Să folosești return; pentru a ieși devreme dintr-o funcție void"
+  ],
+  "prerequisites": ["returnare-valori"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nvoid afiseazaMesaj() {\n    cout << \"Salut din functie!\" << endl;\n}\n\nvoid afiseazaLinie(int n, char c) {\n    for (int i = 0; i < n; i++) {\n        cout << c;\n    }\n    cout << endl;\n}\n\nvoid verificaPozitiv(int x) {\n    if (x < 0) {\n        cout << \"Numarul este negativ, nu afisez!\" << endl;\n        return;  // Iesim din functie\n    }\n    cout << \"Numarul pozitiv: \" << x << endl;\n}\n\nint main() {\n    afiseazaMesaj();\n    \n    afiseazaLinie(10, '*');\n    \n    verificaPozitiv(5);\n    verificaPozitiv(-3);\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "Funcția 'afiseazaMesaj' este de tip VOID.\n\nVOID = funcția NU returnează nimic. Ea doar execută acțiuni (afișare, modificări, etc.).",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 8,
+      "explanation": "Funcția 'afiseazaLinie' este tot void. Primește parametri, dar NU returnează nimic - doar afișează.",
+      "memory": []
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 15,
+      "explanation": "Funcția 'verificaPozitiv' demonstrează 'return;' fără valoare - iese devreme din funcție.",
+      "memory": []
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 23,
+      "explanation": "În main(), pornim execuția.",
+      "memory": []
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 24,
+      "explanation": "📞 Apelăm afiseazaMesaj(). Fără argumente, fără așteptare de rezultat.",
+      "memory": []
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 4,
+      "explanation": "➡️ INTRĂM în afiseazaMesaj(). Nu primește parametri.",
+      "memory": []
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 5,
+      "explanation": "Afișăm: 'Salut din functie!'",
+      "memory": [],
+      "output": "Salut din functie!"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 6,
+      "explanation": "⬅️ Funcția void se termină automat la }.\n\nObservă: NU avem return cu valoare (dar putem avea 'return;' pentru ieșire devreme).",
+      "memory": []
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 26,
+      "explanation": "📞 Apelăm afiseazaLinie(10, '*').",
+      "memory": []
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 8,
+      "explanation": "➡️ INTRĂM în afiseazaLinie. n = 10, c = '*'.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": "'*'",
+          "type": "char",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 9,
+      "explanation": "FOR: repetăm de 10 ori (i de la 0 la 9).",
+      "memory": [
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "c",
+          "value": "'*'",
+          "type": "char",
+          "address": "0x2004"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 10,
+      "explanation": "Afișăm '*' de 10 ori (fără endl în buclă).",
+      "memory": [
+        {
+          "name": "n",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "c",
+          "value": "'*'",
+          "type": "char",
+          "address": "0x2004"
+        },
+        {
+          "name": "i",
+          "value": 9,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ],
+      "output": "Salut din functie!\n**********"
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 12,
+      "explanation": "Afișăm endl (rând nou) și funcția se termină.",
+      "memory": [],
+      "output": "Salut din functie!\n**********"
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 28,
+      "explanation": "📞 Apelăm verificaPozitiv(5).",
+      "memory": []
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 15,
+      "explanation": "➡️ INTRĂM în verificaPozitiv. x = 5.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 16,
+      "explanation": "Verificăm: x < 0? 5 < 0? NU! Sărim blocul if.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 20,
+      "explanation": "Afișăm: 'Numarul pozitiv: 5'",
+      "memory": [
+        {
+          "name": "x",
+          "value": 5,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Salut din functie!\n**********\nNumarul pozitiv: 5"
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 21,
+      "explanation": "⬅️ Funcția se termină normal la }.",
+      "memory": []
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 29,
+      "explanation": "📞 Acum apelăm verificaPozitiv(-3). Să vedem ce se întâmplă cu număr negativ!",
+      "memory": []
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 15,
+      "explanation": "➡️ INTRĂM în verificaPozitiv. x = -3.",
+      "memory": [
+        {
+          "name": "x",
+          "value": -3,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 16,
+      "explanation": "Verificăm: x < 0? -3 < 0? DA! Intrăm în if.",
+      "memory": [
+        {
+          "name": "x",
+          "value": -3,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 17,
+      "explanation": "Afișăm mesajul de eroare.",
+      "memory": [
+        {
+          "name": "x",
+          "value": -3,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "Salut din functie!\n**********\nNumarul pozitiv: 5\nNumarul este negativ, nu afisez!"
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 18,
+      "explanation": "⚡ return; (fără valoare!)\n\nÎn funcții void, 'return;' OPREȘTE funcția fără să returneze nimic.\nLinia 20 NU se va executa!",
+      "memory": []
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 31,
+      "explanation": "⬅️ Ne întoarcem în main(). Programul se termină.\n\n📝 REZUMAT - Funcții void:\n• void = nu returnează nimic\n• Folosite pentru: afișare, modificări, acțiuni\n• Se termină automat la } sau cu 'return;'",
+      "memory": [],
+      "output": "Salut din functie!\n**********\nNumarul pozitiv: 5\nNumarul este negativ, nu afisez!"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Încercarea de a returna valoare din void",
+      "wrong": "void calcul(int x) {\n    return x * 2;  // EROARE!\n}",
+      "correct": "int calcul(int x) {\n    return x * 2;\n}\n// SAU\nvoid afiseaza(int x) {\n    cout << x * 2;\n    return;  // OK, fără valoare\n}",
+      "explanation": "Funcțiile void NU pot returna valori. Folosește int/float/etc dacă ai nevoie să returnezi."
+    },
+    {
+      "description": "Folosirea rezultatului unei funcții void",
+      "wrong": "void salut() { cout << \"Hi\"; }\nint x = salut();  // EROARE!",
+      "correct": "void salut() { cout << \"Hi\"; }\nsalut();  // Doar apelăm, nu atribuim",
+      "explanation": "Funcțiile void nu returnează nimic, deci nu poți folosi rezultatul lor într-o expresie."
+    },
+    {
+      "description": "Confuzia între void și int main()",
+      "wrong": "void main() {  // Incorect!\n    cout << \"Test\";\n}",
+      "correct": "int main() {\n    cout << \"Test\";\n    return 0;\n}",
+      "explanation": "main() trebuie să fie int, nu void. Returnează 0 pentru succes."
+    }
+  ],
+  "summary": "Funcțiile void nu returnează nicio valoare - ele doar execută acțiuni precum afișare sau modificări. Se termină automat la } sau pot fi oprite devreme cu 'return;' (fără valoare). Sunt utile când nu ai nevoie de un rezultat de la funcție.",
+  "nextLessonId": "variabile-locale-globale"
+}

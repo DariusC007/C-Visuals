@@ -23,6 +23,86 @@
       "tags": ["operatori", "adunare", "scadere", "inmultire", "impartire", "modulo"]
     },
     {
+      "id": "operatori-atribuire",
+      "title": "Operatori de Atribuire",
+      "category": "tipuri-si-operatii",
+      "difficulty": "incepator",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["=", "+=", "-=", "*=", "/=", "asignare", "bucle"]
+    },
+    {
+      "id": "incrementare-decrementare",
+      "title": "Operatori de Incrementare și Decrementare",
+      "category": "tipuri-si-operatii",
+      "difficulty": "mediu",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["i++", "++i", "i--", "--i", "bucle", "post", "pre"]
+    },
+    {
+      "id": "operatori-relationali",
+      "title": "Operatori Relaționali",
+      "category": "tipuri-si-operatii",
+      "difficulty": "mediu",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["<", ">", "<=", ">=", "==", "!=", "comparatii"]
+    },
+    {
+      "id": "operatori-logici",
+      "title": "Operatori Logici",
+      "category": "tipuri-si-operatii",
+      "difficulty": "mediu",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["&&", "||", "!", "conditii multiple", "scurtcircuitare"]
+    },
+    {
+      "id": "conversii-tip",
+      "title": "Conversii de Tip (Type Casting)",
+      "category": "tipuri-si-operatii",
+      "difficulty": "mediu",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["cast", "implicit", "explicit", "double", "int", "impartire"]
+    },
+    {
+      "id": "tipul-char-ascii",
+      "title": "Tipul char și Codurile ASCII",
+      "category": "tipuri-si-operatii",
+      "difficulty": "mediu",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["char", "ascii", "cod", "caractere", "comparatii"]
+    },
+    {
+      "id": "erori-frecvente-operatori",
+      "title": "Erori Frecvente la Bac – Tipuri și Operatori",
+      "category": "tipuri-si-operatii",
+      "difficulty": "mediu",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["greseli", "=", "==", "tip", "trunchiere", "bac"]
+    },
+    {
+      "id": "if-simplu",
+      "title": "Structura Decizională if",
+      "category": "structuri-decizionale",
+      "difficulty": "incepator",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["if", "conditie", "executie conditionata", "bloc"]
+    },
+    {
       "id": "if-else",
       "title": "Structura Decizională if-else",
       "category": "structuri-decizionale",
@@ -33,6 +113,36 @@
       "tags": ["if", "else", "conditie", "decizie", "comparare"]
     },
     {
+      "id": "if-else-imbricat",
+      "title": "Structuri if-else Imbricate",
+      "category": "structuri-decizionale",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["if", "else", "imbricat", "nested", "prioritate"]
+    },
+    {
+      "id": "else-if",
+      "title": "Structura else if",
+      "category": "structuri-decizionale",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["else if", "conditii multiple", "intervale", "clasificare"]
+    },
+    {
+      "id": "operator-ternar",
+      "title": "Operatorul Condițional (Ternar)",
+      "category": "structuri-decizionale",
+      "difficulty": "mediu",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["?:", "ternar", "conditional", "compact"]
+    },
+    {
       "id": "switch-case",
       "title": "Structura switch-case",
       "category": "structuri-decizionale",
@@ -41,6 +151,16 @@
       "latestVersion": 1,
       "availableVersions": [1],
       "tags": ["switch", "case", "meniu", "selectie"]
+    },
+    {
+      "id": "erori-frecvente-structuri-decizionale",
+      "title": "Erori Frecvente la Bac – Structuri Decizionale",
+      "category": "structuri-decizionale",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["erori", "=", "==", ";", "if", "else", "bac"]
     },
     {
       "id": "parcurgere-for",
@@ -63,6 +183,46 @@
       "tags": ["while", "bucla", "conditie", "repetitie"]
     },
     {
+      "id": "structura-do-while",
+      "title": "Structura Repetitivă do-while",
+      "category": "structuri-repetitive",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["do", "while", "test final", "validare"]
+    },
+    {
+      "id": "bucle-imbricate",
+      "title": "Bucle Imbricate",
+      "category": "structuri-repetitive",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["for", "imbricat", "nested", "matrice", "perechi"]
+    },
+    {
+      "id": "break-continue",
+      "title": "Instrucțiunile break și continue",
+      "category": "structuri-repetitive",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["break", "continue", "oprire", "salt"]
+    },
+    {
+      "id": "erori-frecvente-bucle",
+      "title": "Erori Frecvente la Bac – Structuri Repetitive",
+      "category": "structuri-repetitive",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["erori", "bucla infinita", "iteratii", "bac"]
+    },
+    {
       "id": "declarare-vector",
       "title": "Declararea și Inițializarea Vectorilor",
       "category": "tablouri",
@@ -81,6 +241,56 @@
       "latestVersion": 1,
       "availableVersions": [1],
       "tags": ["vector", "parcurgere", "suma", "maxim", "for"]
+    },
+    {
+      "id": "citire-afisare-vector",
+      "title": "Citirea și Afișarea unui Vector",
+      "category": "tablouri",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["vector", "citire", "afisare", "cin", "cout", "for"]
+    },
+    {
+      "id": "numarari-frecvente",
+      "title": "Numărări și Frecvențe în Vectori",
+      "category": "tablouri",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["vector", "numarare", "contor", "frecventa", "conditie"]
+    },
+    {
+      "id": "cautare-vector",
+      "title": "Căutarea într-un Vector",
+      "category": "tablouri",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["vector", "cautare", "liniara", "pozitie", "break"]
+    },
+    {
+      "id": "inserare-stergere",
+      "title": "Inserarea și Ștergerea Elementelor din Vector",
+      "category": "tablouri",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["vector", "inserare", "stergere", "deplasare", "dimensiune"]
+    },
+    {
+      "id": "erori-frecvente-vectori",
+      "title": "Erori Frecvente la Bac – Vectori",
+      "category": "tablouri",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["vector", "erori", "indexare", "depasire", "bac"]
     },
     {
       "id": "bubble-sort",
@@ -103,6 +313,36 @@
       "tags": ["sortare", "selectie", "minim", "interschimbare"]
     },
     {
+      "id": "comparatie-bubble-selection",
+      "title": "Comparație: Bubble Sort vs Selection Sort",
+      "category": "algoritmi-sortare",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sortare", "comparatie", "bubble", "selection", "swap"]
+    },
+    {
+      "id": "sortare-crescatoare-descrescatoare",
+      "title": "Sortare crescătoare și descrescătoare",
+      "category": "algoritmi-sortare",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sortare", "crescator", "descrescator", "operator", "conditie"]
+    },
+    {
+      "id": "erori-frecvente-sortare",
+      "title": "Erori Frecvente la Bac – Algoritmi de Sortare",
+      "category": "algoritmi-sortare",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sortare", "erori", "limite", "swap", "bac"]
+    },
+    {
       "id": "functii-simple",
       "title": "Funcții Simple în C++",
       "category": "subprograme",
@@ -123,6 +363,126 @@
       "tags": ["referinta", "parametri", "swap", "modificare"]
     },
     {
+      "id": "structura-functie",
+      "title": "Structura unei funcții în C++",
+      "category": "subprograme",
+      "difficulty": "incepator",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["functie", "structura", "return", "parametri", "tip", "nume"]
+    },
+    {
+      "id": "apel-functie",
+      "title": "Apelul funcțiilor în C++",
+      "category": "subprograme",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["functie", "apel", "argument", "parametru", "return"]
+    },
+    {
+      "id": "parametri-valoare",
+      "title": "Parametri transmiși prin valoare",
+      "category": "subprograme",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["parametri", "valoare", "copie", "functie"]
+    },
+    {
+      "id": "returnare-valori",
+      "title": "Returnarea valorilor din funcții",
+      "category": "subprograme",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["return", "valoare", "functie", "rezultat"]
+    },
+    {
+      "id": "functii-void",
+      "title": "Funcții void - fără valoare returnată",
+      "category": "subprograme",
+      "difficulty": "incepator",
+      "estimatedMinutes": 18,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["void", "functie", "procedura", "afisare"]
+    },
+    {
+      "id": "variabile-locale-globale",
+      "title": "Variabile locale vs globale",
+      "category": "subprograme",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["variabile", "locale", "globale", "scop", "vizibilitate"]
+    },
+    {
+      "id": "subprograme-bac",
+      "title": "Subprograme în probleme de BAC",
+      "category": "subprograme",
+      "difficulty": "mediu",
+      "estimatedMinutes": 30,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["subprograme", "bac", "functii", "referinta", "valoare"]
+    },
+    {
+      "id": "erori-frecvente-functii",
+      "title": "Erori frecvente cu funcții la BAC",
+      "category": "subprograme",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["erori", "functii", "swap", "return", "referinta", "bac"]
+    },
+    {
+      "id": "reprezentare-sir",
+      "title": "Reprezentarea șirurilor în memorie",
+      "category": "siruri-caractere",
+      "difficulty": "incepator",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sir", "char", "array", "terminator", "memorie"]
+    },
+    {
+      "id": "citire-afisare-sir",
+      "title": "Citirea și afișarea șirurilor",
+      "category": "siruri-caractere",
+      "difficulty": "incepator",
+      "estimatedMinutes": 18,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sir", "cin", "getline", "cout", "afisare"]
+    },
+    {
+      "id": "parcurgere-sir",
+      "title": "Parcurgerea unui șir de caractere",
+      "category": "siruri-caractere",
+      "difficulty": "incepator",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sir", "parcurgere", "for", "caracter", "index"]
+    },
+    {
+      "id": "operatii-elementare-sir",
+      "title": "Operații elementare cu șiruri",
+      "category": "siruri-caractere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 22,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sir", "strlen", "numarare", "inlocuire", "vocale"]
+    },
+    {
       "id": "operatii-siruri",
       "title": "Operații cu Șiruri de Caractere",
       "category": "siruri-caractere",
@@ -133,6 +493,36 @@
       "tags": ["string", "strlen", "strcat", "strcpy", "caractere"]
     },
     {
+      "id": "comparare-siruri",
+      "title": "Compararea șirurilor de caractere",
+      "category": "siruri-caractere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sir", "strcmp", "comparare", "adrese", "egalitate"]
+    },
+    {
+      "id": "extragere-cuvinte",
+      "title": "Extragerea cuvintelor dintr-un șir",
+      "category": "siruri-caractere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 28,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["sir", "cuvinte", "spatiu", "extragere", "numarare"]
+    },
+    {
+      "id": "palindrom-sir",
+      "title": "Verificarea șirurilor palindrom",
+      "category": "siruri-caractere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 22,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["palindrom", "sir", "verificare", "doi indici"]
+    },
+    {
       "id": "verificare-palindrom",
       "title": "Verificarea Palindromului",
       "category": "siruri-caractere",
@@ -141,6 +531,16 @@
       "latestVersion": 1,
       "availableVersions": [1],
       "tags": ["palindrom", "string", "verificare", "doi pointeri"]
+    },
+    {
+      "id": "erori-frecvente-siruri",
+      "title": "Erori frecvente cu șiruri de caractere",
+      "category": "siruri-caractere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["erori", "sir", "strcmp", "strlen", "terminator", "bac"]
     },
     {
       "id": "declarare-matrice",
@@ -161,6 +561,166 @@
       "latestVersion": 1,
       "availableVersions": [1],
       "tags": ["matrice", "parcurgere", "for", "suma", "afisare"]
+    },
+    {
+      "id": "citire-afisare-matrice",
+      "title": "Citirea și Afișarea Matricelor",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "citire", "afisare", "cin", "cout"]
+    },
+    {
+      "id": "parcurgere-linii-coloane",
+      "title": "Parcurgerea pe Linii vs Coloane",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "parcurgere", "linii", "coloane", "transpusa"]
+    },
+    {
+      "id": "diagonala-principala-secundara",
+      "title": "Diagonala Principală și Secundară",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "diagonala", "principala", "secundara", "patratica"]
+    },
+    {
+      "id": "triunghiuri-matrice",
+      "title": "Triunghiurile unei Matrice",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "triunghi", "superior", "inferior", "zona"]
+    },
+    {
+      "id": "prelucrari-elementare-matrice",
+      "title": "Prelucrări Elementare cu Matrice",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 22,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "suma", "maxim", "minim", "numarare"]
+    },
+    {
+      "id": "linii-coloane-speciale",
+      "title": "Linii și Coloane cu Proprietăți Speciale",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "linii", "coloane", "proprietate", "flag"]
+    },
+    {
+      "id": "erori-frecvente-matrice",
+      "title": "Erori Frecvente la BAC – Matrice",
+      "category": "matrice",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["matrice", "erori", "indici", "diagonala", "bac"]
+    },
+    {
+      "id": "cifre-numar",
+      "title": "Cifrele unui număr",
+      "category": "prelucrare-numere",
+      "difficulty": "incepator",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["cifre", "modulo", "impartire", "extragere", "numar"]
+    },
+    {
+      "id": "numar-cifre",
+      "title": "Numărul de cifre ale unui număr",
+      "category": "prelucrare-numere",
+      "difficulty": "incepator",
+      "estimatedMinutes": 15,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["cifre", "numarare", "contor", "while"]
+    },
+    {
+      "id": "suma-cifre",
+      "title": "Suma cifrelor unui număr",
+      "category": "prelucrare-numere",
+      "difficulty": "incepator",
+      "estimatedMinutes": 18,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["suma", "cifre", "acumulare", "modulo"]
+    },
+    {
+      "id": "oglindit-numar",
+      "title": "Oglindirea unui număr",
+      "category": "prelucrare-numere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 22,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["oglindit", "invers", "constructie", "cifre"]
+    },
+    {
+      "id": "palindrom-numar",
+      "title": "Verificarea palindromului numeric",
+      "category": "prelucrare-numere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 18,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["palindrom", "oglindit", "verificare", "comparare"]
+    },
+    {
+      "id": "divizori",
+      "title": "Divizorii unui număr",
+      "category": "prelucrare-numere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["divizori", "modulo", "divizibilitate", "for"]
+    },
+    {
+      "id": "numar-prim",
+      "title": "Verificarea unui număr prim",
+      "category": "prelucrare-numere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 22,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["prim", "divizori", "optimizare", "radical"]
+    },
+    {
+      "id": "cmmdc-cmmmc",
+      "title": "CMMDC și CMMMC",
+      "category": "prelucrare-numere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 25,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["cmmdc", "cmmmc", "euclid", "algoritm"]
+    },
+    {
+      "id": "erori-frecvente-numere",
+      "title": "Erori frecvente la Bac – Prelucrarea numerelor",
+      "category": "prelucrare-numere",
+      "difficulty": "mediu",
+      "estimatedMinutes": 20,
+      "latestVersion": 1,
+      "availableVersions": [1],
+      "tags": ["erori", "initializare", "cazuri", "bac", "numere"]
     }
   ]
 }

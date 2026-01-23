@@ -1,0 +1,215 @@
+{
+  "id": "linii-coloane-speciale",
+  "title": "Linii și coloane cu proprietăți speciale",
+  "version": 1,
+  "category": "matrice",
+  "difficulty": "mediu",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Să verifici proprietăți pe o linie sau coloană",
+    "Să găsești linia/coloana cu sumă maximă",
+    "Să identifici linii cu toate elementele pare/prime"
+  ],
+  "prerequisites": ["prelucrari-elementare-matrice"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[3][4] = {\n        {2, 4, 6, 8},\n        {1, 3, 5, 7},\n        {4, 2, 8, 6}\n    };\n    int n = 3, m = 4;\n    \n    // 1. Gaseste linia cu TOATE elementele PARE\n    cout << \"Linii cu toate elem. pare: \";\n    for (int i = 0; i < n; i++) {\n        bool toatePare = true;\n        for (int j = 0; j < m; j++) {\n            if (a[i][j] % 2 != 0) {\n                toatePare = false;\n                break;\n            }\n        }\n        if (toatePare)\n            cout << i << \" \";\n    }\n    cout << endl;\n    \n    // 2. Gaseste coloana cu SUMA MAXIMA\n    int colMax = 0;\n    int sumaMax = 0;\n    for (int j = 0; j < m; j++) {\n        int sumaCol = 0;\n        for (int i = 0; i < n; i++) {\n            sumaCol += a[i][j];\n        }\n        if (j == 0 || sumaCol > sumaMax) {\n            sumaMax = sumaCol;\n            colMax = j;\n        }\n    }\n    cout << \"Coloana cu suma maxima: \" << colMax;\n    cout << \" (suma = \" << sumaMax << \")\" << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "📊 Matricea 3×4:\n\n     j=0  j=1  j=2  j=3\ni=0 [ 2    4    6    8  ]  ← toate PARE ✓\ni=1 [ 1    3    5    7  ]  ← toate IMPARE\ni=2 [ 4    2    8    6  ]  ← toate PARE ✓",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[2, 4, 6, 8], [1, 3, 5, 7], [4, 2, 8, 6]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 3,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "m",
+          "value": 4,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 14,
+      "explanation": "🔍 Verificare LINIE cu toate elementele PARE:\n\nPentru FIECARE linie i:\n1. Presupunem toatePare = true\n2. Parcurgem coloana j\n3. Dacă găsim un impar → toatePare = false, break\n4. La final verificăm dacă toatePare e încă true",
+      "memory": [
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ],
+      "output": "Linii cu toate elem. pare: "
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 15,
+      "explanation": "i=0 (linia 0): toatePare = true\n\nVerificăm: 2%2=0 ✓, 4%2=0 ✓, 6%2=0 ✓, 8%2=0 ✓\n\n→ toatePare rămâne TRUE! Afișăm linia 0.",
+      "memory": [
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008"
+        },
+        {
+          "name": "toatePare",
+          "value": "true",
+          "type": "bool",
+          "address": "0x200C",
+          "highlighted": true
+        }
+      ],
+      "output": "Linii cu toate elem. pare: 0 "
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 17,
+      "explanation": "i=1 (linia 1): toatePare = true\n\nVerificăm: 1%2=1 ≠ 0 ✗\n\n→ toatePare = FALSE, break! NU afișăm linia 1.",
+      "memory": [
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008"
+        },
+        {
+          "name": "toatePare",
+          "value": "false",
+          "type": "bool",
+          "address": "0x200C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 15,
+      "explanation": "i=2 (linia 2): toatePare = true\n\nVerificăm: 4%2=0 ✓, 2%2=0 ✓, 8%2=0 ✓, 6%2=0 ✓\n\n→ toatePare rămâne TRUE! Afișăm linia 2.",
+      "memory": [
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x2008"
+        },
+        {
+          "name": "toatePare",
+          "value": "true",
+          "type": "bool",
+          "address": "0x200C",
+          "highlighted": true
+        }
+      ],
+      "output": "Linii cu toate elem. pare: 0 2 "
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 28,
+      "explanation": "🏆 Găsim COLOANA cu SUMA MAXIMĂ:\n\nSumele coloanelor:\n• Col 0: 2+1+4 = 7\n• Col 1: 4+3+2 = 9\n• Col 2: 6+5+8 = 19 ← MAX!\n• Col 3: 8+7+6 = 21 ← NOUA MAX!",
+      "memory": [
+        {
+          "name": "colMax",
+          "value": 0,
+          "type": "int",
+          "address": "0x2010"
+        },
+        {
+          "name": "sumaMax",
+          "value": 0,
+          "type": "int",
+          "address": "0x2014"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 30,
+      "explanation": "j=0: sumaCol = 2+1+4 = 7\nPrima coloană → colMax=0, sumaMax=7",
+      "memory": [
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x2018"
+        },
+        {
+          "name": "sumaCol",
+          "value": 7,
+          "type": "int",
+          "address": "0x201C"
+        },
+        {
+          "name": "colMax",
+          "value": 0,
+          "type": "int",
+          "address": "0x2010",
+          "highlighted": true
+        },
+        {
+          "name": "sumaMax",
+          "value": 7,
+          "type": "int",
+          "address": "0x2014",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 30,
+      "explanation": "j=1: sumaCol = 4+3+2 = 9 > 7 → colMax=1, sumaMax=9\nj=2: sumaCol = 6+5+8 = 19 > 9 → colMax=2, sumaMax=19\nj=3: sumaCol = 8+7+6 = 21 > 19 → colMax=3, sumaMax=21",
+      "memory": [
+        {
+          "name": "colMax",
+          "value": 3,
+          "type": "int",
+          "address": "0x2010",
+          "highlighted": true
+        },
+        {
+          "name": "sumaMax",
+          "value": 21,
+          "type": "int",
+          "address": "0x2014",
+          "highlighted": true
+        }
+      ],
+      "output": "Linii cu toate elem. pare: 0 2 \nColoana cu suma maxima: 3 (suma = 21)"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 42,
+      "explanation": "📝 REZUMAT - Linii/Coloane Speciale:\n\n🔍 VERIFICARE PROPRIETATE (toate pare):\n• flag = true\n• dacă găsim contraexemplu → flag = false, break\n• la final verificăm flag\n\n🏆 SUMĂ MAXIMĂ PE COLOANĂ:\n• bucla exterioară = coloane (j)\n• bucla interioară = linii (i)\n• actualizăm maximul\n\n🎯 La BAC: \"Găsiți linia cu sumă maximă\" - FOARTE frecvent!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Resetarea greșită a variabilelor",
+      "wrong": "bool toatePare = true;  // Declarata o singura data!\nfor (int i = 0; i < n; i++) {\n  for (int j = 0; j < m; j++) { ... }\n}",
+      "correct": "for (int i = 0; i < n; i++) {\n  bool toatePare = true;  // RESETAM pentru fiecare linie!\n  for (int j = 0; j < m; j++) { ... }\n}",
+      "explanation": "Variabila flag trebuie resetată pentru FIECARE linie/coloană verificată!"
+    },
+    {
+      "description": "Ordinea buclelor pentru coloane",
+      "wrong": "// Suma pe coloana j\nfor (int i = 0; i < n; i++)  // bucla exterioara\n  for (int j = 0; j < m; j++)  // NU! Amesteca coloanele",
+      "correct": "// Suma pe coloana j\nfor (int j = 0; j < m; j++) {  // bucla coloanelor EXTERIOR\n  int sumaCol = 0;\n  for (int i = 0; i < n; i++)  // parcurgem linia\n    sumaCol += a[i][j];\n}",
+      "explanation": "Pentru a procesa fiecare coloană separat, bucla coloanelor (j) trebuie să fie exterioară."
+    }
+  ],
+  "summary": "Pentru verificare proprietate pe linie: parcurgem cu flag (true/false) și break la contraexemplu. Pentru sumă maximă pe coloană: bucla exterioară pe coloane, calculăm suma și actualizăm maximul. Resetarea variabilelor e critică!",
+  "nextLessonId": "erori-frecvente-matrice"
+}

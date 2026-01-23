@@ -1,0 +1,464 @@
+{
+  "id": "returnare-valori",
+  "title": "Returnarea valorilor din funcții",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi cum funcționează instrucțiunea return",
+    "Să știi că return OPREȘTE execuția funcției",
+    "Să folosești return pentru a transmite rezultate către apelant"
+  ],
+  "prerequisites": ["parametri-referinta"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint maxim(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n\nint absolut(int x) {\n    if (x < 0) {\n        return -x;\n    }\n    return x;\n}\n\nint suma(int n) {\n    int s = 0;\n    for (int i = 1; i <= n; i++) {\n        s = s + i;\n    }\n    return s;\n}\n\nint main() {\n    int a = 7, b = 12;\n    int max = maxim(a, b);\n    cout << \"Maxim(\" << a << \", \" << b << \") = \" << max << endl;\n    \n    int nr = -5;\n    cout << \"|\" << nr << \"| = \" << absolut(nr) << endl;\n    \n    int n = 4;\n    cout << \"Suma 1..\" << n << \" = \" << suma(n) << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "Funcția 'maxim' returnează tipul int. Orice funcție care NU e void trebuie să returneze o valoare.",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 25,
+      "explanation": "În main(), declarăm a = 7 și b = 12.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 7,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 12,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 26,
+      "explanation": "📞 Apelăm maxim(a, b) = maxim(7, 12). Rezultatul va fi salvat în 'max'.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 7,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 12,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 4,
+      "explanation": "➡️ INTRĂM în maxim(7, 12). Parametrii: a=7, b=12.",
+      "memory": [
+        {
+          "name": "a (param)",
+          "value": 7,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b (param)",
+          "value": 12,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 5,
+      "explanation": "Verificăm: a > b? 7 > 12? NU! Sărim blocul if.",
+      "memory": [
+        {
+          "name": "a (param)",
+          "value": 7,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "b (param)",
+          "value": 12,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 8,
+      "explanation": "⚡ RETURN b = 12!\n\nIMPORTANT: return OPREȘTE funcția IMEDIAT și trimite valoarea 12 înapoi la apelant.",
+      "memory": [
+        {
+          "name": "return",
+          "value": 12,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 26,
+      "explanation": "⬅️ Ne întoarcem în main(). max = 12 (valoarea returnată).",
+      "memory": [
+        {
+          "name": "a",
+          "value": 7,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 12,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "max",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 27,
+      "explanation": "Afișăm: 'Maxim(7, 12) = 12'",
+      "memory": [
+        {
+          "name": "a",
+          "value": 7,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 12,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "max",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ],
+      "output": "Maxim(7, 12) = 12"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 29,
+      "explanation": "Declarăm nr = -5. Vom calcula valoarea absolută.",
+      "memory": [
+        {
+          "name": "a",
+          "value": 7,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "b",
+          "value": 12,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "max",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "nr",
+          "value": -5,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 30,
+      "explanation": "📞 Apelăm absolut(-5) direct în cout.",
+      "memory": [
+        {
+          "name": "nr",
+          "value": -5,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 11,
+      "explanation": "➡️ INTRĂM în absolut(-5). x = -5.",
+      "memory": [
+        {
+          "name": "x (param)",
+          "value": -5,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 12,
+      "explanation": "Verificăm: x < 0? -5 < 0? DA!",
+      "memory": [
+        {
+          "name": "x (param)",
+          "value": -5,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 13,
+      "explanation": "⚡ RETURN -x = -(-5) = 5!\n\n⚠️ Codul de după (linia 15) NU se mai execută! return oprește funcția.",
+      "memory": [
+        {
+          "name": "return",
+          "value": 5,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 30,
+      "explanation": "⬅️ absolut(-5) a returnat 5. Afișăm: '|-5| = 5'",
+      "memory": [
+        {
+          "name": "nr",
+          "value": -5,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ],
+      "output": "Maxim(7, 12) = 12\n|-5| = 5"
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 32,
+      "explanation": "Declarăm n = 4. Vom calcula suma 1+2+3+4.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1010",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 33,
+      "explanation": "📞 Apelăm suma(4).",
+      "memory": [
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 17,
+      "explanation": "➡️ INTRĂM în suma(4). Parametrul n = 4.",
+      "memory": [
+        {
+          "name": "n (param)",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 18,
+      "explanation": "Declarăm variabila locală s = 0 pentru a acumula suma.",
+      "memory": [
+        {
+          "name": "n (param)",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "s",
+          "value": 0,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 19,
+      "explanation": "FOR: i = 1. Repetăm pentru i = 1, 2, 3, 4.",
+      "memory": [
+        {
+          "name": "n (param)",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "s",
+          "value": 0,
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 20,
+      "explanation": "s = s + i = 0 + 1 = 1",
+      "memory": [
+        {
+          "name": "n (param)",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "s",
+          "value": 1,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 20,
+      "explanation": "i=2: s = 1 + 2 = 3\ni=3: s = 3 + 3 = 6\ni=4: s = 6 + 4 = 10",
+      "memory": [
+        {
+          "name": "n (param)",
+          "value": 4,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "s",
+          "value": 10,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 1
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 22,
+      "explanation": "⚡ RETURN s = 10!\n\nFuncția returnează suma calculată.",
+      "memory": [
+        {
+          "name": "return",
+          "value": 10,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 33,
+      "explanation": "⬅️ suma(4) a returnat 10. Afișăm: 'Suma 1..4 = 10'",
+      "memory": [
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ],
+      "output": "Maxim(7, 12) = 12\n|-5| = 5\nSuma 1..4 = 10"
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 35,
+      "explanation": "📝 REZUMAT - return:\n\n• return OPREȘTE funcția și trimite valoarea înapoi\n• Valoarea returnată înlocuiește apelul funcției\n• Funcțiile non-void TREBUIE să returneze o valoare\n• O funcție poate avea MULTIPLE return-uri (pe ramuri diferite)",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea return-ului",
+      "wrong": "int patrat(int x) {\n    int rezultat = x * x;\n    // Am uitat return!\n}",
+      "correct": "int patrat(int x) {\n    int rezultat = x * x;\n    return rezultat;\n}",
+      "explanation": "Funcțiile non-void TREBUIE să returneze o valoare. Uitarea return-ului duce la comportament nedefinit."
+    },
+    {
+      "description": "Cod după return",
+      "wrong": "int f(int x) {\n    return x;\n    cout << \"Mesaj\";  // NU se execută!\n}",
+      "correct": "int f(int x) {\n    cout << \"Mesaj\";  // Înainte de return\n    return x;\n}",
+      "explanation": "return OPREȘTE funcția. Orice cod după return nu se execută niciodată."
+    },
+    {
+      "description": "Nefolosirea valorii returnate",
+      "wrong": "int calcul(int x) { return x * 2; }\ncalcul(5);  // Valoarea 10 se pierde!",
+      "correct": "int calcul(int x) { return x * 2; }\nint rezultat = calcul(5);  // Salvăm valoarea",
+      "explanation": "Dacă funcția returnează ceva util, trebuie să salvezi sau să folosești valoarea."
+    }
+  ],
+  "summary": "Instrucțiunea return OPREȘTE execuția funcției și trimite o valoare înapoi la locul unde a fost apelată. Funcțiile care NU sunt void trebuie să returneze o valoare de tipul declarat. O funcție poate avea multiple return-uri pe ramuri diferite ale codului.",
+  "nextLessonId": "functii-void"
+}

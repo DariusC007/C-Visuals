@@ -1188,10 +1188,11 @@ export class Interpreter {
         return `"${node.value}"`
       case 'Identifier':
         return `${node.name}(=${this.variables.get(node.name)})`
-      case 'ArrayAccess':
+      case 'ArrayAccess': {
         const idx = this.evaluateExpression(node.index)
         const arr = this.arrays.get(node.name)
         return `${node.name}[${idx}](=${arr ? arr[idx as number] : '?'})`
+      }
       case 'BinaryOp':
         return `${this.expressionToString(node.left)} ${node.operator} ${this.expressionToString(node.right)}`
       case 'UnaryOp':

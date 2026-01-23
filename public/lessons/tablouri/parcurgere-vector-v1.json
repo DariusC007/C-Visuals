@@ -840,5 +840,5 @@
     }
   ],
   "summary": "În această lecție ai învățat să parcurgi un vector folosind bucla for, să calculezi suma elementelor și să găsești elementul maxim. Reține să inițializezi suma cu 0 și maximul cu primul element al vectorului!",
-  "nextLessonId": null
+  "nextLessonId": "citire-afisare-vector"
 }

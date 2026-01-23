@@ -54,6 +54,7 @@ export const categoryNames: Record<string, string> = {
   'subprograme': 'Subprograme (Funcții)',
   'siruri-caractere': 'Șiruri de Caractere',
   'matrice': 'Matrice',
+  'prelucrare-numere': 'Prelucrarea Numerelor',
 }
 
 // Get category icons
@@ -66,4 +67,5 @@ export const categoryIcons: Record<string, IconName> = {
   'subprograme': 'clipboard',
   'siruri-caractere': 'pencil',
   'matrice': 'grid',
+  'prelucrare-numere': 'numbers',
 }

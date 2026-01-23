@@ -1,0 +1,369 @@
+{
+  "id": "palindrom-sir",
+  "title": "Verificarea șirurilor palindrom",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 22,
+  "objectives": [
+    "Să înțelegi conceptul de palindrom pentru șiruri",
+    "Să implementezi algoritmul cu doi indici (stânga-dreapta)",
+    "Să gestionezi corect ignorarea spațiilor și literelor mari"
+  ],
+  "prerequisites": ["extragere-cuvinte"],
+  "codeTemplate": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char s[] = \"ana\";\n    \n    // Metoda clasica: doi indici\n    int i = 0;                 // Incepe de la stanga\n    int j = strlen(s) - 1;     // Incepe de la dreapta\n    \n    int este_palindrom = 1;    // Presupunem ca este\n    \n    while (i < j) {\n        if (s[i] != s[j]) {\n            este_palindrom = 0;  // Am gasit caractere diferite\n            break;               // Oprim verificarea\n        }\n        i++;  // Avansam spre centru\n        j--;  // De ambele parti\n    }\n    \n    if (este_palindrom)\n        cout << \"'\" << s << \"' este palindrom\";\n    else\n        cout << \"'\" << s << \"' NU este palindrom\";\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 6,
+      "explanation": "📖 PALINDROM = șir care se citește la fel de la stânga la dreapta și invers.\n\nExemple: \"ana\", \"aba\", \"cojoc\", \"capac\"\n\nDeclarăm șirul \"ana\" pentru verificare.",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'n'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 9,
+      "explanation": "Indexul i pornește de la ÎNCEPUT (stânga): i = 0",
+      "memory": [
+        {
+          "name": "s",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 10,
+      "explanation": "Indexul j pornește de la SFÂRȘIT (dreapta):\n\nstrlen(\"ana\") = 3\nj = 3 - 1 = 2\n\nj pointează la ultimul caracter valid ('a')",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'n'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 12,
+      "explanation": "Inițializăm flag-ul: presupunem că e palindrom (1 = true).\n\nDacă găsim caractere diferite, îl setăm la 0.",
+      "memory": [
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "este_palindrom",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 14,
+      "explanation": "📌 CONDIȚIA: while (i < j)\n\nContinuăm cât timp i și j nu s-au întâlnit.\n\ni=0 < j=2 → TRUE, intrăm în buclă",
+      "memory": [
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        },
+        {
+          "name": "este_palindrom",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 15,
+      "explanation": "Prima comparație:\n\ns[i] = s[0] = 'a'\ns[j] = s[2] = 'a'\n\n'a' == 'a' → EGALE! ✓",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s[1]",
+          "value": "'n'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1002",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 19,
+      "explanation": "Caracterele sunt egale, avansăm ambii indici spre centru:\n\ni++ → i = 1\nj-- → j = 1",
+      "memory": [
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 0
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true,
+          "previousValue": 2
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 14,
+      "explanation": "Verificăm condiția: i < j?\n\ni=1 < j=1 → FALSE!\n\nIndicii s-au întâlnit (sau încrucișat). Ieșim din buclă.",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'n'",
+          "type": "char",
+          "address": "0x1001",
+          "highlighted": true
+        },
+        {
+          "name": "s[2]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "este_palindrom",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 22,
+      "explanation": "este_palindrom = 1 (nu am găsit caractere diferite)\n\n→ Condiția e TRUE!",
+      "memory": [
+        {
+          "name": "este_palindrom",
+          "value": 1,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ],
+      "output": "'ana' este palindrom"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 6,
+      "explanation": "🔄 Să vedem un CONTRA-EXEMPLU: \"abc\"\n\nNu e palindrom pentru că 'a' != 'c'",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'b'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'c'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 15,
+      "explanation": "Pentru \"abc\":\n\ni=0, j=2\ns[0]='a', s[2]='c'\n\n'a' != 'c' → DIFERITE!\neste_palindrom = 0, break",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'a'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s[2]",
+          "value": "'c'",
+          "type": "char",
+          "address": "0x1002",
+          "highlighted": true
+        },
+        {
+          "name": "este_palindrom",
+          "value": 0,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true,
+          "previousValue": 1
+        }
+      ],
+      "output": "'abc' NU este palindrom"
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 27,
+      "explanation": "📝 REZUMAT - Verificare Palindrom:\n\n🔑 Algoritmul cu 2 indici:\n1. i = 0 (stânga)\n2. j = strlen(s) - 1 (dreapta)\n3. Cât timp i < j:\n   - Dacă s[i] != s[j] → NU e palindrom\n   - Altfel: i++, j--\n\n⚠️ Atenție la litere mari/mici și spații!\n\n🎯 La BAC: Algoritm CLASIC!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Folosirea j = strlen(s) în loc de strlen(s) - 1",
+      "wrong": "int j = strlen(s);  // j pointeaza la '\\0'!\nif (s[i] != s[j])  // Comparam cu terminator!",
+      "correct": "int j = strlen(s) - 1;  // j pointeaza la ultimul caracter\nif (s[i] != s[j])  // Corect",
+      "explanation": "strlen() returnează lungimea FĂRĂ terminatorul. Ultimul caracter valid e la poziția strlen(s) - 1."
+    },
+    {
+      "description": "Condiție i <= j în loc de i < j",
+      "wrong": "while (i <= j)  // Compara caracterul din mijloc cu el insusi",
+      "correct": "while (i < j)  // Se opreste cand indicii se intalnesc",
+      "explanation": "Când i == j, suntem la caracterul din mijloc - nu mai trebuie comparat cu nimic."
+    },
+    {
+      "description": "Ignorarea diferenței între litere mari și mici",
+      "wrong": "// \"Ana\" - 'A' != 'a', deci nu e detectat ca palindrom",
+      "correct": "if (tolower(s[i]) != tolower(s[j]))\n    este_palindrom = 0;\n// Foloseste tolower() pentru a ignora majusculele",
+      "explanation": "Pentru palindroame case-insensitive, convertește la lowercase înainte de comparare."
+    }
+  ],
+  "summary": "Pentru a verifica dacă un șir e palindrom, folosim doi indici: i de la început și j de la sfârșit (strlen-1). Comparăm s[i] cu s[j], apoi avansăm spre centru (i++, j--). Dacă găsim caractere diferite, nu e palindrom. Algoritmul se oprește când i >= j.",
+  "nextLessonId": "erori-frecvente-siruri"
+}

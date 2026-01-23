@@ -99,12 +99,20 @@ export function useVisualization(lesson: Lesson | null, options: UseVisualizatio
   const { initialSpeed = 1, onStepChange, onComplete } = options
 
   const totalStepsRef = useRef(lesson?.steps.length ?? 0)
-  totalStepsRef.current = lesson?.steps.length ?? 0
+
+  // Update ref in effect to avoid updating during render
+  useEffect(() => {
+    totalStepsRef.current = lesson?.steps.length ?? 0
+  }, [lesson?.steps.length])
+
+  // Stable reducer that references totalStepsRef
+  const reducerRef = useRef(
+    (state: VisualizationState, action: VisualizationAction) =>
+      visualizationReducer(state, action, totalStepsRef.current)
+  )
 
   const [state, dispatch] = useReducer(
-    (state: VisualizationState, action: VisualizationAction) => {
-      return visualizationReducer(state, action, totalStepsRef.current)
-    },
+    reducerRef.current,
     initialSpeed,
     createInitialState
   )
@@ -114,6 +122,7 @@ export function useVisualization(lesson: Lesson | null, options: UseVisualizatio
     if (lesson) {
       dispatch({ type: 'RESET' })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson?.id, lesson?.version])
 
   // Handle auto-play

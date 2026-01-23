@@ -57,7 +57,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        // Intentional, modern grotesk for hero visuals
+        sans: ['"Space Grotesk"', '"DM Sans"', '"Inter"', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       animation: {

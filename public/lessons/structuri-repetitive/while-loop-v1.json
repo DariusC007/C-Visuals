@@ -557,5 +557,5 @@
     }
   ],
   "summary": "În această lecție ai învățat bucla while care repetă un bloc de cod cât timp o condiție este adevărată. Ai calculat suma numerelor de la 1 la n și ai văzut importanța actualizării variabilei contor pentru a evita buclele infinite.",
-  "nextLessonId": null
+  "nextLessonId": "structura-do-while"
 }

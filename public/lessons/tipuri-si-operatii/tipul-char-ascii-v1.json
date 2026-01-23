@@ -1,0 +1,95 @@
+{
+  "id": "tipul-char-ascii",
+  "title": "Tipul char și Codurile ASCII",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "mediu",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să legi un caracter de codul său ASCII numeric",
+    "Să folosești conversii char-int în condiții și calcule",
+    "Să eviți confuzia între cifre ca simbol și ca valoare numerică"
+  ],
+  "prerequisites": ["tipuri-de-date", "operatori-relationali"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char c = 'A';\n    int cod = (int)c;\n\n    char cifra = '1';\n    int valoare = cifra - '0';\n\n    cout << c << \" are codul ASCII \" << cod << endl;\n    cout << \"Simbolul '1' devine numarul \" << valoare << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Stocăm caracterul 'A' într-o variabilă char. În memorie se reține codul ASCII 65.",
+      "memory": [
+        { "name": "c", "value": "'A'", "type": "char", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "Conversie explicită la int: (int)c produce codul ASCII al literei, 65, util la comparații și sortări.",
+      "memory": [
+        { "name": "c", "value": "'A'", "type": "char", "address": "0x1000" },
+        { "name": "cod", "value": 65, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "Salvăm simbolul '1' ca char, nu ca valoare numerică 1. În ASCII, '1' are codul 49.",
+      "memory": [
+        { "name": "c", "value": "'A'", "type": "char", "address": "0x1000" },
+        { "name": "cod", "value": 65, "type": "int", "address": "0x1004" },
+        { "name": "cifra", "value": "'1'", "type": "char", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Transformăm simbolul în valoare numerică scăzând '0' (cod 48). '1' - '0' = 1. Aceasta este tehnica standard în Bac pentru cifre din șiruri.",
+      "memory": [
+        { "name": "c", "value": "'A'", "type": "char", "address": "0x1000" },
+        { "name": "cod", "value": 65, "type": "int", "address": "0x1004" },
+        { "name": "cifra", "value": "'1'", "type": "char", "address": "0x1008" },
+        { "name": "valoare", "value": 1, "type": "int", "address": "0x100C", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "Afișăm caracterul 'A' și codul său ASCII (65) pentru a vizualiza conversia char → int.",
+      "memory": [
+        { "name": "c", "value": "'A'", "type": "char", "address": "0x1000", "highlighted": true },
+        { "name": "cod", "value": 65, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "cifra", "value": "'1'", "type": "char", "address": "0x1008" },
+        { "name": "valoare", "value": 1, "type": "int", "address": "0x100C" }
+      ],
+      "output": "A are codul ASCII 65"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 12,
+      "explanation": "Afișăm cum simbolul '1' se transformă în valoarea numerică 1 prin scăderea '0'.",
+      "memory": [
+        { "name": "c", "value": "'A'", "type": "char", "address": "0x1000" },
+        { "name": "cod", "value": 65, "type": "int", "address": "0x1004" },
+        { "name": "cifra", "value": "'1'", "type": "char", "address": "0x1008", "highlighted": true },
+        { "name": "valoare", "value": 1, "type": "int", "address": "0x100C", "highlighted": true }
+      ],
+      "output": "A are codul ASCII 65\nSimbolul '1' devine numarul 1"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între '1' (char) și 1 (int)",
+      "wrong": "if (c == 1) { /* ... */ }",
+      "correct": "if (c == '1') { /* ... */ }",
+      "explanation": "'1' are cod 49, nu valoarea numerică 1. Compararea greșită ratează toate cazurile." 
+    },
+    {
+      "description": "Afișarea codului fără conversie",
+      "wrong": "cout << c; // afișează simbolul, nu codul",
+      "correct": "cout << (int)c;",
+      "explanation": "Pentru cod ASCII trebuie conversie la int; altfel se tipărește caracterul."
+    }
+  ],
+  "summary": "Tipul char stochează un cod ASCII. Conversia la int face codul vizibil, iar scăderea '0' transformă rapid un simbol cifră în valoare numerică folosită în exercițiile de Bac.",
+  "nextLessonId": "erori-frecvente-operatori"
+}

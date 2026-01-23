@@ -1,0 +1,502 @@
+{
+  "id": "cautare-vector",
+  "title": "Cautarea intr-un Vector",
+  "version": 1,
+  "category": "tablouri",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Sa cauti un element intr-un vector (cautare liniara)",
+    "Sa returnezi pozitia elementului gasit",
+    "Sa tratezi cazul cand elementul nu exista"
+  ],
+  "prerequisites": ["parcurgere-vector", "numarari-frecvente"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[5] = {8, 3, 15, 7, 12};\n    int n = 5;\n    int x = 15;\n    int poz = -1;\n    \n    for (int i = 0; i < n; i++) {\n        if (v[i] == x) {\n            poz = i;\n            break;\n        }\n    }\n    \n    if (poz != -1) {\n        cout << \"Gasit pe pozitia \" << poz << endl;\n    } else {\n        cout << \"Nu exista\" << endl;\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declaram vectorul v = {8, 3, 15, 7, 12}. Vom cauta un element in acest vector.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "Declaram n = 5 (numarul de elemente).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "Declaram x = 15, elementul pe care il cautam in vector.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 8,
+      "explanation": "Initializam poz = -1. Folosim -1 ca valoare sentinel care inseamna negasit. -1 nu poate fi un index valid!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": -1,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "Incepem cautarea: i = 0. Verificam: 0 < 5? ADEVARAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": -1,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "Verificam: v[0] == x? 8 == 15? FALS. Nu am gasit elementul, continuam.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": -1,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 10,
+      "explanation": "i++ => i = 1. Verificam: 1 < 5? ADEVARAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": -1,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "Verificam: v[1] == x? 3 == 15? FALS. Continuam cautarea.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": -1,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 10,
+      "explanation": "i++ => i = 2. Verificam: 2 < 5? ADEVARAT.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": -1,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1020",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 11,
+      "explanation": "Verificam: v[2] == x? 15 == 15? ADEVARAT! Am gasit elementul pe pozitia 2!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": -1,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 12,
+      "explanation": "Salvam pozitia: poz = i = 2.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 13,
+      "explanation": "BREAK! Iesim din bucla imediat. Nu mai are rost sa verificam restul elementelor - am gasit ce cautam.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1020"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 17,
+      "explanation": "Verificam: poz != -1? 2 != -1? ADEVARAT! Elementul a fost gasit.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 18,
+      "explanation": "Afisam rezultatul: elementul 15 a fost gasit pe pozitia 2 (indexare de la 0).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [8, 3, 15, 7, 12],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1014"
+        },
+        {
+          "name": "x",
+          "value": 15,
+          "type": "int",
+          "address": "0x1018"
+        },
+        {
+          "name": "poz",
+          "value": 2,
+          "type": "int",
+          "address": "0x101C"
+        }
+      ],
+      "output": "Gasit pe pozitia 2"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Continuarea cautarii dupa ce elementul a fost gasit",
+      "wrong": "for (...) {\n    if (v[i] == x) poz = i;\n    // Continua sa caute, inutil!\n}",
+      "correct": "for (...) {\n    if (v[i] == x) {\n        poz = i;\n        break;  // Opreste imediat!\n    }\n}",
+      "explanation": "Fara break, bucla continua inutil. Mai rau, daca x apare de mai multe ori, poz va retine ULTIMA pozitie, nu prima."
+    },
+    {
+      "description": "Folosirea lui poz = 0 ca valoare initiala",
+      "wrong": "int poz = 0;  // GRESIT: 0 este un index valid!",
+      "correct": "int poz = -1;  // -1 nu poate fi index, perfect pentru negasit",
+      "explanation": "Daca initializam cu 0 si elementul nu exista, programul crede ca l-a gasit pe pozitia 0."
+    },
+    {
+      "description": "Uitarea verificarii daca elementul exista",
+      "wrong": "cout << \"Gasit pe pozitia \" << poz;  // Daca poz = -1, afisam prostii!",
+      "correct": "if (poz != -1) cout << \"Gasit pe pozitia \" << poz;\nelse cout << \"Nu exista\";",
+      "explanation": "Trebuie MEREU sa verificam daca cautarea a avut succes inainte de a folosi rezultatul."
+    }
+  ],
+  "summary": "Cautare liniara: parcurgem vectorul si comparam fiecare element cu valoarea cautata. Folosim poz = -1 ca valoare initiala (negasit). Cand gasim, salvam pozitia si folosim break pentru a opri cautarea.",
+  "nextLessonId": "inserare-stergere"
+}

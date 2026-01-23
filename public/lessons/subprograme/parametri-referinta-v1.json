@@ -327,5 +327,5 @@
     }
   ],
   "summary": "Parametrii prin referință (&) permit funcțiilor să modifice variabilele originale, nu doar copii ale lor. Sunt esențiali pentru funcții de interschimbare și când vrei ca modificările să persiste după apelul funcției.",
-  "nextLessonId": null
+  "nextLessonId": "returnare-valori"
 }

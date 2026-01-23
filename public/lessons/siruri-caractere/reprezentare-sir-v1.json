@@ -1,0 +1,339 @@
+{
+  "id": "reprezentare-sir",
+  "title": "Reprezentarea șirurilor de caractere",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "incepator",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "Să înțelegi că un șir de caractere este un vector de char",
+    "Să știi rolul caracterului terminator '\\0'",
+    "Să înțelegi indexarea de la 0"
+  ],
+  "prerequisites": ["declarare-vector"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char s[20] = \"BAC\";\n    \n    cout << \"Sirul: \" << s << endl;\n    cout << \"Lungime: \" << strlen(s) << endl;\n    \n    cout << \"Caracter cu caracter:\" << endl;\n    cout << \"s[0] = '\" << s[0] << \"'\" << endl;\n    cout << \"s[1] = '\" << s[1] << \"'\" << endl;\n    cout << \"s[2] = '\" << s[2] << \"'\" << endl;\n    cout << \"s[3] = '\" << (int)s[3] << \"' (terminator)\" << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "📦 Declarăm un ȘIRU DE CARACTERE.\n\nchar s[20] înseamnă:\n• s este un VECTOR de caractere\n• Poate conține MAXIM 20 caractere\n• \"BAC\" ocupă 4 poziții: 'B', 'A', 'C' și '\\0'",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001",
+          "highlighted": true
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002",
+          "highlighted": true
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003",
+          "highlighted": true
+        },
+        {
+          "name": "s[4..19]",
+          "value": "???",
+          "type": "char",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 5,
+      "explanation": "⚠️ IMPORTANT - Caracterul TERMINATOR '\\0':\n\n• Fiecare șir se termină AUTOMAT cu '\\0'\n• '\\0' marchează SFÂRȘITUL șirului\n• Fără '\\0', programul nu știe unde se termină șirul!\n\n📏 \"BAC\" are 3 caractere VIZIBILE, dar ocupă 4 poziții în memorie!",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "Afișăm șirul complet. cout afișează caractere până întâlnește '\\0'.",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        }
+      ],
+      "output": "Sirul: BAC"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 8,
+      "explanation": "strlen(s) returnează 3 - numărul de caractere ÎNAINTE de '\\0'.\n\n⚠️ strlen NU numără terminatorul!",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        }
+      ],
+      "output": "Sirul: BAC\nLungime: 3"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "📍 INDEXARE DE LA 0:\n\ns[0] = 'B' - PRIMUL caracter este la poziția 0, nu 1!",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        }
+      ],
+      "output": "Sirul: BAC\nLungime: 3\nCaracter cu caracter:\ns[0] = 'B'"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 12,
+      "explanation": "s[1] = 'A' - al doilea caracter.",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001",
+          "highlighted": true
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        }
+      ],
+      "output": "Sirul: BAC\nLungime: 3\nCaracter cu caracter:\ns[0] = 'B'\ns[1] = 'A'"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 13,
+      "explanation": "s[2] = 'C' - al treilea și ULTIMUL caracter vizibil.",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002",
+          "highlighted": true
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        }
+      ],
+      "output": "Sirul: BAC\nLungime: 3\nCaracter cu caracter:\ns[0] = 'B'\ns[1] = 'A'\ns[2] = 'C'"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 14,
+      "explanation": "s[3] = '\\0' (cod ASCII 0) - TERMINATORUL!\n\nAfișăm (int)s[3] = 0 pentru a vedea codul ASCII.",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003",
+          "highlighted": true
+        }
+      ],
+      "output": "Sirul: BAC\nLungime: 3\nCaracter cu caracter:\ns[0] = 'B'\ns[1] = 'A'\ns[2] = 'C'\ns[3] = '0' (terminator)"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 16,
+      "explanation": "📝 REZUMAT - Șir de caractere în memorie:\n\n• Șirul este un VECTOR de char\n• Indexarea începe de la 0\n• Se termină ÎNTOTDEAUNA cu '\\0'\n• Dimensiunea declarată trebuie să fie ≥ lungime + 1\n\n🎯 La BAC: char s[100] poate stoca maxim 99 caractere + '\\0'!",
+      "memory": [
+        {
+          "name": "s[0]",
+          "value": "'B'",
+          "type": "char",
+          "address": "0x1000"
+        },
+        {
+          "name": "s[1]",
+          "value": "'A'",
+          "type": "char",
+          "address": "0x1001"
+        },
+        {
+          "name": "s[2]",
+          "value": "'C'",
+          "type": "char",
+          "address": "0x1002"
+        },
+        {
+          "name": "s[3]",
+          "value": "'\\0'",
+          "type": "char",
+          "address": "0x1003"
+        }
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea caracterului terminator la calculul dimensiunii",
+      "wrong": "char s[3] = \"BAC\";  // EROARE! Nu încape '\\0'",
+      "correct": "char s[4] = \"BAC\";  // OK: B, A, C, \\0",
+      "explanation": "Șirul \"BAC\" are 3 caractere vizibile, dar OCUPĂ 4 poziții (include '\\0'). Declară vectorul cu cel puțin lungime + 1."
+    },
+    {
+      "description": "Confuzia între indice și caracter",
+      "wrong": "// Primul caracter e s[1]?",
+      "correct": "// Primul caracter e s[0]!\nchar c = s[0];  // 'B'",
+      "explanation": "Indexarea începe de la 0. s[0] este primul caracter, s[1] este al doilea, etc."
+    },
+    {
+      "description": "Modificarea manuală fără a pune '\\0'",
+      "wrong": "char s[10];\ns[0] = 'X';\ns[1] = 'Y';\ncout << s;  // Afișează gunoi!",
+      "correct": "char s[10];\ns[0] = 'X';\ns[1] = 'Y';\ns[2] = '\\0';  // OBLIGATORIU!\ncout << s;  // Afișează \"XY\"",
+      "explanation": "Când construiești manual un șir, TREBUIE să pui '\\0' la sfârșit, altfel cout nu știe unde să se oprească."
+    }
+  ],
+  "summary": "Un șir de caractere în C++ este un vector de tip char care se termină ÎNTOTDEAUNA cu caracterul special '\\0' (null terminator). Indexarea începe de la 0, iar strlen() returnează numărul de caractere FĂRĂ terminator. La declarare, dimensiunea trebuie să fie cel puțin lungime + 1.",
+  "nextLessonId": "citire-afisare-sir"
+}

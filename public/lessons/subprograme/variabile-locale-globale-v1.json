@@ -1,0 +1,511 @@
+{
+  "id": "variabile-locale-globale",
+  "title": "Variabile locale vs globale",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Să înțelegi diferența dintre variabilele locale și globale",
+    "Să știi că variabilele locale 'mor' la sfârșitul funcției",
+    "Să folosești corect scopul variabilelor în probleme Bac"
+  ],
+  "prerequisites": ["functii-void"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint global = 100;  // Variabila GLOBALA\n\nvoid functieA() {\n    int local = 10;  // Variabila LOCALA\n    cout << \"In functieA: local = \" << local << endl;\n    cout << \"In functieA: global = \" << global << endl;\n    global = global + 1;\n}\n\nvoid functieB() {\n    int local = 20;  // Alta variabila LOCALA (diferita!)\n    cout << \"In functieB: local = \" << local << endl;\n    cout << \"In functieB: global = \" << global << endl;\n}\n\nvoid modificaGlobal() {\n    global = 999;\n}\n\nint main() {\n    int local = 5;  // LOCALA in main\n    \n    cout << \"In main: local = \" << local << endl;\n    cout << \"In main: global = \" << global << endl;\n    cout << endl;\n    \n    functieA();\n    cout << endl;\n    \n    functieB();\n    cout << endl;\n    \n    cout << \"Dupa apeluri: global = \" << global << endl;\n    \n    modificaGlobal();\n    cout << \"Dupa modificare: global = \" << global << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "⭐ VARIABILĂ GLOBALĂ: declarată în afara oricărei funcții.\n\n• Accesibilă din TOATE funcțiile\n• Există pe toată durata programului\n• Inițializată automat cu 0 dacă nu specificăm",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 22,
+      "explanation": "Programul începe din main().",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 23,
+      "explanation": "⭐ VARIABILĂ LOCALĂ: declarată în interiorul funcției main.\n\n• Accesibilă DOAR în main\n• Există DOAR cât main se execută",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 25,
+      "explanation": "Afișăm variabila locală din main: 5",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "In main: local = 5"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 26,
+      "explanation": "Afișăm variabila globală: 100. main poate accesa global!",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 29,
+      "explanation": "📞 Apelăm functieA().",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100\n"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 6,
+      "explanation": "➡️ INTRĂM în functieA().",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 7,
+      "explanation": "Declarăm o variabilă LOCALĂ 'local' în functieA.\n\n⚠️ Aceasta este DIFERITĂ de 'local' din main! Același nume, dar variabile separate.",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "local (functieA)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 8,
+      "explanation": "Afișăm local din functieA: 10 (nu 5 din main!).",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "local (functieA)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100\n\nIn functieA: local = 10"
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 9,
+      "explanation": "functieA poate accesa variabila globală!",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 100,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "local (functieA)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100\n\nIn functieA: local = 10\nIn functieA: global = 100"
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 10,
+      "explanation": "⚠️ Modificăm variabila GLOBALĂ: global = 101.\n\nAceastă modificare va fi vizibilă în TOATE funcțiile!",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100",
+          "highlighted": true,
+          "previousValue": 100
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "local (functieA)",
+          "value": 10,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 11,
+      "explanation": "⬅️ functieA se termină. Variabila local din functieA este DISTRUSĂ!",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 32,
+      "explanation": "📞 Apelăm functieB().",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100\n\nIn functieA: local = 10\nIn functieA: global = 100\n"
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 13,
+      "explanation": "➡️ INTRĂM în functieB().",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 14,
+      "explanation": "Declarăm ALTĂ variabilă locală 'local' în functieB = 20.\n\nAceasta este a TREIA variabilă cu numele 'local'!",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "local (functieB)",
+          "value": 20,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 15,
+      "explanation": "Afișăm local din functieB: 20",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "local (functieB)",
+          "value": 20,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100\n\nIn functieA: local = 10\nIn functieA: global = 100\n\nIn functieB: local = 20"
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 16,
+      "explanation": "global acum este 101 (modificat de functieA)!",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "local (functieB)",
+          "value": 20,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100\n\nIn functieA: local = 10\nIn functieA: global = 100\n\nIn functieB: local = 20\nIn functieB: global = 101"
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 17,
+      "explanation": "⬅️ functieB se termină. local din functieB este DISTRUSĂ!",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 35,
+      "explanation": "Înapoi în main. global = 101 (persistă modificarea).",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100\n\nIn functieA: local = 10\nIn functieA: global = 100\n\nIn functieB: local = 20\nIn functieB: global = 101\n\nDupa apeluri: global = 101"
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 37,
+      "explanation": "📞 Apelăm modificaGlobal().",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 101,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 20,
+      "explanation": "global = 999. Modificare directă a variabilei globale.",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 999,
+          "type": "int",
+          "address": "0x0100",
+          "highlighted": true,
+          "previousValue": 101
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 38,
+      "explanation": "global = 999 acum!",
+      "memory": [
+        {
+          "name": "global (GLOBAL)",
+          "value": 999,
+          "type": "int",
+          "address": "0x0100"
+        },
+        {
+          "name": "local (main)",
+          "value": 5,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "In main: local = 5\nIn main: global = 100\n\nIn functieA: local = 10\nIn functieA: global = 100\n\nIn functieB: local = 20\nIn functieB: global = 101\n\nDupa apeluri: global = 101\nDupa modificare: global = 999"
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 40,
+      "explanation": "📝 REZUMAT:\n\n🏠 LOCALE:\n• Declarate în funcții\n• Există doar cât funcția se execută\n• Fiecare funcție are propriile variabile locale\n\n🌍 GLOBALE:\n• Declarate în afara funcțiilor\n• Accesibile din orice funcție\n• Modificările persistă",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între variabile cu același nume",
+      "wrong": "int x = 10;  // global\nvoid f() {\n    int x = 5;  // local - ASCUNDE globala!\n    cout << x;  // Afiseaza 5, nu 10!\n}",
+      "correct": "int g_x = 10;  // global (cu prefix g_)\nvoid f() {\n    int x = 5;  // local - nume diferit\n    cout << g_x;  // Afiseaza globala\n}",
+      "explanation": "Variabilele locale 'ascund' globalele cu același nume. Folosește nume diferite sau prefixe pentru a evita confuzia."
+    },
+    {
+      "description": "Accesarea variabilei locale după terminarea funcției",
+      "wrong": "void f() {\n    int local = 5;\n}\n// 'local' nu mai exista aici!",
+      "correct": "int rezultat;  // global sau local in main\nvoid f() {\n    rezultat = 5;  // Salvam in global\n}",
+      "explanation": "Variabilele locale sunt distruse când funcția se termină. Dacă ai nevoie de valoare, returnează-o sau folosește referință."
+    },
+    {
+      "description": "Abuzul variabilelor globale",
+      "wrong": "int a, b, c, x, y, n, m;  // Prea multe globale!\nvoid f() { a = b + c; }",
+      "correct": "int calcul(int a, int b, int c) {\n    return a + b + c;\n}",
+      "explanation": "Folosirea excesivă a globalelor face codul greu de înțeles. Preferă parametri și valori returnate."
+    }
+  ],
+  "summary": "Variabilele LOCALE sunt declarate în funcții și există doar cât funcția se execută - fiecare funcție are propriile variabile locale. Variabilele GLOBALE sunt declarate în afara funcțiilor și sunt accesibile din orice funcție - modificările lor persistă. La Bac, urmărește atent care variabile sunt locale și care sunt globale!",
+  "nextLessonId": "subprograme-bac"
+}

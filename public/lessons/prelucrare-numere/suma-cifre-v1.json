@@ -1,0 +1,238 @@
+{
+  "id": "suma-cifre",
+  "title": "Suma cifrelor unui număr",
+  "version": 1,
+  "category": "prelucrare-numere",
+  "difficulty": "incepator",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "Să calculezi suma cifrelor unui număr",
+    "Să folosești acumularea într-o variabilă",
+    "Să combini extragerea cifrelor cu adunarea"
+  ],
+  "prerequisites": ["cifre-numar", "while-loop"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 1234;\n    int suma = 0;\n    \n    while (n > 0) {\n        int c = n % 10;\n        suma = suma + c;\n        n = n / 10;\n    }\n    \n    cout << \"Suma cifrelor: \" << suma;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Pornim cu numărul n = 1234.\n\n🎯 OBIECTIV: Calculăm suma cifrelor: 1 + 2 + 3 + 4 = 10",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "📌 CRUCIAL: Inițializăm suma cu 0!\n\nDe ce 0? Pentru că 0 este elementul neutru la adunare.\nOrice adunăm la 0 rămâne neschimbat.\n\n⚠️ Dacă uiți să inițializezi, suma va avea o valoare aleatoare!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 1: n = 1234\n\nPas 1: Extragem ultima cifră\nc = 1234 % 10 = 4",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 10,
+      "explanation": "Pas 2: Adunăm cifra la sumă\nsuma = suma + c\nsuma = 0 + 4 = 4\n\n📊 Suma parțială: 4",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "Pas 3: Eliminăm ultima cifră\nn = 1234 / 10 = 123",
+      "memory": [
+        {
+          "name": "n",
+          "value": 123,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 2: n = 123\n\nc = 123 % 10 = 3\nsuma = 4 + 3 = 7\nn = 123 / 10 = 12\n\n📊 Suma parțială: 4 + 3 = 7",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 7,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 3: n = 12\n\nc = 12 % 10 = 2\nsuma = 7 + 2 = 9\nn = 12 / 10 = 1\n\n📊 Suma parțială: 4 + 3 + 2 = 9",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 9,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 4: n = 1\n\nc = 1 % 10 = 1\nsuma = 9 + 1 = 10\nn = 1 / 10 = 0\n\n📊 Suma finală: 4 + 3 + 2 + 1 = 10",
+      "memory": [
+        {
+          "name": "n",
+          "value": 0,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 14,
+      "explanation": "⛔ OPRIRE: n = 0\n\n✓ Rezultat final: suma = 10\n\n📊 VIZUALIZARE COMPLETĂ:\n1234: extrage 4 → suma = 0 + 4 = 4\n123:  extrage 3 → suma = 4 + 3 = 7\n12:   extrage 2 → suma = 7 + 2 = 9\n1:    extrage 1 → suma = 9 + 1 = 10\n\n🎯 Suma cifrelor lui 1234 este 10",
+      "memory": [
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ],
+      "output": "Suma cifrelor: 10"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Neinițializarea sumei",
+      "wrong": "int suma;  // Valoare ALEATOARE!\nwhile (n > 0) suma += n % 10, n /= 10;",
+      "correct": "int suma = 0;  // OBLIGATORIU!\nwhile (n > 0) suma += n % 10, n /= 10;",
+      "explanation": "Variabilele locale neinițializate au valori aleatoare (garbage). Suma trebuie să pornească de la 0!"
+    },
+    {
+      "description": "Folosirea greșită a operatorului",
+      "wrong": "suma = n % 10;  // INLOCUIESTE suma!",
+      "correct": "suma = suma + n % 10;  // ADAUGA la suma\n// sau: suma += n % 10;",
+      "explanation": "= înlocuiește valoarea, += adaugă la valoarea existentă."
+    },
+    {
+      "description": "Ordine greșită în buclă",
+      "wrong": "while (n > 0) {\n    n = n / 10;      // Eliminam PRIMA\n    suma += n % 10;  // Extragem dupa - GRESIT!\n}",
+      "correct": "while (n > 0) {\n    suma += n % 10;  // Extragem PRIMA\n    n = n / 10;      // Eliminam dupa\n}",
+      "explanation": "Trebuie să extragi cifra ÎNAINTE de a o elimina din număr!"
+    }
+  ],
+  "summary": "Pentru suma cifrelor: inițializează suma cu 0, apoi în buclă adaugă fiecare cifră (n % 10) la sumă și elimină cifra (n / 10). Pattern: suma = 0; while(n > 0) { suma += n % 10; n /= 10; }. Nu uita să inițializezi suma!",
+  "nextLessonId": "oglindit-numar"
+}

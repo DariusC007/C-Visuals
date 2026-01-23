@@ -1,0 +1,235 @@
+{
+  "id": "cifre-numar",
+  "title": "Cifrele unui număr",
+  "version": 1,
+  "category": "prelucrare-numere",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să extragi ultima cifră dintr-un număr",
+    "Să elimini ultima cifră dintr-un număr",
+    "Să parcurgi toate cifrele unui număr"
+  ],
+  "prerequisites": ["while-loop", "operatori-aritmetici"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 1234;\n    \n    while (n > 0) {\n        int c = n % 10;  // extrage ultima cifra\n        cout << c << \" \";\n        n = n / 10;      // elimina ultima cifra\n    }\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Pornim cu numărul n = 1234.\n\nÎn memoria calculatorului, numărul este stocat ca o valoare întreagă.\n\n🎯 OBIECTIV: Vom extrage fiecare cifră, de la dreapta la stânga.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "📌 OPERAȚIA CHEIE #1: Extragerea ultimei cifre\n\nFolosim operatorul MODULO (%):\nc = n % 10\nc = 1234 % 10 = 4\n\n💡 De ce funcționează?\nRestul împărțirii la 10 este întotdeauna ultima cifră!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ],
+      "output": "4 "
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "📌 OPERAȚIA CHEIE #2: Eliminarea ultimei cifre\n\nFolosim ÎMPĂRȚIREA ÎNTREAGĂ (/):\nn = n / 10\nn = 1234 / 10 = 123\n\n💡 De ce funcționează?\nÎmpărțirea întreagă la 10 \"taie\" ultima cifră!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 123,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "4 "
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 7,
+      "explanation": "🔄 ITERAȚIA 2: n = 123, continuăm bucla\n\nExtragem ultima cifră:\nc = 123 % 10 = 3",
+      "memory": [
+        {
+          "name": "n",
+          "value": 123,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ],
+      "output": "4 3 "
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 9,
+      "explanation": "Eliminăm ultima cifră:\nn = 123 / 10 = 12",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "4 3 "
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 7,
+      "explanation": "🔄 ITERAȚIA 3: n = 12\n\nExtragem ultima cifră:\nc = 12 % 10 = 2",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ],
+      "output": "4 3 2 "
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 9,
+      "explanation": "Eliminăm ultima cifră:\nn = 12 / 10 = 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "4 3 2 "
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 7,
+      "explanation": "🔄 ITERAȚIA 4: n = 1\n\nExtragem ultima cifră:\nc = 1 % 10 = 1\n\n💡 Când n are o singură cifră, n % 10 returnează chiar acea cifră!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ],
+      "output": "4 3 2 1 "
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 9,
+      "explanation": "Eliminăm ultima cifră:\nn = 1 / 10 = 0\n\n✓ Acum n = 0, bucla se va opri!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 0,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ],
+      "output": "4 3 2 1 "
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 7,
+      "explanation": "⛔ OPRIRE: n = 0, condiția while(n > 0) este FALSĂ\n\nAm parcurs toate cifrele!\n\n📊 REZUMAT VIZUAL:\n1234 → extrage 4 → rămâne 123\n123  → extrage 3 → rămâne 12\n12   → extrage 2 → rămâne 1\n1    → extrage 1 → rămâne 0\n\n🎯 Cifrele au fost afișate în ordine inversă: 4, 3, 2, 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 0,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ],
+      "output": "4 3 2 1 "
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea actualizării lui n",
+      "wrong": "while (n > 0) {\n    int c = n % 10;\n    cout << c;\n    // LIPSESTE: n = n / 10;\n}",
+      "correct": "while (n > 0) {\n    int c = n % 10;\n    cout << c;\n    n = n / 10;  // OBLIGATORIU!\n}",
+      "explanation": "Fără n = n / 10, bucla devine infinită - n rămâne mereu 1234!"
+    },
+    {
+      "description": "Confuzia între % și /",
+      "wrong": "int c = n / 10;  // Aceasta ELIMINA cifra!\nn = n % 10;      // Aceasta EXTRAGE cifra!",
+      "correct": "int c = n % 10;  // EXTRAGE ultima cifra\nn = n / 10;      // ELIMINA ultima cifra",
+      "explanation": "% 10 dă RESTUL (ultima cifră), / 10 dă CÂTUL (numărul fără ultima cifră)."
+    },
+    {
+      "description": "Ordine greșită a operațiilor",
+      "wrong": "n = n / 10;      // Prima eliminam\nint c = n % 10;  // Apoi extragem - GRESIT!",
+      "correct": "int c = n % 10;  // Prima extragem\nn = n / 10;      // Apoi eliminam",
+      "explanation": "Dacă elimini prima, pierzi cifra pe care voiai să o extragi!"
+    }
+  ],
+  "summary": "Pentru a prelucra cifrele unui număr: n % 10 extrage ultima cifră, n / 10 elimină ultima cifră. Pattern-ul standard: while(n > 0) { c = n % 10; prelucrează c; n = n / 10; }. Cifrele sunt procesate de la dreapta la stânga!",
+  "nextLessonId": "numar-cifre"
+}

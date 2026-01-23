@@ -32,7 +32,7 @@ export function CodePanel({ cppCode, highlightedLine, className = '' }: CodePane
       aria-label="Cod C++"
       className={`code-panel overflow-auto max-h-[60vh] ${className}`}
     >
-      <pre className="p-0 m-0">
+      <pre className="p-0 m-0 min-w-max">
         <code className="language-cpp block">
           {codeLines.map((line, index) => {
             const lineNumber = index + 1
@@ -52,7 +52,7 @@ export function CodePanel({ cppCode, highlightedLine, className = '' }: CodePane
                   {lineNumber}
                 </span>
                 <span
-                  className="flex-1"
+                  className="whitespace-pre"
                   dangerouslySetInnerHTML={{ __html: highlightCppLine(line) || '&nbsp;' }}
                 />
               </div>

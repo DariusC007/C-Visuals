@@ -1,0 +1,306 @@
+{
+  "id": "oglindit-numar",
+  "title": "Oglindirea unui număr",
+  "version": 1,
+  "category": "prelucrare-numere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 22,
+  "objectives": [
+    "Să construiești oglinditul unui număr",
+    "Să înțelegi formula ogl = ogl * 10 + cifra",
+    "Să vizualizezi construcția pas cu pas"
+  ],
+  "prerequisites": ["cifre-numar", "while-loop"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 1234;\n    int ogl = 0;\n    int copie = n;\n    \n    while (copie > 0) {\n        int c = copie % 10;\n        ogl = ogl * 10 + c;\n        copie = copie / 10;\n    }\n    \n    cout << \"Numarul: \" << n << endl;\n    cout << \"Oglinditul: \" << ogl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Pornim cu numărul n = 1234.\n\n🎯 OBIECTIV: Construim oglinditul = 4321\n\n💡 IDEEA: Luăm cifrele de la dreapta la stânga și le punem de la stânga la dreapta.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "📌 Inițializăm oglinditul cu 0.\n\nDe ce 0? Pentru că vom construi numărul cifră cu cifră, pornind de la nimic.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "Păstrăm o copie pentru că vom distruge numărul în buclă.\n\nAcest lucru ne permite să afișăm atât originalul cât și oglinditul.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 10,
+      "explanation": "🔄 ITERAȚIA 1: copie = 1234\n\nExtragem ultima cifră:\nc = 1234 % 10 = 4",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "📌 FORMULA MAGICĂ: ogl = ogl * 10 + c\n\nogl = 0 * 10 + 4 = 0 + 4 = 4\n\n💡 Explicație:\n• ogl * 10 face loc pentru noua cifră (mută cifrele existente la stânga)\n• + c adaugă noua cifră în dreapta\n\n📊 Oglinditul construit: 4",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 12,
+      "explanation": "Eliminăm cifra procesată:\ncopie = 1234 / 10 = 123",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 10,
+      "explanation": "🔄 ITERAȚIA 2: copie = 123\n\nc = 123 % 10 = 3\nogl = 4 * 10 + 3 = 40 + 3 = 43\n\n📊 Construcție:\n4 → 4*10=40 → 40+3=43",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 43,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "🔄 ITERAȚIA 3: copie = 12\n\nc = 12 % 10 = 2\nogl = 43 * 10 + 2 = 430 + 2 = 432\n\n📊 Construcție:\n43 → 43*10=430 → 430+2=432",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 432,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 10,
+      "explanation": "🔄 ITERAȚIA 4: copie = 1\n\nc = 1 % 10 = 1\nogl = 432 * 10 + 1 = 4320 + 1 = 4321\n\n📊 Construcție finală:\n432 → 432*10=4320 → 4320+1=4321",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4321,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 15,
+      "explanation": "⛔ OPRIRE: copie = 0\n\n✓ Rezultat: ogl = 4321\n\n📊 VIZUALIZARE COMPLETĂ:\n\nOriginal:  1 2 3 4\n           ↓ ↓ ↓ ↓\nOglindit:  4 3 2 1\n\nPași de construcție:\n0     → + 4 = 4\n4     → *10 + 3 = 43\n43    → *10 + 2 = 432\n432   → *10 + 1 = 4321",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4321,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ],
+      "output": "Numarul: 1234\nOglinditul: 4321"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Ordine greșită a operațiilor",
+      "wrong": "ogl = ogl + c * 10;  // GRESIT!",
+      "correct": "ogl = ogl * 10 + c;  // CORECT!",
+      "explanation": "Trebuie să înmulțești oglinditul cu 10 (să faci loc), apoi să adaugi cifra. Nu înmulți cifra cu 10!"
+    },
+    {
+      "description": "Uitarea înmulțirii cu 10",
+      "wrong": "ogl = ogl + c;  // Doar aduna!",
+      "correct": "ogl = ogl * 10 + c;  // Face loc si aduna",
+      "explanation": "Fără *10, cifrele se suprapun. Trebuie să 'muți' cifrele existente la stânga."
+    },
+    {
+      "description": "Neinițializarea oglinditului",
+      "wrong": "int ogl;  // Valoare aleatoare!\nogl = ogl * 10 + c;",
+      "correct": "int ogl = 0;  // OBLIGATORIU\nogl = ogl * 10 + c;",
+      "explanation": "Oglinditul trebuie să pornească de la 0, altfel rezultatul va fi greșit."
+    }
+  ],
+  "summary": "Pentru oglindirea unui număr: inițializează ogl = 0, apoi în buclă aplică formula ogl = ogl * 10 + c, unde c = n % 10. Formula funcționează astfel: *10 face loc pentru noua cifră (mută cifrele la stânga), +c adaugă noua cifră în dreapta.",
+  "nextLessonId": "palindrom-numar"
+}

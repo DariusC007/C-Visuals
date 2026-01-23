@@ -1,0 +1,303 @@
+{
+  "id": "structura-functie",
+  "title": "Structura unei funcții în C++",
+  "version": 1,
+  "category": "subprograme",
+  "difficulty": "incepator",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi componentele unei funcții în C++",
+    "Să identifici tipul returnat, numele, parametrii și corpul funcției",
+    "Să scrii funcții simple corect"
+  ],
+  "prerequisites": ["tipuri-de-date", "operatori-aritmetici"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\n// Structura generală a unei funcții:\n// TIP_RETURNAT nume_functie(PARAMETRI) {\n//     CORPUL FUNCTIEI\n//     return valoare;\n// }\n\nint suma(int a, int b) {\n    int rezultat = a + b;\n    return rezultat;\n}\n\nint main() {\n    int x = 3, y = 5;\n    int s = suma(x, y);\n    cout << \"Suma: \" << s;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 4,
+      "explanation": "📚 STRUCTURA UNEI FUNCȚII ÎN C++\n\nO funcție are 4 componente esențiale:\n1️⃣ Tipul returnat (ce tip de valoare returnează)\n2️⃣ Numele funcției (identificator unic)\n3️⃣ Lista de parametri (ce primește funcția)\n4️⃣ Corpul funcției (ce face funcția)",
+      "memory": []
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 10,
+      "explanation": "🔍 Analizăm funcția 'suma':\n\n• int = tipul RETURNAT (funcția va returna un întreg)\n• suma = NUMELE funcției\n• (int a, int b) = PARAMETRII (primește două numere întregi)\n• { ... } = CORPUL funcției",
+      "memory": [
+        {
+          "name": "Tip returnat",
+          "value": "int",
+          "type": "string",
+          "address": "struct"
+        },
+        {
+          "name": "Nume",
+          "value": "suma",
+          "type": "string",
+          "address": "struct"
+        },
+        {
+          "name": "Parametri",
+          "value": "int a, int b",
+          "type": "string",
+          "address": "struct"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 11,
+      "explanation": "În corpul funcției, declarăm o variabilă locală 'rezultat' și calculăm a + b. Variabilele locale există DOAR în interiorul funcției.",
+      "memory": [
+        {
+          "name": "a",
+          "value": "?",
+          "type": "int",
+          "address": "parametru"
+        },
+        {
+          "name": "b",
+          "value": "?",
+          "type": "int",
+          "address": "parametru"
+        },
+        {
+          "name": "rezultat",
+          "value": "a + b",
+          "type": "int",
+          "address": "local"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 12,
+      "explanation": "⚠️ RETURN - Cea mai importantă instrucțiune!\n\n'return rezultat;' face două lucruri:\n1. Trimite valoarea 'rezultat' înapoi la locul de apel\n2. TERMINĂ execuția funcției imediat\n\nFără return, funcția nu returnează nimic (eroare pentru funcții non-void)!",
+      "memory": [
+        {
+          "name": "return",
+          "value": "rezultat",
+          "type": "int",
+          "address": "result"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 15,
+      "explanation": "Începe main(). Declarăm x = 3 și y = 5.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 16,
+      "explanation": "APELĂM funcția suma(x, y), adică suma(3, 5). Programul 'sare' la funcția suma.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 10,
+      "explanation": "➡️ INTRĂM în funcția suma. Parametrii primesc valorile: a = 3 (din x), b = 5 (din y).\n\nAcestea sunt COPII ale valorilor originale!",
+      "memory": [
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a",
+          "value": 3,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "Executăm corpul: rezultat = a + b = 3 + 5 = 8.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "a",
+          "value": 3,
+          "type": "int",
+          "address": "0x2000"
+        },
+        {
+          "name": "b",
+          "value": 5,
+          "type": "int",
+          "address": "0x2004"
+        },
+        {
+          "name": "rezultat",
+          "value": 8,
+          "type": "int",
+          "address": "0x2008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 12,
+      "explanation": "return rezultat; → Returnăm valoarea 8 și IEȘIM din funcție. Variabilele a, b, rezultat sunt DISTRUSE!",
+      "memory": [
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "Valoare returnată",
+          "value": 8,
+          "type": "int",
+          "address": "return",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 16,
+      "explanation": "⬅️ NE ÎNTOARCEM în main(). Valoarea returnată (8) este atribuită variabilei s.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "s",
+          "value": 8,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 17,
+      "explanation": "Afișăm rezultatul: 'Suma: 8'.",
+      "memory": [
+        {
+          "name": "x",
+          "value": 3,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "y",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "s",
+          "value": 8,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ],
+      "output": "Suma: 8"
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 18,
+      "explanation": "📝 REZUMAT - Structura unei funcții:\n\nTIP_RETURNAT nume(PARAMETRI) {\n    // Corp\n    return valoare;\n}\n\n✅ int suma(int a, int b) - corect\n❌ suma(int a, int b) - lipsește tipul returnat\n❌ int suma(a, b) - lipsesc tipurile parametrilor",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Lipsa instrucțiunii return",
+      "wrong": "int suma(int a, int b) {\n    int r = a + b;\n    // Lipsește return!\n}",
+      "correct": "int suma(int a, int b) {\n    int r = a + b;\n    return r;\n}",
+      "explanation": "O funcție cu tip returnat non-void TREBUIE să aibă return. Fără return, rezultatul e nepredictibil."
+    },
+    {
+      "description": "Tip returnat greșit",
+      "wrong": "int media(int a, int b) {\n    return (a + b) / 2.0;  // Returnează double!\n}",
+      "correct": "double media(int a, int b) {\n    return (a + b) / 2.0;\n}",
+      "explanation": "Dacă calculul produce un double, funcția trebuie să returneze double, nu int."
+    },
+    {
+      "description": "Parametri fără tip",
+      "wrong": "int suma(a, b) { return a + b; }",
+      "correct": "int suma(int a, int b) { return a + b; }",
+      "explanation": "Fiecare parametru trebuie să aibă tipul specificat explicit."
+    }
+  ],
+  "summary": "O funcție în C++ are 4 componente: tipul returnat (int, float, void...), numele funcției, lista de parametri în paranteze, și corpul funcției între acolade. Instrucțiunea 'return' trimite rezultatul înapoi și termină funcția.",
+  "nextLessonId": "apel-functie"
+}

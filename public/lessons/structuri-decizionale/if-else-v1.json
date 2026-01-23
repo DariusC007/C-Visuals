@@ -141,5 +141,5 @@
     }
   ],
   "summary": "În această lecție ai învățat structura de decizie if-else care permite programului să execute diferite blocuri de cod în funcție de o condiție. Ai văzut cum să folosești operatorul >= pentru comparații și cum să imbricați structuri if.",
-  "nextLessonId": "switch-case"
+  "nextLessonId": "if-else-imbricat"
 }

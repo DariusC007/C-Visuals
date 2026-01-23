@@ -1,0 +1,116 @@
+{
+  "id": "erori-frecvente-structuri-decizionale",
+  "title": "Erori Frecvente la Bac – Structuri Decizionale",
+  "version": 1,
+  "category": "structuri-decizionale",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să identifici rapid greșelile tipice cu =, == și structuri if",
+    "Să înțelegi diferența dintre ce crede elevul și ce execută compilatorul",
+    "Să corectezi expresii înainte să pierzi puncte la Bac"
+  ],
+  "prerequisites": ["if-else", "else-if", "switch-case"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 4;\n\n    // Eroare 1: = in loc de ==\n    if (a = 5) {\n        cout << \"a este 5\" << endl;\n    }\n\n    // Eroare 2: ; dupa if\n    int b = 3;\n    if (b > 10);\n    {\n        cout << \"b este mare\" << endl;\n    }\n\n    cout << \"Valoarea lui a: \" << a << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm a = 4. Această valoare va fi modificată din greșeală în condiția if.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 8,
+      "explanation": "EROARE CLASICĂ: if (a = 5) folosește = (atribuire) în loc de == (comparație). Aceasta ATRIBUIE 5 lui a, apoi evaluează 5 ca adevărat (orice nenul e true)!",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "Blocul se execută deoarece 5 (valoarea atribuită) este interpretată ca adevărată. Elevul credea că verifică dacă a este 5, dar de fapt a FĂCUT pe a să fie 5!",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" }
+      ],
+      "output": "a este 5"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 13,
+      "explanation": "Declarăm b = 3 pentru a demonstra a doua eroare frecventă.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 3, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 14,
+      "explanation": "EROARE CLASICĂ: if (b > 10); - punct și virgulă după condiție! Aceasta creează un if GOL. Condiția 3 > 10 este falsă, dar if-ul gol nu face nimic oricum.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 3, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 15,
+      "explanation": "Blocul cu acolade NU aparține if-ului (din cauza ;). Este un bloc independent care se execută MEREU, indiferent de condiția b > 10!",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 3, "type": "int", "address": "0x1004" }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 16,
+      "explanation": "Deși b = 3 NU este mai mare ca 10, mesajul se afișează oricum! Elevul credea că blocul aparține if-ului, dar ; l-a separat.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 3, "type": "int", "address": "0x1004" }
+      ],
+      "output": "a este 5\nb este mare"
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 19,
+      "explanation": "Afișăm valoarea finală a lui a. Observă că a = 5 acum, nu 4! Condiția if (a = 5) a modificat variabila.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000", "highlighted": true },
+        { "name": "b", "value": 3, "type": "int", "address": "0x1004" }
+      ],
+      "output": "a este 5\nb este mare\nValoarea lui a: 5"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Atribuire în loc de comparație în condiții",
+      "wrong": "if (a = 5) { ... }",
+      "correct": "if (a == 5) { ... }",
+      "explanation": "= atribuie valoarea și returnează acea valoare (care e adevărată dacă e nenulă). == compară fără să modifice. La Bac, această greșeală duce la pierderea punctelor pe urmărirea execuției."
+    },
+    {
+      "description": "Punct și virgulă după if",
+      "wrong": "if (x > 0);\n    cout << \"Pozitiv\";",
+      "correct": "if (x > 0)\n    cout << \"Pozitiv\";",
+      "explanation": "; după if creează o instrucțiune vidă. Blocul următor se execută MEREU. La Bac, output-ul va fi diferit de cel așteptat."
+    },
+    {
+      "description": "Expresii invalide în switch",
+      "wrong": "switch (a > b) { ... }  // Expresie booleană!",
+      "correct": "switch (a) { case 1: ... }  // Valoare discretă",
+      "explanation": "switch verifică egalitatea cu valori discrete (int, char). Pentru condiții booleene, folosește if-else."
+    },
+    {
+      "description": "Confuzia else cu if-ul greșit",
+      "wrong": "if (a > 0)\n    if (b > 0)\n        cout << \"A\";\nelse\n    cout << \"B\";  // Aparține if-ului interior!",
+      "correct": "if (a > 0) {\n    if (b > 0)\n        cout << \"A\";\n} else {\n    cout << \"B\";  // Acum aparține if-ului exterior\n}",
+      "explanation": "Else se atașează la cel mai apropiat if fără acolade. Folosește acolade pentru a fi explicit."
+    }
+  ],
+  "summary": "Cele mai frecvente greșeli la Bac: = în loc de == (atribuire vs comparație), ; după if (bloc separat), și confuzia else. Urmărește execuția pas cu pas și compară ce crezi tu cu ce face compilatorul."
+}

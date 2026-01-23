@@ -1,0 +1,114 @@
+{
+  "id": "structura-do-while",
+  "title": "Structura Repetitivă do-while",
+  "version": 1,
+  "category": "structuri-repetitive",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să înțelegi bucla cu test final (do-while)",
+    "Să identifici diferența față de while (execuție garantată)",
+    "Să folosești do-while pentru validări de citire"
+  ],
+  "prerequisites": ["while-loop"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n\n    do {\n        cout << \"Introdu un numar pozitiv: \";\n        cin >> n;\n    } while (n <= 0);\n\n    cout << \"Ai introdus: \" << n << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm variabila n. La do-while, nu trebuie să o inițializăm deoarece corpul se execută cel puțin o dată înainte de test.",
+      "memory": [
+        { "name": "n", "value": "?", "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Intrăm direct în blocul do. IMPORTANT: Spre deosebire de while, aici NU se verifică condiția înainte de prima execuție!",
+      "memory": [
+        { "name": "n", "value": "?", "type": "int", "address": "0x1000" }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "Afișăm mesajul de solicitare. Aceasta se execută GARANTAT cel puțin o dată.",
+      "memory": [
+        { "name": "n", "value": "?", "type": "int", "address": "0x1000" }
+      ],
+      "output": "Introdu un numar pozitiv: "
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Citim valoarea. Presupunem că utilizatorul introduce -3 (valoare invalidă).",
+      "memory": [
+        { "name": "n", "value": -3, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "ACUM verificăm condiția: n <= 0, adică -3 <= 0. ADEVĂRAT! Bucla continuă - utilizatorul trebuie să reintroducă.",
+      "memory": [
+        { "name": "n", "value": -3, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 8,
+      "explanation": "Revenim la început și afișăm din nou mesajul.",
+      "memory": [
+        { "name": "n", "value": -3, "type": "int", "address": "0x1000" }
+      ],
+      "output": "Introdu un numar pozitiv: \nIntrodu un numar pozitiv: "
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 9,
+      "explanation": "Citim din nou. De data aceasta utilizatorul introduce 5 (valoare validă).",
+      "memory": [
+        { "name": "n", "value": 5, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "Verificăm condiția: n <= 0, adică 5 <= 0. FALS! Bucla se oprește.",
+      "memory": [
+        { "name": "n", "value": 5, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 12,
+      "explanation": "Afișăm valoarea validă introdusă de utilizator.",
+      "memory": [
+        { "name": "n", "value": 5, "type": "int", "address": "0x1000" }
+      ],
+      "output": "Introdu un numar pozitiv: \nIntrodu un numar pozitiv: \nAi introdus: 5"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Uitarea punctului și virgulei după while",
+      "wrong": "do {\n    // cod\n} while (cond)  // Lipsește ;",
+      "correct": "do {\n    // cod\n} while (cond);  // ; este obligatoriu!",
+      "explanation": "Spre deosebire de while simplu, do-while necesită ; după condiție. Fără el, programul nu compilează."
+    },
+    {
+      "description": "Confuzia cu while - când să folosești fiecare",
+      "wrong": "// Folosim while când vrem execuție garantată\nwhile (n <= 0) { cin >> n; }  // Nu se execută dacă n > 0",
+      "correct": "// Folosim do-while pentru execuție garantată\ndo { cin >> n; } while (n <= 0);  // Se execută cel puțin o dată",
+      "explanation": "La while, dacă condiția e falsă de la început, corpul nu se execută niciodată. La do-while, corpul se execută cel puțin o dată."
+    },
+    {
+      "description": "Condiție inversată față de intenție",
+      "wrong": "do { cin >> x; } while (x > 0);  // Continuă cât timp e pozitiv!",
+      "correct": "do { cin >> x; } while (x <= 0);  // Continuă cât timp e negativ/zero",
+      "explanation": "Condiția din while specifică când să CONTINUE bucla, nu când să se oprească. Gândește: 'repetă CÂT TIMP condiția e adevărată'."
+    }
+  ],
+  "summary": "Bucla do-while execută corpul cel puțin o dată, apoi verifică condiția. Este ideală pentru validări de citire unde vrei să ceri input înainte de a verifica dacă e corect.",
+  "nextLessonId": "bucle-imbricate"
+}

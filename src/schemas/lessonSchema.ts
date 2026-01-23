@@ -10,6 +10,7 @@ export const CategoryEnum = z.enum([
   'subprograme',
   'siruri-caractere',
   'matrice',
+  'prelucrare-numere',
 ])
 
 export type Category = z.infer<typeof CategoryEnum>
@@ -41,6 +42,7 @@ export const MemoryItemSchema = z.object({
   value: z.union([
     z.number(),
     z.string(),
+    z.boolean(),
     z.array(z.union([z.number(), z.string(), z.null()])),
     z.array(z.array(z.union([z.number(), z.string(), z.null()]))),
     z.null(),

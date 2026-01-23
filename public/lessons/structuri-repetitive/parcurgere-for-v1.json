@@ -327,5 +327,5 @@
     }
   ],
   "summary": "Bucla for este ideală când știm de câte ori vrem să repetăm o acțiune. Structura ei (inițializare; condiție; incrementare) oferă control complet asupra parcurgerii. Am calculat suma 1+2+3+4+5=15 folosind o variabilă acumulator.",
-  "nextLessonId": "parcurgere-while"
+  "nextLessonId": "while-loop"
 }

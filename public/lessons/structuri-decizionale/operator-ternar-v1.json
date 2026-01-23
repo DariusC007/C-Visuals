@@ -1,0 +1,92 @@
+{
+  "id": "operator-ternar",
+  "title": "Operatorul Condițional (Ternar)",
+  "version": 1,
+  "category": "structuri-decizionale",
+  "difficulty": "mediu",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să folosești operatorul ?: pentru decizii compacte",
+    "Să înțelegi alegerea valorii în funcție de condiție",
+    "Să recunoști când ternarul simplifică codul și când îl complică"
+  ],
+  "prerequisites": ["if-else", "operatori-relationali"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 15, b = 8;\n\n    int maxim = (a > b) ? a : b;\n    cout << \"Maximul este: \" << maxim << endl;\n\n    string tip = (a % 2 == 0) ? \"par\" : \"impar\";\n    cout << \"Numarul a este \" << tip << endl;\n\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declarăm a = 15 și b = 8 pentru a demonstra operatorul ternar.",
+      "memory": [
+        { "name": "a", "value": 15, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 8, "type": "int", "address": "0x1004" }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "Operatorul ternar: (a > b) ? a : b. Evaluăm condiția: 15 > 8 este ADEVĂRAT, deci se alege valoarea din stânga (:), adică a.",
+      "memory": [
+        { "name": "a", "value": 15, "type": "int", "address": "0x1000", "highlighted": true },
+        { "name": "b", "value": 8, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "maxim", "value": 15, "type": "int", "address": "0x1008" }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "Afișăm maximul găsit folosind operatorul ternar.",
+      "memory": [
+        { "name": "a", "value": 15, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 8, "type": "int", "address": "0x1004" },
+        { "name": "maxim", "value": 15, "type": "int", "address": "0x1008" }
+      ],
+      "output": "Maximul este: 15"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 10,
+      "explanation": "Al doilea ternar: (a % 2 == 0) ? \"par\" : \"impar\". Evaluăm: 15 % 2 = 1, deci 1 == 0 este FALS. Se alege valoarea din dreapta (:), adică \"impar\".",
+      "memory": [
+        { "name": "a", "value": 15, "type": "int", "address": "0x1000", "highlighted": true },
+        { "name": "b", "value": 8, "type": "int", "address": "0x1004" },
+        { "name": "maxim", "value": 15, "type": "int", "address": "0x1008" },
+        { "name": "tip", "value": "\"impar\"", "type": "string", "address": "0x100C" }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "Afișăm tipul numărului a.",
+      "memory": [
+        { "name": "a", "value": 15, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 8, "type": "int", "address": "0x1004" },
+        { "name": "maxim", "value": 15, "type": "int", "address": "0x1008" },
+        { "name": "tip", "value": "\"impar\"", "type": "string", "address": "0x100C" }
+      ],
+      "output": "Maximul este: 15\nNumarul a este impar"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Folosirea excesivă și imbricată a ternarului",
+      "wrong": "int r = (a>b) ? ((a>c)?a:c) : ((b>c)?b:c);",
+      "correct": "int r = a;\nif (b > r) r = b;\nif (c > r) r = c;",
+      "explanation": "Ternarul imbricat devine greu de citit. La Bac, claritatea este mai importantă decât compactarea."
+    },
+    {
+      "description": "Confuzia între operanzi",
+      "wrong": "int min = (a > b) ? a : b;  // Greșit! Aceasta dă maximul",
+      "correct": "int min = (a < b) ? a : b;  // Corect pentru minim",
+      "explanation": "Pentru minim, condiția trebuie să fie < (mai mic), nu > (mai mare)."
+    },
+    {
+      "description": "Tipuri diferite pentru cele două alternative",
+      "wrong": "auto x = (cond) ? 5 : \"text\";  // Tipuri incompatibile!",
+      "correct": "int x = (cond) ? 5 : 10;  // Ambele sunt int",
+      "explanation": "Cele două alternative ale ternarului trebuie să fie de același tip sau tipuri compatibile."
+    }
+  ],
+  "summary": "Operatorul ternar ?: oferă o alternativă compactă la if-else simplu. Sintaxa: condiție ? valoare_dacă_adevărat : valoare_dacă_fals. Folosește-l pentru atribuiri simple, nu pentru logică complexă.",
+  "nextLessonId": "switch-case"
+}

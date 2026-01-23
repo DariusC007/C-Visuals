@@ -1,0 +1,76 @@
+{
+  "id": "incrementare-decrementare",
+  "title": "Operatori de Incrementare și Decrementare",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "mediu",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să deosebești preincrementarea de postincrementare (ordine de evaluare)",
+    "Să aplici corect ++ și -- în bucle for și expresii",
+    "Să eviți erorile de afișare cauzate de poziția operatorului"
+  ],
+  "prerequisites": ["operatori-atribuire", "operatori-aritmetici"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int i = 3;\n    cout << i++ << endl; // afiseaza vechiul i, apoi il creste\n    cout << ++i << endl; // creste i, apoi afiseaza noua valoare\n    i--;\n    cout << i << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Inițializăm i cu 3. Aceasta este valoarea de referință pentru toate modificările următoare.",
+      "memory": [
+        { "name": "i", "value": 3, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "Postincrementare i++: întâi se folosește valoarea curentă (3) la afișare, apoi i devine 4 în memorie.",
+      "memory": [
+        { "name": "i", "value": 4, "type": "int", "address": "0x1000", "highlighted": true }
+      ],
+      "output": "3"
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "Preincrementare ++i: mai întâi mărim i (din 4 în 5), apoi afișăm noua valoare (5).",
+      "memory": [
+        { "name": "i", "value": 5, "type": "int", "address": "0x1000", "highlighted": true }
+      ],
+      "output": "5"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 8,
+      "explanation": "Decrementare simplă i--: scădem 1 din valoarea curentă (5 → 4) fără afișare imediată.",
+      "memory": [
+        { "name": "i", "value": 4, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 9,
+      "explanation": "Afișăm valoarea curentă după toate modificările pentru a confirma ordinea efectelor.",
+      "memory": [
+        { "name": "i", "value": 4, "type": "int", "address": "0x1000", "highlighted": true }
+      ],
+      "output": "4"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Neînțelegerea diferenței dintre i++ și ++i în expresii",
+      "wrong": "int x = i++ + 2; // presupus 6, dar i este folosit ca valoare veche",
+      "correct": "int x = ++i + 2; // crește i înainte și folosește valoarea nouă",
+      "explanation": "Postincrementarea întoarce valoarea veche, preincrementarea întoarce valoarea nouă. În expresii compuse, rezultatul se schimbă."
+    },
+    {
+      "description": "Incrementarea aceleiași variabile de două ori în aceeași expresie",
+      "wrong": "int x = i++ + ++i;",
+      "correct": "Separă pașii: i++; int x = i + 1;",
+      "explanation": "Comportamentul devine greu de urmărit și poate depinde de compilator. La Bac se punctează claritatea, nu trucurile."
+    }
+  ],
+  "summary": "Operatorii ++ și -- modifică variabila cu 1, dar ordinea față de evaluare contează. Postformele folosesc valoarea veche, preformele produc valoarea nouă.",
+  "nextLessonId": "operatori-relationali"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "operatori-logici",
+  "title": "Operatori Logici",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "mediu",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să construiești condiții compuse cu &&, || și !",
+    "Să înțelegi scurtcircuitarea (evaluarea se oprește când rezultatul e decis)",
+    "Să aplici operatorii logici în validări și filtre Bac"
+  ],
+  "prerequisites": ["operatori-relationali"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 5, b = 12;\n\n    bool ambelePozitive = (a > 0 && b > 0);\n    bool inAfarInterval = (b < 10 || b > 20);\n    bool negare = !ambelePozitive;\n\n    cout << \"a>0 && b>0: \" << ambelePozitive << endl;\n    cout << \"b<10 || b>20: \" << inAfarInterval << endl;\n    cout << \"!ambelePozitive: \" << negare << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Setăm valori de test: a = 5 și b = 12 pentru a evalua condiții mixte.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 12, "type": "int", "address": "0x1004" }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 7,
+      "explanation": "a > 0 && b > 0: ambele comparații sunt adevărate, deci rezultatul final e true. Scurtcircuitarea nu oprește nimic pentru că prima parte este deja true.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 12, "type": "int", "address": "0x1004" },
+        { "name": "ambelePozitive", "value": "true", "type": "bool", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "b < 10 || b > 20: prima condiție (b < 10) este falsă, deci se evaluează și a doua. b = 12 nu depășește 20, deci ambele sunt false, rezultatul final e false.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 12, "type": "int", "address": "0x1004" },
+        { "name": "ambelePozitive", "value": "true", "type": "bool", "address": "0x1008" },
+        { "name": "inAfarInterval", "value": "false", "type": "bool", "address": "0x100C", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "Negăm rezultatul primei condiții: !true devine false. Negarea inversează valoarea booleană.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 12, "type": "int", "address": "0x1004" },
+        { "name": "ambelePozitive", "value": "true", "type": "bool", "address": "0x1008" },
+        { "name": "inAfarInterval", "value": "false", "type": "bool", "address": "0x100C" },
+        { "name": "negare", "value": "false", "type": "bool", "address": "0x1010", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "Afișăm rezultatul operatorului &&: ambele pozitive este true, deci se afișează 1.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 12, "type": "int", "address": "0x1004" },
+        { "name": "ambelePozitive", "value": "true", "type": "bool", "address": "0x1008", "highlighted": true },
+        { "name": "inAfarInterval", "value": "false", "type": "bool", "address": "0x100C" },
+        { "name": "negare", "value": "false", "type": "bool", "address": "0x1010" }
+      ],
+      "output": "a>0 && b>0: 1"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 12,
+      "explanation": "Afișăm rezultatul operatorului ||: b nu este în afara intervalului [10, 20], deci se afișează 0.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 12, "type": "int", "address": "0x1004" },
+        { "name": "ambelePozitive", "value": "true", "type": "bool", "address": "0x1008" },
+        { "name": "inAfarInterval", "value": "false", "type": "bool", "address": "0x100C", "highlighted": true },
+        { "name": "negare", "value": "false", "type": "bool", "address": "0x1010" }
+      ],
+      "output": "a>0 && b>0: 1\nb<10 || b>20: 0"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 13,
+      "explanation": "Afișăm rezultatul negării: !true devine false, deci se afișează 0.",
+      "memory": [
+        { "name": "a", "value": 5, "type": "int", "address": "0x1000" },
+        { "name": "b", "value": 12, "type": "int", "address": "0x1004" },
+        { "name": "ambelePozitive", "value": "true", "type": "bool", "address": "0x1008" },
+        { "name": "inAfarInterval", "value": "false", "type": "bool", "address": "0x100C" },
+        { "name": "negare", "value": "false", "type": "bool", "address": "0x1010", "highlighted": true }
+      ],
+      "output": "a>0 && b>0: 1\nb<10 || b>20: 0\n!ambelePozitive: 0"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Confuzia între && și || în validări",
+      "wrong": "if (nota >= 5 || absente < 10) // trece prea ușor",
+      "correct": "if (nota >= 5 && absente < 10)",
+      "explanation": "|| trece dacă una singură e adevărată. Pentru două condiții obligatorii, trebuie &&."
+    },
+    {
+      "description": "Uitarea scurtcircuitării la împărțire",
+      "wrong": "if (b != 0 && a/b > 2) { ... } // corect; inversul e riscant",
+      "correct": "Mută testul b != 0 primul, ca să eviți împărțirea la zero",
+      "explanation": "În &&, dacă prima condiție e falsă, a doua nu se mai evaluează. Profită de acest lucru pentru siguranță."
+    }
+  ],
+  "summary": "Operatorii logici combină rezultate booleene: && cere toate adevărate, || cere cel puțin una, ! inversează. Ordinea în expresie decide când evaluarea se oprește (scurtcircuitare).",
+  "nextLessonId": "conversii-tip"
+}

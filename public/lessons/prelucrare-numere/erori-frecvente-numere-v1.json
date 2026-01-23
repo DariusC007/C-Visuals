@@ -1,0 +1,229 @@
+{
+  "id": "erori-frecvente-numere",
+  "title": "Erori frecvente la Bac – Prelucrarea numerelor",
+  "version": 1,
+  "category": "prelucrare-numere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "Să recunoști și să eviți greșelile comune cu numere",
+    "Să tratezi corect cazurile limită",
+    "Să inițializezi corect variabilele"
+  ],
+  "prerequisites": ["cifre-numar", "numar-cifre", "suma-cifre", "numar-prim"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 1230;\n    \n    // Exemplu de prelucrare cu erori frecvente\n    int cnt = 0;\n    int suma = 0;\n    int copie = n;\n    \n    while (copie > 0) {\n        int c = copie % 10;\n        suma = suma + c;\n        cnt++;\n        copie = copie / 10;\n    }\n    \n    cout << \"n = \" << n << endl;\n    cout << \"Cifre: \" << cnt << endl;\n    cout << \"Suma: \" << suma << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "🎯 În această lecție analizăm ERORILE FRECVENTE la BAC în problemele cu numere.\n\n⚠️ Aceste greșeli costă MULTE PUNCTE!\n\nVom folosi n = 1230 (are un ZERO la final - caz special important!).",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 8,
+      "explanation": "❌ EROARE #1: NEINIȚIALIZAREA VARIABILELOR\n\n⚠️ GREȘIT:\nint cnt;     // Valoare ALEATOARE (garbage)!\nint suma;    // Poate fi 234567 sau orice!\n\n✓ CORECT:\nint cnt = 0;   // Pornește de la 0\nint suma = 0;  // Pornește de la 0\n\n💡 La BAC: Variabilele TREBUIE inițializate!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 10,
+      "explanation": "❌ EROARE #2: MODIFICAREA VALORII ORIGINALE\n\n⚠️ GREȘIT:\nwhile (n > 0) { ... n = n / 10; }\ncout << n;  // Afișează 0, nu 1230!\n\n✓ CORECT:\nint copie = n;  // Salvează originalul!\nwhile (copie > 0) { ... copie = copie / 10; }\ncout << n;  // Afișează 1230 corect!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "copie",
+          "value": 1230,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 12,
+      "explanation": "❌ EROARE #3: CAZUL n = 0\n\n⚠️ Pentru n = 0:\nwhile (n > 0) - bucla NU se execută deloc!\nRezultat: cnt = 0 cifre - GREȘIT!\n\n✓ CORECT: 0 are 1 cifră!\nif (n == 0) cnt = 1;\nelse { while... }\n\nSau folosește do-while.",
+      "memory": [
+        {
+          "name": "copie",
+          "value": 1230,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 13,
+      "explanation": "🔄 Procesăm n = 1230\n\nIterația 1: c = 1230 % 10 = 0 (cifra zero!)\nsuma = 0 + 0 = 0\ncnt = 1\ncopie = 1230 / 10 = 123\n\n💡 Zero-ul de la final SE NUMĂRĂ la cifre, dar NU adaugă la sumă.",
+      "memory": [
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 0,
+          "type": "int",
+          "address": "0x1010",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 13,
+      "explanation": "Iterația 2-4: Procesăm restul cifrelor\n\nc = 3: suma = 0+3=3, cnt=2, copie=12\nc = 2: suma = 3+2=5, cnt=3, copie=1\nc = 1: suma = 5+1=6, cnt=4, copie=0\n\n✓ Rezultat: 4 cifre, suma = 6",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ],
+      "output": "n = 1230\nCifre: 4\nSuma: 6"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 19,
+      "explanation": "❌ EROARE #4: ORDINEA OPERAȚIILOR\n\n⚠️ GREȘIT:\nn = n / 10;      // Prima elimini\nint c = n % 10;  // Apoi extragi - GRESIT!\n\n✓ CORECT:\nint c = n % 10;  // Prima extragi\nn = n / 10;      // Apoi elimini\n\n💡 Dacă elimini prima, pierzi cifra!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 19,
+      "explanation": "❌ EROARE #5: VERIFICARE NUMĂR PRIM pentru 0 și 1\n\n⚠️ GREȘIT:\nfor (d = 2; d * d <= n; d++)\n  if (n % d == 0) prim = false;\n// Pentru n=1: bucla nu ruleaza, prim=true - GRESIT!\n\n✓ CORECT:\nif (n < 2) prim = false;  // 0 si 1 NU sunt prime!\nelse { for (d = 2; ...) }\n\n💡 2 este cel mai mic număr prim!",
+      "memory": []
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 19,
+      "explanation": "❌ EROARE #6: INTERVAL GREȘIT LA DIVIZORI\n\n⚠️ GREȘIT:\nfor (d = 0; d <= n; d++)  // d=0 cauzeaza eroare!\n  if (n % d == 0)\n\nfor (d = 1; d < n; d++)   // Ratezi pe n!\n\n✓ CORECT:\nfor (d = 1; d <= n; d++)  // De la 1 la n inclusiv!\n  if (n % d == 0)",
+      "memory": []
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 19,
+      "explanation": "📝 REZUMAT - ERORI DE EVITAT LA BAC:\n\n❌ Variabile neinițializate → ✓ int x = 0;\n❌ Modifici originalul → ✓ copie = n;\n❌ Uiți cazul n=0 → ✓ if (n==0) tratează separat\n❌ Ordinea greșită → ✓ extrage APOI elimină\n❌ 0,1 sunt prime → ✓ if (n<2) prim=false\n❌ Interval greșit → ✓ d=1 la n, NU d=0\n\n🎯 Aceste erori costă 1-2 puncte fiecare la BAC!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ],
+      "output": "n = 1230\nCifre: 4\nSuma: 6"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Toate greșelile într-un singur cod",
+      "wrong": "int cnt, suma;  // Neinitializate!\nwhile (n > 0) { // Modifica n!\n    n = n / 10;  // Ordine gresita!\n    suma += n % 10;\n    cnt++;\n}",
+      "correct": "int cnt = 0, suma = 0;  // Initializate!\nint copie = n;  // Pastram originalul!\nwhile (copie > 0) {\n    suma += copie % 10;  // Ordine corecta!\n    copie = copie / 10;\n    cnt++;\n}",
+      "explanation": "Cod corect: inițializare, copie pentru original, ordinea corectă (extrage apoi elimină)."
+    },
+    {
+      "description": "Verificare număr prim incompletă",
+      "wrong": "bool prim = true;\nfor (int d = 2; d * d <= n; d++)\n    if (n % d == 0) prim = false;\n// n=0: prim=true (GRESIT!)\n// n=1: prim=true (GRESIT!)",
+      "correct": "bool prim = true;\nif (n < 2) prim = false;\nelse {\n    for (int d = 2; d * d <= n; d++)\n        if (n % d == 0) { prim = false; break; }\n}",
+      "explanation": "0 și 1 NU sunt prime! Trebuie verificate explicit înainte de buclă."
+    },
+    {
+      "description": "Confuzie while vs do-while pentru cifre",
+      "wrong": "int cnt = 0;\nwhile (n > 0) { cnt++; n /= 10; }\n// Pentru n=0: cnt = 0 (GRESIT - 0 are 1 cifra!)",
+      "correct": "int cnt = 0;\ndo { cnt++; n /= 10; } while (n > 0);\n// Pentru n=0: cnt = 1 (CORECT!)",
+      "explanation": "do-while garantează cel puțin o execuție, perfectă pentru cazul n=0."
+    }
+  ],
+  "summary": "Erori frecvente la BAC: 1) Variabile neinițializate - folosește = 0, 2) Modificarea originalului - lucrează pe copie, 3) Cazul n=0 - tratează separat sau folosește do-while, 4) Ordinea operațiilor - extrage înainte de a elimina, 5) 0 și 1 nu sunt prime, 6) Intervalul pentru divizori: de la 1, nu de la 0!"
+}

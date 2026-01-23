@@ -1,0 +1,304 @@
+{
+  "id": "comparare-siruri",
+  "title": "Compararea șirurilor de caractere",
+  "version": 1,
+  "category": "siruri-caractere",
+  "difficulty": "mediu",
+  "estimatedMinutes": 22,
+  "objectives": [
+    "Să înțelegi de ce NU poți compara șiruri cu ==",
+    "Să folosești strcmp pentru comparare lexicografică",
+    "Să interpretezi corect rezultatul lui strcmp"
+  ],
+  "prerequisites": ["operatii-elementare-sir"],
+  "codeTemplate": "#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char s1[] = \"ana\";\n    char s2[] = \"ana\";\n    char s3[] = \"bob\";\n    char s4[] = \"Ana\";\n    \n    // Comparare GRESITA cu ==\n    if (s1 == s2) {\n        cout << \"s1 == s2 (GRESIT!)\" << endl;\n    } else {\n        cout << \"s1 != s2 cu == (compara adresele!)\" << endl;\n    }\n    \n    // Comparare CORECTA cu strcmp\n    if (strcmp(s1, s2) == 0) {\n        cout << \"s1 si s2 sunt EGALE\" << endl;\n    }\n    \n    // Comparare lexicografica\n    int rez = strcmp(s1, s3);\n    cout << \"strcmp(\\\"ana\\\", \\\"bob\\\") = \" << rez << endl;\n    \n    rez = strcmp(s3, s1);\n    cout << \"strcmp(\\\"bob\\\", \\\"ana\\\") = \" << rez << endl;\n    \n    // Atentie la majuscule!\n    rez = strcmp(s1, s4);\n    cout << \"strcmp(\\\"ana\\\", \\\"Ana\\\") = \" << rez << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 6,
+      "explanation": "Declarăm 4 șiruri pentru comparații.\n\ns1 = \"ana\", s2 = \"ana\" (identice ca text)",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s2",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 8,
+      "explanation": "s3 = \"bob\" (diferit), s4 = \"Ana\" (diferă prin majusculă)",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x1004"
+        },
+        {
+          "name": "s3",
+          "value": "\"bob\"",
+          "type": "char[]",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "s4",
+          "value": "\"Ana\"",
+          "type": "char[]",
+          "address": "0x100C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 12,
+      "explanation": "🚫 COMPARARE GREȘITĂ: s1 == s2\n\n== compară ADRESELE, nu conținutul!\n\ns1 este la adresa 0x1000\ns2 este la adresa 0x1004\n0x1000 ≠ 0x1004 → FALS (chiar dacă textul e identic!)",
+      "memory": [
+        {
+          "name": "s1 (adresă)",
+          "value": "0x1000",
+          "type": "char[]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s2 (adresă)",
+          "value": "0x1004",
+          "type": "char[]",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 15,
+      "explanation": "Condiția e FALSĂ (adresele diferă), deci intră pe else.\n\n⚠️ NU folosi == pentru a compara șiruri!",
+      "memory": [
+        {
+          "name": "s1",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "s2",
+          "value": "\"ana\"",
+          "type": "char[]",
+          "address": "0x1004"
+        }
+      ],
+      "output": "s1 != s2 cu == (compara adresele!)"
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 19,
+      "explanation": "✅ COMPARARE CORECTĂ: strcmp(s1, s2)\n\nstrcmp compară CARACTER CU CARACTER:\ns1[0]='a' vs s2[0]='a' ✓\ns1[1]='n' vs s2[1]='n' ✓\ns1[2]='a' vs s2[2]='a' ✓\ns1[3]='\\0' vs s2[3]='\\0' ✓ STOP!\n\nToate egale → strcmp returnează 0",
+      "memory": [
+        {
+          "name": "s1[0..3]",
+          "value": "'a','n','a','\\0'",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s2[0..3]",
+          "value": "'a','n','a','\\0'",
+          "type": "char",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 20,
+      "explanation": "strcmp(s1, s2) == 0, deci șirurile sunt EGALE!\n\n📌 REGULĂ: strcmp returnează 0 dacă șirurile sunt identice.",
+      "memory": [
+        {
+          "name": "strcmp result",
+          "value": 0,
+          "type": "int",
+          "address": "result",
+          "highlighted": true
+        }
+      ],
+      "output": "s1 != s2 cu == (compara adresele!)\ns1 si s2 sunt EGALE"
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 24,
+      "explanation": "📊 COMPARARE LEXICOGRAFICĂ: strcmp(\"ana\", \"bob\")\n\nCompară primul caracter diferit:\n'a' (cod 97) vs 'b' (cod 98)\n97 < 98 → strcmp returnează NEGATIV\n\n\"ana\" vine ÎNAINTE de \"bob\" în ordine alfabetică.",
+      "memory": [
+        {
+          "name": "s1[0]",
+          "value": "'a' (97)",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s3[0]",
+          "value": "'b' (98)",
+          "type": "char",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "rez",
+          "value": -1,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 25,
+      "explanation": "Afișăm: strcmp returnează valoare NEGATIVĂ (ex: -1).\n\n📌 NEGATIV înseamnă s1 < s3 lexicografic.",
+      "memory": [
+        {
+          "name": "rez",
+          "value": -1,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "s1 != s2 cu == (compara adresele!)\ns1 si s2 sunt EGALE\nstrcmp(\"ana\", \"bob\") = -1"
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 27,
+      "explanation": "strcmp(\"bob\", \"ana\"):\n\n'b' (98) vs 'a' (97)\n98 > 97 → strcmp returnează POZITIV\n\n\"bob\" vine DUPĂ \"ana\" în ordine alfabetică.",
+      "memory": [
+        {
+          "name": "s3[0]",
+          "value": "'b' (98)",
+          "type": "char",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "s1[0]",
+          "value": "'a' (97)",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "rez",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": -1
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 28,
+      "explanation": "📌 POZITIV înseamnă s3 > s1 lexicografic.",
+      "memory": [
+        {
+          "name": "rez",
+          "value": 1,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "s1 != s2 cu == (compara adresele!)\ns1 si s2 sunt EGALE\nstrcmp(\"ana\", \"bob\") = -1\nstrcmp(\"bob\", \"ana\") = 1"
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 31,
+      "explanation": "⚠️ ATENȚIE LA MAJUSCULE!\n\nstrcmp(\"ana\", \"Ana\"):\n'a' (cod 97) vs 'A' (cod 65)\n97 > 65 → strcmp returnează POZITIV\n\nMinusculele au coduri ASCII MAI MARI decât majusculele!",
+      "memory": [
+        {
+          "name": "s1[0]",
+          "value": "'a' (97)",
+          "type": "char",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "s4[0]",
+          "value": "'A' (65)",
+          "type": "char",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "rez",
+          "value": 32,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true,
+          "previousValue": 1
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 32,
+      "explanation": "\"ana\" > \"Ana\" lexicografic (minusculele vin DUPĂ majuscule)!\n\nValoarea exactă poate varia, dar e pozitivă.",
+      "memory": [
+        {
+          "name": "rez",
+          "value": 32,
+          "type": "int",
+          "address": "0x2000"
+        }
+      ],
+      "output": "s1 != s2 cu == (compara adresele!)\ns1 si s2 sunt EGALE\nstrcmp(\"ana\", \"bob\") = -1\nstrcmp(\"bob\", \"ana\") = 1\nstrcmp(\"ana\", \"Ana\") = 32"
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 34,
+      "explanation": "📝 REZUMAT - strcmp:\n\n┌──────────────────┬─────────────────────┐\n│ strcmp(s1, s2)   │ Semnificație        │\n├──────────────────┼─────────────────────┤\n│ == 0             │ s1 EGAL cu s2       │\n│ < 0 (negativ)    │ s1 ÎNAINTE de s2    │\n│ > 0 (pozitiv)    │ s1 DUPĂ s2          │\n└──────────────────┴─────────────────────┘\n\n🎯 La BAC: strcmp(s1,s2)==0 pentru egalitate!",
+      "memory": []
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Folosirea == pentru compararea șirurilor",
+      "wrong": "if (s1 == s2)  // Compară ADRESELE, nu conținutul!",
+      "correct": "if (strcmp(s1, s2) == 0)  // Compară CONȚINUTUL",
+      "explanation": "Operatorul == compară adresele de memorie ale șirurilor, nu conținutul lor. Folosește strcmp pentru comparare corectă."
+    },
+    {
+      "description": "Interpretarea greșită a rezultatului strcmp",
+      "wrong": "if (strcmp(s1, s2))  // GRESIT! 0 înseamnă egal, dar 0 e fals!",
+      "correct": "if (strcmp(s1, s2) == 0)  // CORECT! Verificăm explicit",
+      "explanation": "strcmp returnează 0 pentru șiruri egale. Dar 0 în C++ e interpretat ca fals. Verifică EXPLICIT == 0."
+    },
+    {
+      "description": "Ignorarea diferenței majuscule/minuscule",
+      "wrong": "// strcmp(\"Ana\", \"ana\") returnează NEGATIV, nu 0!\n// Deci \"Ana\" != \"ana\" pentru strcmp",
+      "correct": "// Pentru comparare case-insensitive, convertește la același caz\n// sau folosește stricmp/strcasecmp (non-standard)",
+      "explanation": "strcmp este case-sensitive: 'A' (65) ≠ 'a' (97). Majusculele au coduri mai mici, deci vin 'înainte' lexicografic."
+    }
+  ],
+  "summary": "Pentru a compara șiruri în C++, folosește strcmp(s1, s2): returnează 0 dacă sunt egale, negativ dacă s1 vine înainte lexicografic, pozitiv dacă s1 vine după. NU folosi == (compară doar adresele). Atenție: strcmp e case-sensitive - majusculele au coduri ASCII mai mici decât minusculele.",
+  "nextLessonId": "extragere-cuvinte"
+}

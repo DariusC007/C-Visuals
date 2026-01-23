@@ -1,0 +1,890 @@
+{
+  "id": "inserare-stergere",
+  "title": "Inserarea si Stergerea Elementelor din Vector",
+  "version": 1,
+  "category": "tablouri",
+  "difficulty": "mediu",
+  "estimatedMinutes": 25,
+  "objectives": [
+    "Sa inserezi un element pe o pozitie data",
+    "Sa stergi un element de pe o pozitie data",
+    "Sa intelegi deplasarea elementelor in vector"
+  ],
+  "prerequisites": ["parcurgere-vector", "cautare-vector"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int v[10] = {5, 8, 12, 3};\n    int n = 4;\n    int p = 2;\n    int val = 99;\n    \n    // Inserare: deplasam la dreapta\n    for (int i = n; i > p; i--) {\n        v[i] = v[i - 1];\n    }\n    v[p] = val;\n    n++;\n    \n    cout << \"Dupa inserare: \";\n    for (int i = 0; i < n; i++) {\n        cout << v[i] << \" \";\n    }\n    cout << endl;\n    \n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Declaram vectorul v = {5, 8, 12, 3} cu 4 elemente. Capacitatea maxima este 10.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 3, 0, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "n = 4 (avem 4 elemente efective in vector).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 3, 0, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 7,
+      "explanation": "p = 2 (pozitia unde vom insera noul element - indexare de la 0).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 3, 0, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 8,
+      "explanation": "val = 99 (valoarea pe care o vom insera).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 3, 0, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 11,
+      "explanation": "Incepem deplasarea la DREAPTA: i = n = 4. IMPORTANT: Parcurgem de la SFARSIT spre pozitia p!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 3, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "Verificam: i > p? 4 > 2? ADEVARAT! Continuam deplasarea.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 3, 0, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 12,
+      "explanation": "v[4] = v[3] = 3. Mutam elementul de pe pozitia 3 pe pozitia 4.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 3, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3, 4]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "i-- => i = 3. Verificam: 3 > 2? ADEVARAT! Continuam.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 3, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 12,
+      "explanation": "v[3] = v[2] = 12. Mutam elementul de pe pozitia 2 pe pozitia 3.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2, 3]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 11,
+      "explanation": "i-- => i = 2. Verificam: 2 > 2? FALS! Oprim deplasarea. Pozitia 2 este acum libera!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 12, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 14,
+      "explanation": "v[p] = val => v[2] = 99. Punem noul element pe pozitia eliberata!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 4,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 15,
+      "explanation": "n++ => n = 5. IMPORTANT: Dupa inserare, numarul de elemente creste cu 1!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028",
+          "highlighted": true
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 17,
+      "explanation": "Afisam eticheta \"Dupa inserare: \".",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        }
+      ],
+      "output": "Dupa inserare: "
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 18,
+      "explanation": "Bucla de afisare: i = 0.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1038",
+          "highlighted": true
+        }
+      ],
+      "output": "Dupa inserare: "
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 19,
+      "explanation": "Afisam v[0] = 5.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [0]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1038"
+        }
+      ],
+      "output": "Dupa inserare: 5 "
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 18,
+      "explanation": "i++ => i = 1.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1038",
+          "highlighted": true
+        }
+      ],
+      "output": "Dupa inserare: 5 "
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 19,
+      "explanation": "Afisam v[1] = 8.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [1]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1038"
+        }
+      ],
+      "output": "Dupa inserare: 5 8 "
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 18,
+      "explanation": "i++ => i = 2.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1038",
+          "highlighted": true
+        }
+      ],
+      "output": "Dupa inserare: 5 8 "
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 19,
+      "explanation": "Afisam v[2] = 99 - elementul NOU inserat!",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [2]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1038"
+        }
+      ],
+      "output": "Dupa inserare: 5 8 99 "
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 18,
+      "explanation": "i++ => i = 3.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1038",
+          "highlighted": true
+        }
+      ],
+      "output": "Dupa inserare: 5 8 99 "
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 19,
+      "explanation": "Afisam v[3] = 12 (fostul v[2], mutat la dreapta).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [3]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1038"
+        }
+      ],
+      "output": "Dupa inserare: 5 8 99 12 "
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 18,
+      "explanation": "i++ => i = 4.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1038",
+          "highlighted": true
+        }
+      ],
+      "output": "Dupa inserare: 5 8 99 12 "
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 19,
+      "explanation": "Afisam v[4] = 3 (fostul v[3], mutat la dreapta).",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000",
+          "highlightedIndices": [4]
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 4,
+          "type": "int",
+          "address": "0x1038"
+        }
+      ],
+      "output": "Dupa inserare: 5 8 99 12 3 "
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 18,
+      "explanation": "i++ => i = 5. Verificam: 5 < 5? FALS! Am terminat afisarea. Vectorul final: {5, 8, 99, 12, 3}.",
+      "memory": [
+        {
+          "name": "v",
+          "value": [5, 8, 99, 12, 3, 0],
+          "type": "int[]",
+          "address": "0x1000"
+        },
+        {
+          "name": "n",
+          "value": 5,
+          "type": "int",
+          "address": "0x1028"
+        },
+        {
+          "name": "p",
+          "value": 2,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "val",
+          "value": 99,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "i",
+          "value": 5,
+          "type": "int",
+          "address": "0x1038",
+          "highlighted": true
+        }
+      ],
+      "output": "Dupa inserare: 5 8 99 12 3"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Deplasare in directia gresita la inserare",
+      "wrong": "for (int i = p; i < n; i++)\n    v[i] = v[i + 1];  // GRESIT: pierdem elementele!",
+      "correct": "for (int i = n; i > p; i--)\n    v[i] = v[i - 1];  // CORECT: de la sfarsit spre p",
+      "explanation": "La inserare, deplasam de la SFARSIT spre pozitia p. Altfel, am suprascrie elementele inainte de a le muta."
+    },
+    {
+      "description": "Uitarea actualizarii lui n",
+      "wrong": "// Dupa inserare:\nv[p] = val;\n// Am uitat n++!",
+      "correct": "v[p] = val;\nn++;  // IMPORTANT!",
+      "explanation": "Dupa inserare, vectorul are un element in plus. Daca nu incrementam n, afisam incomplet."
+    },
+    {
+      "description": "Verificarea capacitatii vectorului",
+      "wrong": "// Inseram fara sa verificam\nv[p] = val;  // Ce daca n >= dimensiune_maxima?",
+      "correct": "if (n < MAX) {\n    // ... inserare\n    n++;\n}",
+      "explanation": "La examenul de Bac, presupunem de obicei ca este spatiu. In practica, trebuie verificat!"
+    }
+  ],
+  "summary": "La INSERARE: deplasam elementele la DREAPTA (de la n spre p), apoi punem valoarea pe pozitia p si incrementam n. La STERGERE: deplasam elementele la STANGA (de la p spre n) si decrementam n. Regula de aur: directia deplasarii este opusa!",
+  "nextLessonId": "erori-frecvente-vectori"
+}

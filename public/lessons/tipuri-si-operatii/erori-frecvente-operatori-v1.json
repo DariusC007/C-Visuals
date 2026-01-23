@@ -1,0 +1,96 @@
+{
+  "id": "erori-frecvente-operatori",
+  "title": "Erori Frecvente la Bac – Tipuri și Operatori",
+  "version": 1,
+  "category": "tipuri-si-operatii",
+  "difficulty": "mediu",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "Să identifici rapid greșelile tipice cu =, == și împărțirea întreagă",
+    "Să înțelegi cum se schimbă memoria când atribuim din greșeală",
+    "Să corectezi expresii înainte să pierzi puncte la Bac"
+  ],
+  "prerequisites": ["operatori-relationali", "conversii-tip"],
+  "codeTemplate": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 4;\n    if (a = 5) { // greseala: atribuire, nu comparatie\n        cout << \"Bloc if executat\" << endl;\n    }\n\n    int x = 1/2;      // trunchiere neasteptata (rezultat 0)\n    double y = 1.0/2; // versiunea corecta\n\n    cout << \"a devine: \" << a << endl;\n    cout << \"x: \" << x << \" y: \" << y << endl;\n    return 0;\n}",
+  "steps": [
+    {
+      "id": "step-1",
+      "lineNumber": 5,
+      "explanation": "Inițial, a = 4. Pregătim terenul pentru a ilustra greșeala de atribuire în condiție.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-2",
+      "lineNumber": 6,
+      "explanation": "if (a = 5) atribuie 5 lui a. Condiția e evaluată ca 5 (adevărat), deci blocul se execută chiar dacă nu intenționam. Memoria arată că a s-a schimbat fără să vrem.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000", "highlighted": true }
+      ],
+      "output": "Bloc if executat"
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 10,
+      "explanation": "x = 1/2 folosește împărțire întreagă. Rezultatul intermediar este 0, care se stochează în x. Pierdem informația zecimală.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000" },
+        { "name": "x", "value": 0, "type": "int", "address": "0x1004", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 11,
+      "explanation": "y = 1.0/2 folosește cel puțin un operand double, astfel rezultatul corect 0.5 se păstrează.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000" },
+        { "name": "x", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "y", "value": 0.5, "type": "float", "address": "0x1008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 13,
+      "explanation": "Afișăm valoarea lui a care a fost suprascrisă de greșeala = în loc de ==.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000", "highlighted": true },
+        { "name": "x", "value": 0, "type": "int", "address": "0x1004" },
+        { "name": "y", "value": 0.5, "type": "float", "address": "0x1008" }
+      ],
+      "output": "a ramane: 4"
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 14,
+      "explanation": "Afișăm x (trunchiat la 0) și y (corect 0.5) pentru a compara împărțirea întreagă vs reală.",
+      "memory": [
+        { "name": "a", "value": 4, "type": "int", "address": "0x1000" },
+        { "name": "x", "value": 0, "type": "int", "address": "0x1004", "highlighted": true },
+        { "name": "y", "value": 0.5, "type": "float", "address": "0x1008", "highlighted": true }
+      ],
+      "output": "a ramane: 4\nx: 0 y: 0.5"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "description": "Atribuire în loc de comparație în condiții",
+      "wrong": "if (a = 0) cout << 'zero';",
+      "correct": "if (a == 0) cout << 'zero';",
+      "explanation": "Atribuirea rescrie variabila și condiția devine adevărată pentru orice valoare nenulă, ducând la logici greșite."
+    },
+    {
+      "description": "Trunchiere ascunsă la împărțire",
+      "wrong": "double medie = suma / n; // suma si n sunt int",
+      "correct": "double medie = (double)suma / n;",
+      "explanation": "Împărțirea întreagă pierde zecimale. La Bac, media calculată greșit scade puncte."
+    },
+    {
+      "description": "Comparații mixte char-int fără context ASCII",
+      "wrong": "if (c == 1) ...",
+      "correct": "if (c == '1') ...",
+      "explanation": "'1' este 49 în ASCII. Fără ghilimele simple, condiția este aproape sigur falsă."
+    }
+  ],
+  "summary": "Greșelile tipice Bac: = în loc de ==, împărțiri între int-uri și comparații char-int fără ASCII. Urmărește efectul în memorie ca să le depistezi rapid."
+}
