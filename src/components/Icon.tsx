@@ -341,9 +341,9 @@ export function Icon({
     case 'numbers':
       return (
         <svg viewBox="0 0 24 24" {...common}>
-          <text x="4" y="12" fontSize="8" fill={color} stroke="none" fontWeight="bold">12</text>
-          <text x="12" y="20" fontSize="8" fill={color} stroke="none" fontWeight="bold">34</text>
-          <path d="M8 14l8-8" />
+          <text x="2" y="10" fontSize="9" fill={color} stroke="none" fontWeight="bold">12</text>
+          <text x="12" y="21" fontSize="9" fill={color} stroke="none" fontWeight="bold">34</text>
+          <path d="M10 13l6-6" />
         </svg>
       )
     default:

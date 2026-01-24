@@ -48,8 +48,9 @@ export function VariableCell({
   const reducedMotion = prefersReducedMotion()
 
   // Format value for display
+  // Check if char value already has quotes (from lesson data)
   const displayValue = value === null ? 'nedefinit' : 
-    type === 'char' ? `'${value}'` : 
+    type === 'char' ? (typeof value === 'string' && value.startsWith("'") && value.endsWith("'") ? value : `'${value}'`) : 
     String(value)
 
   const ariaLabel = `${name} de tip ${typeLabels[type]} egal cu ${displayValue}`

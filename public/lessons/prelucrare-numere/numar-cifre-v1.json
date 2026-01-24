@@ -76,7 +76,32 @@
     {
       "id": "step-4",
       "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 1: copie = 12345 > 0 ✓\n\nIncrementăm contorul: cnt = 1\nEliminăm ultima cifră: copie = 12345 / 10 = 1234",
+      "explanation": "🔄 ITERAȚIA 1: Verificăm condiția while(copie > 0)\n\ncopie = 12345, deci 12345 > 0 este ADEVĂRAT.\n\nIntrăm în buclă!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "lineNumber": 10,
+      "explanation": "Incrementăm contorul:\ncnt = cnt + 1 = 0 + 1 = 1\n\n💡 Am numărat prima cifră!",
       "memory": [
         {
           "name": "n",
@@ -93,6 +118,57 @@
         },
         {
           "name": "copie",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "Eliminăm ultima cifră:\ncopie = 12345 / 10 = 1234",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 2: Verificăm condiția while(copie > 0)\n\ncopie = 1234, deci 1234 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
           "value": 1234,
           "type": "int",
           "address": "0x1008"
@@ -100,9 +176,9 @@
       ]
     },
     {
-      "id": "step-5",
-      "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 2: copie = 1234 > 0 ✓\n\ncnt = 2\ncopie = 1234 / 10 = 123",
+      "id": "step-8",
+      "lineNumber": 10,
+      "explanation": "Incrementăm contorul:\ncnt = 1 + 1 = 2",
       "memory": [
         {
           "name": "n",
@@ -119,6 +195,57 @@
         },
         {
           "name": "copie",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 11,
+      "explanation": "Eliminăm ultima cifră:\ncopie = 1234 / 10 = 123",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 3: Verificăm condiția while(copie > 0)\n\ncopie = 123, deci 123 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
           "value": 123,
           "type": "int",
           "address": "0x1008"
@@ -126,9 +253,9 @@
       ]
     },
     {
-      "id": "step-6",
-      "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 3: copie = 123 > 0 ✓\n\ncnt = 3\ncopie = 123 / 10 = 12",
+      "id": "step-11",
+      "lineNumber": 10,
+      "explanation": "Incrementăm contorul:\ncnt = 2 + 1 = 3",
       "memory": [
         {
           "name": "n",
@@ -145,6 +272,57 @@
         },
         {
           "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 11,
+      "explanation": "Eliminăm ultima cifră:\ncopie = 123 / 10 = 12",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 4: Verificăm condiția while(copie > 0)\n\ncopie = 12, deci 12 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
           "value": 12,
           "type": "int",
           "address": "0x1008"
@@ -152,9 +330,9 @@
       ]
     },
     {
-      "id": "step-7",
-      "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 4: copie = 12 > 0 ✓\n\ncnt = 4\ncopie = 12 / 10 = 1",
+      "id": "step-14",
+      "lineNumber": 10,
+      "explanation": "Incrementăm contorul:\ncnt = 3 + 1 = 4",
       "memory": [
         {
           "name": "n",
@@ -171,6 +349,57 @@
         },
         {
           "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 11,
+      "explanation": "Eliminăm ultima cifră:\ncopie = 12 / 10 = 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 5: Verificăm condiția while(copie > 0)\n\ncopie = 1, deci 1 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
           "value": 1,
           "type": "int",
           "address": "0x1008"
@@ -178,9 +407,9 @@
       ]
     },
     {
-      "id": "step-8",
-      "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 5: copie = 1 > 0 ✓\n\ncnt = 5\ncopie = 1 / 10 = 0",
+      "id": "step-17",
+      "lineNumber": 10,
+      "explanation": "Incrementăm contorul:\ncnt = 4 + 1 = 5",
       "memory": [
         {
           "name": "n",
@@ -197,6 +426,57 @@
         },
         {
           "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 11,
+      "explanation": "Eliminăm ultima cifră:\ncopie = 1 / 10 = 0\n\n✓ Acum copie = 0, bucla se va opri!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 9,
+      "explanation": "⛔ OPRIRE: Verificăm condiția while(copie > 0)\n\ncopie = 0, deci 0 > 0 este FALS.\n\nIeșim din buclă!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12345,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 5,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
           "value": 0,
           "type": "int",
           "address": "0x1008"
@@ -204,9 +484,9 @@
       ]
     },
     {
-      "id": "step-9",
+      "id": "step-20",
       "lineNumber": 14,
-      "explanation": "⛔ OPRIRE: copie = 0, condiția while este FALSĂ\n\n✓ Rezultat: cnt = 5 cifre\n\n📊 VIZUALIZARE:\n12345 → elimină 5 → cnt=1\n1234  → elimină 4 → cnt=2\n123   → elimină 3 → cnt=3\n12    → elimină 2 → cnt=4\n1     → elimină 1 → cnt=5\n0     → STOP",
+      "explanation": "✓ Rezultat: cnt = 5 cifre\n\n📊 VIZUALIZARE:\n12345 → elimină 5 → cnt=1\n1234  → elimină 4 → cnt=2\n123   → elimină 3 → cnt=3\n12    → elimină 2 → cnt=4\n1     → elimină 1 → cnt=5\n0     → STOP",
       "memory": [
         {
           "name": "n",
@@ -231,7 +511,7 @@
       "output": "Numarul 12345 are 5 cifre"
     },
     {
-      "id": "step-10",
+      "id": "step-21",
       "lineNumber": 14,
       "explanation": "⚠️ ATENȚIE - CAZUL SPECIAL: n = 0\n\nDacă n = 0, bucla while(copie > 0) nu se execută deloc!\nRezultat: cnt = 0 cifre - GREȘIT!\n\n✓ SOLUȚIE pentru n = 0:\nif (n == 0) cnt = 1;\nelse { while(...) }\n\nSau folosește do-while în loc de while.",
       "memory": [

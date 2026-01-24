@@ -50,7 +50,7 @@
     {
       "id": "step-3",
       "lineNumber": 8,
-      "explanation": "⚠️ CAZURI SPECIALE:\n\nn < 2: NU sunt prime!\n• 0: are infinit de divizori (orice număr divide 0)\n• 1: are un singur divizor (doar 1)\n• Numere negative: nu se consideră prime\n\n17 >= 2 → continuăm verificarea normală",
+      "explanation": "⚠️ CAZURI SPECIALE: Verificăm if (n < 2)\n\n17 < 2? FALS → continuăm la else (linia 10)\n\n💡 Dacă n < 2 (0, 1, negativ), ar fi fost NU prim.",
       "memory": [
         {
           "name": "n",
@@ -69,7 +69,7 @@
     {
       "id": "step-4",
       "lineNumber": 11,
-      "explanation": "📌 OPTIMIZARE CRUCIALĂ: d * d <= n\n\nDe ce nu parcurgem până la n?\n\n💡 Dacă n are un divizor d > √n, atunci n/d < √n.\nDeci unul din perechea (d, n/d) este mereu ≤ √n!\n\nPentru n=17: √17 ≈ 4.12\nVerificăm: d=2, d=3, d=4 (pentru că 4*4=16 ≤ 17)\nNU verificăm d=5 (pentru că 5*5=25 > 17)",
+      "explanation": "🔄 ITERAȚIA 1: Inițializăm d = 2\n\n📌 OPTIMIZARE: d * d <= n (nu d <= n)\n\nPentru n=17: √17 ≈ 4.12\nVerificăm doar d=2, 3, 4 (4×4=16≤17)\n\nVerificăm condiția: 2 * 2 = 4 ≤ 17? DA → intrăm în buclă.",
       "memory": [
         {
           "name": "n",
@@ -95,7 +95,7 @@
     {
       "id": "step-5",
       "lineNumber": 12,
-      "explanation": "🔍 d = 2: Verificăm 17 % 2\n\n2 * 2 = 4 ≤ 17 ✓ (continuăm bucla)\n17 % 2 = 1 ≠ 0 → 2 NU este divizor\n\n17 nu e par, deci 2 nu-l divide.",
+      "explanation": "🔍 Testăm dacă n % d == 0:\n\n17 % 2 = 1 ≠ 0 → FALS\n\n2 NU divide 17 (17 e impar). Condiția e falsă, nu intrăm în if.",
       "memory": [
         {
           "name": "n",
@@ -119,8 +119,34 @@
     },
     {
       "id": "step-6",
+      "lineNumber": 11,
+      "explanation": "🔄 ITERAȚIA 2: d devine 3 (d++)\n\nVerificăm condiția: 3 * 3 = 9 ≤ 17? DA → continuăm bucla.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004"
+        },
+        {
+          "name": "d",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
       "lineNumber": 12,
-      "explanation": "🔍 d = 3: Verificăm 17 % 3\n\n3 * 3 = 9 ≤ 17 ✓ (continuăm bucla)\n17 % 3 = 2 ≠ 0 → 3 NU este divizor\n\n17 = 3 × 5 + 2 (restul e 2)",
+      "explanation": "🔍 Testăm dacă n % d == 0:\n\n17 % 3 = 2 ≠ 0 → FALS\n\n3 NU divide 17 (17 = 3×5 + 2). Condiția e falsă, nu intrăm în if.",
       "memory": [
         {
           "name": "n",
@@ -143,9 +169,35 @@
       ]
     },
     {
-      "id": "step-7",
+      "id": "step-8",
+      "lineNumber": 11,
+      "explanation": "🔄 ITERAȚIA 3: d devine 4 (d++)\n\nVerificăm condiția: 4 * 4 = 16 ≤ 17? DA → continuăm bucla.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004"
+        },
+        {
+          "name": "d",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
       "lineNumber": 12,
-      "explanation": "🔍 d = 4: Verificăm 17 % 4\n\n4 * 4 = 16 ≤ 17 ✓ (continuăm bucla)\n17 % 4 = 1 ≠ 0 → 4 NU este divizor\n\n17 = 4 × 4 + 1 (restul e 1)",
+      "explanation": "🔍 Testăm dacă n % d == 0:\n\n17 % 4 = 1 ≠ 0 → FALS\n\n4 NU divide 17 (17 = 4×4 + 1). Condiția e falsă, nu intrăm în if.",
       "memory": [
         {
           "name": "n",
@@ -168,9 +220,9 @@
       ]
     },
     {
-      "id": "step-8",
+      "id": "step-10",
       "lineNumber": 11,
-      "explanation": "⛔ d = 5: Verificăm condiția buclei\n\n5 * 5 = 25 > 17 → FALS!\n\nBucla se oprește. Nu am găsit niciun divizor!",
+      "explanation": "⛔ OPRIRE: d devine 5 (d++)\n\nVerificăm condiția: 5 * 5 = 25 ≤ 17? NU (25 > 17) → FALS\n\nIeșim din for! Nu am găsit niciun divizor între 2 și 4.",
       "memory": [
         {
           "name": "n",
@@ -194,9 +246,29 @@
       ]
     },
     {
-      "id": "step-9",
+      "id": "step-11",
       "lineNumber": 19,
-      "explanation": "✓ REZULTAT: prim = true\n\n17 ESTE PRIM!\n\n📊 VERIFICARE:\n17 % 2 = 1 ✗\n17 % 3 = 2 ✗\n17 % 4 = 1 ✗\n(17 % 5, 17 % 6... nu e nevoie, am verificat până la √17)",
+      "explanation": "✓ Verificăm condiția if (prim):\n\nprim = true → ADEVĂRAT\n\nIntrăm pe ramura if, executăm linia 20.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 17,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "prim",
+          "value": true,
+          "type": "bool",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 20,
+      "explanation": "🎉 REZULTAT: 17 este PRIM!\n\n📊 VERIFICARE COMPLETĂ:\n• Nu am găsit divizori între 2 și 4\n• prim a rămas true\n• Concluzie: 17 are doar divizorii 1 și 17",
       "memory": [
         {
           "name": "n",
@@ -215,9 +287,9 @@
       "output": "17 este PRIM"
     },
     {
-      "id": "step-10",
-      "lineNumber": 19,
-      "explanation": "💡 CONTRA-EXEMPLU: n = 15\n\nd=2: 15 % 2 = 1 ✗\nd=3: 15 % 3 = 0 ✓ → GĂSIT DIVIZOR!\n      prim = false, break\n\nRezultat: 15 NU este prim (15 = 3 × 5)\n\n🎯 La BAC: Optimizarea d*d<=n economisește timp și arată că înțelegi matematica!",
+      "id": "step-13",
+      "lineNumber": 20,
+      "explanation": "💡 CONTRA-EXEMPLU: n = 15\n\nd=2: 15%2=1 ✗\nd=3: 15%3=0 ✓ → GĂSIT DIVIZOR!\n      linia 13: prim = false\n      linia 14: break (oprește bucla)\n\nRezultat: \"15 NU este prim\"\n\n🎯 La BAC: d*d<=n economisește timp și arată că înțelegi matematica!",
       "memory": [
         {
           "name": "n",

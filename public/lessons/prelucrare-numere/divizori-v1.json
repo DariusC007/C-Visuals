@@ -18,215 +18,95 @@
       "lineNumber": 5,
       "explanation": "🎯 Găsim toți divizorii lui n = 12.\n\n📚 DEFINIȚIE: d este DIVIZOR al lui n dacă n se împarte exact la d (restul este 0).\n\nExemple: 3 este divizor al lui 12 (12/3 = 4, rest 0)\n         5 NU este divizor al lui 12 (12/5 = 2, rest 2)",
       "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000",
-          "highlighted": true
-        }
+        { "name": "n", "value": 12, "type": "int", "address": "0x1000", "highlighted": true }
       ]
     },
     {
       "id": "step-2",
-      "lineNumber": 9,
-      "explanation": "📌 STRATEGIA:\n\nVerificăm fiecare număr d de la 1 la n.\nDacă n % d == 0 (restul e 0), atunci d este divizor.\n\n💡 Parcurgem de la 1 la n deoarece:\n• Cel mai mic divizor posibil este 1\n• Cel mai mare divizor posibil este n însuși",
+      "lineNumber": 7,
+      "explanation": "Afișăm antetul pentru listă: \"Divizorii lui n sunt:\".",
       "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 1,
-          "type": "int",
-          "address": "0x1004",
-          "highlighted": true
-        }
-      ]
-    },
-    {
-      "id": "step-3",
-      "lineNumber": 10,
-      "explanation": "🔍 d = 1: Verificăm 12 % 1\n\n12 % 1 = 0 ✓ → 1 este DIVIZOR\n\n💡 1 este întotdeauna divizor al oricărui număr!",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 1,
-          "type": "int",
-          "address": "0x1004",
-          "highlighted": true
-        }
+        { "name": "n", "value": 12, "type": "int", "address": "0x1000" }
       ],
-      "output": "Divizorii lui 12 sunt: 1 "
+      "output": "Divizorii lui 12 sunt: "
     },
-    {
-      "id": "step-4",
-      "lineNumber": 10,
-      "explanation": "🔍 d = 2: Verificăm 12 % 2\n\n12 % 2 = 0 ✓ → 2 este DIVIZOR\n\n(12 / 2 = 6, exact)",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 2,
-          "type": "int",
-          "address": "0x1004",
-          "highlighted": true
-        }
-      ],
-      "output": "Divizorii lui 12 sunt: 1 2 "
-    },
-    {
-      "id": "step-5",
-      "lineNumber": 10,
-      "explanation": "🔍 d = 3: Verificăm 12 % 3\n\n12 % 3 = 0 ✓ → 3 este DIVIZOR\n\n(12 / 3 = 4, exact)",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 3,
-          "type": "int",
-          "address": "0x1004",
-          "highlighted": true
-        }
-      ],
-      "output": "Divizorii lui 12 sunt: 1 2 3 "
-    },
-    {
-      "id": "step-6",
-      "lineNumber": 10,
-      "explanation": "🔍 d = 4: Verificăm 12 % 4\n\n12 % 4 = 0 ✓ → 4 este DIVIZOR\n\n(12 / 4 = 3, exact)",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 4,
-          "type": "int",
-          "address": "0x1004",
-          "highlighted": true
-        }
-      ],
-      "output": "Divizorii lui 12 sunt: 1 2 3 4 "
-    },
-    {
-      "id": "step-7",
-      "lineNumber": 10,
-      "explanation": "🔍 d = 5: Verificăm 12 % 5\n\n12 % 5 = 2 ≠ 0 ✗ → 5 NU este divizor\n\n(12 / 5 = 2 rest 2)",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 5,
-          "type": "int",
-          "address": "0x1004"
-        }
-      ],
-      "output": "Divizorii lui 12 sunt: 1 2 3 4 "
-    },
-    {
-      "id": "step-8",
-      "lineNumber": 10,
-      "explanation": "🔍 d = 6: Verificăm 12 % 6\n\n12 % 6 = 0 ✓ → 6 este DIVIZOR\n\n(12 / 6 = 2, exact)",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 6,
-          "type": "int",
-          "address": "0x1004",
-          "highlighted": true
-        }
-      ],
-      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 "
-    },
-    {
-      "id": "step-9",
-      "lineNumber": 10,
-      "explanation": "🔍 d = 7, 8, 9, 10, 11: Verificăm pe rând\n\n12 % 7 = 5 ≠ 0 ✗\n12 % 8 = 4 ≠ 0 ✗\n12 % 9 = 3 ≠ 0 ✗\n12 % 10 = 2 ≠ 0 ✗\n12 % 11 = 1 ≠ 0 ✗\n\nNiciun divizor găsit între 7 și 11.",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 11,
-          "type": "int",
-          "address": "0x1004"
-        }
-      ],
-      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 "
-    },
-    {
-      "id": "step-10",
-      "lineNumber": 10,
-      "explanation": "🔍 d = 12: Verificăm 12 % 12\n\n12 % 12 = 0 ✓ → 12 este DIVIZOR\n\n💡 n este întotdeauna divizor al lui însuși!",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        },
-        {
-          "name": "d",
-          "value": 12,
-          "type": "int",
-          "address": "0x1004",
-          "highlighted": true
-        }
-      ],
-      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 12 "
-    },
-    {
-      "id": "step-11",
-      "lineNumber": 14,
-      "explanation": "✓ REZULTAT: Divizorii lui 12 sunt: 1, 2, 3, 4, 6, 12\n\n📊 OBSERVAȚII:\n• 12 are 6 divizori\n• Divizorii vin în perechi: 1×12, 2×6, 3×4\n• 1 și n sunt mereu divizori (numere triviale)\n\n🎯 OPTIMIZARE (pentru BAC avansat):\nPutem verifica doar până la √n (≈3.46 pentru 12)\nDacă d este divizor, atunci și n/d este divizor!",
-      "memory": [
-        {
-          "name": "n",
-          "value": 12,
-          "type": "int",
-          "address": "0x1000"
-        }
-      ],
-      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 12 "
-    }
+    { "id": "step-3", "lineNumber": 9, "explanation": "Iterația 1: d = 1 → Verificăm condiția d <= n → 1 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 1, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-4", "lineNumber": 10, "explanation": "Testăm n % d: 12 % 1 = 0 ✓ → 1 este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 1, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-5", "lineNumber": 11, "explanation": "Afișăm divizorul curent: d (valoare validă).",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 1, "type": "int", "address": "0x1004", "highlighted": true } ],
+      "output": "Divizorii lui 12 sunt: 1 " },
+    { "id": "step-6", "lineNumber": 9, "explanation": "Iterația 2: d = 2 → 2 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 2, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-7", "lineNumber": 10, "explanation": "12 % 2 = 0 ✓ → 2 este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 2, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-8", "lineNumber": 11, "explanation": "Afișăm divizorul curent în listă: d.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 2, "type": "int", "address": "0x1004", "highlighted": true } ],
+      "output": "Divizorii lui 12 sunt: 1 2 " },
+    { "id": "step-9", "lineNumber": 9, "explanation": "Iterația 3: d = 3 → 3 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 3, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-10", "lineNumber": 10, "explanation": "12 % 3 = 0 ✓ → 3 este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 3, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-11", "lineNumber": 11, "explanation": "Afișăm pe ecran divizorul valid: d.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 3, "type": "int", "address": "0x1004", "highlighted": true } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 " },
+    { "id": "step-12", "lineNumber": 9, "explanation": "Iterația 4: d = 4 → 4 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 4, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-13", "lineNumber": 10, "explanation": "12 % 4 = 0 ✓ → 4 este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 4, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-14", "lineNumber": 11, "explanation": "Tipărim divizorul găsit pentru n: d.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 4, "type": "int", "address": "0x1004", "highlighted": true } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 " },
+    { "id": "step-15", "lineNumber": 9, "explanation": "Iterația 5: d = 5 → 5 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 5, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-16", "lineNumber": 10, "explanation": "12 % 5 = 2 ≠ 0 ✗ → 5 NU este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 5, "type": "int", "address": "0x1004" } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 " },
+    { "id": "step-17", "lineNumber": 9, "explanation": "Iterația 6: d = 6 → 6 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 6, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-18", "lineNumber": 10, "explanation": "12 % 6 = 0 ✓ → 6 este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 6, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-19", "lineNumber": 11, "explanation": "Afișăm divizorul confirmat la această iterație: d.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 6, "type": "int", "address": "0x1004", "highlighted": true } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 " },
+    { "id": "step-20", "lineNumber": 9, "explanation": "Iterația 7: d = 7 → 7 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 7, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-21", "lineNumber": 10, "explanation": "12 % 7 = 5 ≠ 0 ✗ → 7 NU este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 7, "type": "int", "address": "0x1004" } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 " },
+    { "id": "step-22", "lineNumber": 9, "explanation": "Iterația 8: d = 8 → 8 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 8, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-23", "lineNumber": 10, "explanation": "12 % 8 = 4 ≠ 0 ✗ → 8 NU este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 8, "type": "int", "address": "0x1004" } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 " },
+    { "id": "step-24", "lineNumber": 9, "explanation": "Iterația 9: d = 9 → 9 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 9, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-25", "lineNumber": 10, "explanation": "12 % 9 = 3 ≠ 0 ✗ → 9 NU este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 9, "type": "int", "address": "0x1004" } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 " },
+    { "id": "step-26", "lineNumber": 9, "explanation": "Iterația 10: d = 10 → 10 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 10, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-27", "lineNumber": 10, "explanation": "12 % 10 = 2 ≠ 0 ✗ → 10 NU este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 10, "type": "int", "address": "0x1004" } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 " },
+    { "id": "step-28", "lineNumber": 9, "explanation": "Iterația 11: d = 11 → 11 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 11, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-29", "lineNumber": 10, "explanation": "12 % 11 = 1 ≠ 0 ✗ → 11 NU este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 11, "type": "int", "address": "0x1004" } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 " },
+    { "id": "step-30", "lineNumber": 9, "explanation": "Iterația 12: d = 12 → 12 <= 12 este ADEVĂRAT.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 12, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-31", "lineNumber": 10, "explanation": "12 % 12 = 0 ✓ → 12 este divizor.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 12, "type": "int", "address": "0x1004", "highlighted": true } ] },
+    { "id": "step-32", "lineNumber": 11, "explanation": "Afișăm ultimul divizor valid din parcurgere: d.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" }, { "name": "d", "value": 12, "type": "int", "address": "0x1004", "highlighted": true } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 12 " },
+    { "id": "step-33", "lineNumber": 9, "explanation": "⛔ OPRIRE: d devine 13 → 13 <= 12 este FALS. Ieșim din for.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" } ] },
+    { "id": "step-34", "lineNumber": 14, "explanation": "✓ REZULTAT: Divizorii lui 12 sunt: 1, 2, 3, 4, 6, 12. Observații: perechi (1×12, 2×6, 3×4); 1 și n sunt triviale.",
+      "memory": [ { "name": "n", "value": 12, "type": "int", "address": "0x1000" } ],
+      "output": "Divizorii lui 12 sunt: 1 2 3 4 6 12 " }
   ],
   "commonMistakes": [
     {

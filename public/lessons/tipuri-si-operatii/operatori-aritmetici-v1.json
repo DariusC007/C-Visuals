@@ -28,7 +28,7 @@
     {
       "id": "step-3",
       "lineNumber": 5,
-      "explanation": "Declarăm și inițializăm două variabile întregi: a = 17 și b = 5. Acestea vor fi operanzii noștri.",
+      "explanation": "Declarăm și inițializăm două variabile întregi: a = 17 și b = 5. Aceștia vor fi operanzii noștri.",
       "memory": [
         {
           "name": "a",

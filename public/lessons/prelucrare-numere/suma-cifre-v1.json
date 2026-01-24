@@ -49,8 +49,27 @@
     },
     {
       "id": "step-3",
+      "lineNumber": 8,
+      "explanation": "🔄 ITERAȚIA 1: Verificăm condiția while(n > 0)\n\nn = 1234, deci 1234 > 0 este ADEVĂRAT.\n\nIntrăm în buclă!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-4",
       "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 1: n = 1234\n\nPas 1: Extragem ultima cifră\nc = 1234 % 10 = 4",
+      "explanation": "📌 OPERAȚIA CHEIE #1: Extragem ultima cifră\n\nc = n % 10\nc = 1234 % 10 = 4",
       "memory": [
         {
           "name": "n",
@@ -74,9 +93,9 @@
       ]
     },
     {
-      "id": "step-4",
+      "id": "step-5",
       "lineNumber": 10,
-      "explanation": "Pas 2: Adunăm cifra la sumă\nsuma = suma + c\nsuma = 0 + 4 = 4\n\n📊 Suma parțială: 4",
+      "explanation": "Adunăm cifra la sumă\nsuma = suma + c\nsuma = 0 + 4 = 4\n\n📊 Suma parțială: 4",
       "memory": [
         {
           "name": "n",
@@ -100,9 +119,9 @@
       ]
     },
     {
-      "id": "step-5",
+      "id": "step-6",
       "lineNumber": 11,
-      "explanation": "Pas 3: Eliminăm ultima cifră\nn = 1234 / 10 = 123",
+      "explanation": "Eliminăm ultima cifră\nn = 1234 / 10 = 123",
       "memory": [
         {
           "name": "n",
@@ -116,17 +135,74 @@
           "value": 4,
           "type": "int",
           "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008"
         }
       ]
     },
     {
-      "id": "step-6",
-      "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 2: n = 123\n\nc = 123 % 10 = 3\nsuma = 4 + 3 = 7\nn = 123 / 10 = 12\n\n📊 Suma parțială: 4 + 3 = 7",
+      "id": "step-7",
+      "lineNumber": 8,
+      "explanation": "🔄 ITERAȚIA 2: Verificăm condiția while(n > 0)\n\nn = 123, deci 123 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
       "memory": [
         {
           "name": "n",
-          "value": 12,
+          "value": 123,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 9,
+      "explanation": "Extragem ultima cifră:\nc = 123 % 10 = 3",
+      "memory": [
+        {
+          "name": "n",
+          "value": 123,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 10,
+      "explanation": "Adunăm cifra la sumă:\nsuma = 4 + 3 = 7\n\n📊 Suma parțială: 4 + 3 = 7",
+      "memory": [
+        {
+          "name": "n",
+          "value": 123,
           "type": "int",
           "address": "0x1000"
         },
@@ -146,13 +222,90 @@
       ]
     },
     {
-      "id": "step-7",
-      "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 3: n = 12\n\nc = 12 % 10 = 2\nsuma = 7 + 2 = 9\nn = 12 / 10 = 1\n\n📊 Suma parțială: 4 + 3 + 2 = 9",
+      "id": "step-10",
+      "lineNumber": 11,
+      "explanation": "Eliminăm ultima cifră:\nn = 123 / 10 = 12",
       "memory": [
         {
           "name": "n",
-          "value": 1,
+          "value": 12,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 7,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 8,
+      "explanation": "🔄 ITERAȚIA 3: Verificăm condiția while(n > 0)\n\nn = 12, deci 12 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 7,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 9,
+      "explanation": "Extragem ultima cifră:\nc = 12 % 10 = 2",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 7,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 10,
+      "explanation": "Adunăm cifra la sumă:\nsuma = 7 + 2 = 9\n\n📊 Suma parțială: 4 + 3 + 2 = 9",
+      "memory": [
+        {
+          "name": "n",
+          "value": 12,
           "type": "int",
           "address": "0x1000"
         },
@@ -172,13 +325,90 @@
       ]
     },
     {
-      "id": "step-8",
-      "lineNumber": 9,
-      "explanation": "🔄 ITERAȚIA 4: n = 1\n\nc = 1 % 10 = 1\nsuma = 9 + 1 = 10\nn = 1 / 10 = 0\n\n📊 Suma finală: 4 + 3 + 2 + 1 = 10",
+      "id": "step-14",
+      "lineNumber": 11,
+      "explanation": "Eliminăm ultima cifră:\nn = 12 / 10 = 1",
       "memory": [
         {
           "name": "n",
-          "value": 0,
+          "value": 1,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 9,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 8,
+      "explanation": "🔄 ITERAȚIA 4: Verificăm condiția while(n > 0)\n\nn = 1, deci 1 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 9,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 9,
+      "explanation": "Extragem ultima cifră:\nc = 1 % 10 = 1\n\n💡 Când n are o singură cifră, n % 10 returnează chiar acea cifră!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 9,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 10,
+      "explanation": "Adunăm cifra la sumă:\nsuma = 9 + 1 = 10\n\n📊 Suma finală: 4 + 3 + 2 + 1 = 10",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1,
           "type": "int",
           "address": "0x1000"
         },
@@ -198,9 +428,54 @@
       ]
     },
     {
-      "id": "step-9",
+      "id": "step-18",
+      "lineNumber": 11,
+      "explanation": "Eliminăm ultima cifră:\nn = 1 / 10 = 0\n\n✓ Acum n = 0, bucla se va opri!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 0,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 8,
+      "explanation": "⛔ OPRIRE: Verificăm condiția while(n > 0)\n\nn = 0, deci 0 > 0 este FALS.\n\nIeșim din buclă!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 0,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x1004"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
       "lineNumber": 14,
-      "explanation": "⛔ OPRIRE: n = 0\n\n✓ Rezultat final: suma = 10\n\n📊 VIZUALIZARE COMPLETĂ:\n1234: extrage 4 → suma = 0 + 4 = 4\n123:  extrage 3 → suma = 4 + 3 = 7\n12:   extrage 2 → suma = 7 + 2 = 9\n1:    extrage 1 → suma = 9 + 1 = 10\n\n🎯 Suma cifrelor lui 1234 este 10",
+      "explanation": "✓ Rezultat final: suma = 10\n\n📊 VIZUALIZARE COMPLETĂ:\n1234: extrage 4 → suma = 0 + 4 = 4\n123:  extrage 3 → suma = 4 + 3 = 7\n12:   extrage 2 → suma = 7 + 2 = 9\n1:    extrage 1 → suma = 9 + 1 = 10\n\n🎯 Suma cifrelor lui 1234 este 10",
       "memory": [
         {
           "name": "suma",

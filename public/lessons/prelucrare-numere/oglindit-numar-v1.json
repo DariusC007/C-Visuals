@@ -75,8 +75,33 @@
     },
     {
       "id": "step-4",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 1: Verificăm condiția while(copie > 0)\n\ncopie = 1234, deci 1234 > 0 este ADEVĂRAT.\n\nIntrăm în buclă!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-5",
       "lineNumber": 10,
-      "explanation": "🔄 ITERAȚIA 1: copie = 1234\n\nExtragem ultima cifră:\nc = 1234 % 10 = 4",
+      "explanation": "Extragem ultima cifră:\nc = 1234 % 10 = 4",
       "memory": [
         {
           "name": "n",
@@ -106,7 +131,7 @@
       ]
     },
     {
-      "id": "step-5",
+      "id": "step-6",
       "lineNumber": 11,
       "explanation": "📌 FORMULA MAGICĂ: ogl = ogl * 10 + c\n\nogl = 0 * 10 + 4 = 0 + 4 = 4\n\n💡 Explicație:\n• ogl * 10 face loc pentru noua cifră (mută cifrele existente la stânga)\n• + c adaugă noua cifră în dreapta\n\n📊 Oglinditul construit: 4",
       "memory": [
@@ -138,7 +163,7 @@
       ]
     },
     {
-      "id": "step-6",
+      "id": "step-7",
       "lineNumber": 12,
       "explanation": "Eliminăm cifra procesată:\ncopie = 1234 / 10 = 123",
       "memory": [
@@ -160,13 +185,82 @@
           "type": "int",
           "address": "0x1008",
           "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x100C"
         }
       ]
     },
     {
-      "id": "step-7",
+      "id": "step-8",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 2: Verificăm condiția while(copie > 0)\n\ncopie = 123, deci 123 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 4,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-9",
       "lineNumber": 10,
-      "explanation": "🔄 ITERAȚIA 2: copie = 123\n\nc = 123 % 10 = 3\nogl = 4 * 10 + 3 = 40 + 3 = 43\n\n📊 Construcție:\n4 → 4*10=40 → 40+3=43",
+      "explanation": "Extragem ultima cifră:\nc = 123 % 10 = 3",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 11,
+      "explanation": "Construim oglinditul:\nogl = 4 * 10 + 3 = 40 + 3 = 43\n\n📊 Construcție: 4 → 4*10=40 → 40+3=43",
       "memory": [
         {
           "name": "n",
@@ -183,6 +277,69 @@
         },
         {
           "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 12,
+      "explanation": "Eliminăm cifra procesată:\ncopie = 123 / 10 = 12",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 43,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 3: Verificăm condiția while(copie > 0)\n\ncopie = 12, deci 12 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 43,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
           "value": 12,
           "type": "int",
           "address": "0x1008"
@@ -196,9 +353,41 @@
       ]
     },
     {
-      "id": "step-8",
+      "id": "step-13",
       "lineNumber": 10,
-      "explanation": "🔄 ITERAȚIA 3: copie = 12\n\nc = 12 % 10 = 2\nogl = 43 * 10 + 2 = 430 + 2 = 432\n\n📊 Construcție:\n43 → 43*10=430 → 430+2=432",
+      "explanation": "Extragem ultima cifră:\nc = 12 % 10 = 2",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 43,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 11,
+      "explanation": "Construim oglinditul:\nogl = 43 * 10 + 2 = 430 + 2 = 432\n\n📊 Construcție: 43 → 43*10=430 → 430+2=432",
       "memory": [
         {
           "name": "n",
@@ -215,6 +404,69 @@
         },
         {
           "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 12,
+      "explanation": "Eliminăm cifra procesată:\ncopie = 12 / 10 = 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 432,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 9,
+      "explanation": "🔄 ITERAȚIA 4: Verificăm condiția while(copie > 0)\n\ncopie = 1, deci 1 > 0 este ADEVĂRAT.\n\nContinuăm bucla!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 432,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
           "value": 1,
           "type": "int",
           "address": "0x1008"
@@ -228,9 +480,41 @@
       ]
     },
     {
-      "id": "step-9",
+      "id": "step-17",
       "lineNumber": 10,
-      "explanation": "🔄 ITERAȚIA 4: copie = 1\n\nc = 1 % 10 = 1\nogl = 432 * 10 + 1 = 4320 + 1 = 4321\n\n📊 Construcție finală:\n432 → 432*10=4320 → 4320+1=4321",
+      "explanation": "Extragem ultima cifră:\nc = 1 % 10 = 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 432,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 11,
+      "explanation": "Construim oglinditul:\nogl = 432 * 10 + 1 = 4320 + 1 = 4321\n\n📊 Construcție finală: 432 → 432*10=4320 → 4320+1=4321",
       "memory": [
         {
           "name": "n",
@@ -247,7 +531,7 @@
         },
         {
           "name": "copie",
-          "value": 0,
+          "value": 1,
           "type": "int",
           "address": "0x1008"
         },
@@ -260,9 +544,66 @@
       ]
     },
     {
-      "id": "step-10",
+      "id": "step-19",
+      "lineNumber": 12,
+      "explanation": "Eliminăm cifra procesată:\ncopie = 1 / 10 = 0\n\n✓ Acum copie = 0, bucla se va opri!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4321,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x100C"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 9,
+      "explanation": "⛔ OPRIRE: Verificăm condiția while(copie > 0)\n\ncopie = 0, deci 0 > 0 este FALS.\n\nIeșim din buclă!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4321,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
       "lineNumber": 15,
-      "explanation": "⛔ OPRIRE: copie = 0\n\n✓ Rezultat: ogl = 4321\n\n📊 VIZUALIZARE COMPLETĂ:\n\nOriginal:  1 2 3 4\n           ↓ ↓ ↓ ↓\nOglindit:  4 3 2 1\n\nPași de construcție:\n0     → + 4 = 4\n4     → *10 + 3 = 43\n43    → *10 + 2 = 432\n432   → *10 + 1 = 4321",
+      "explanation": "✓ Rezultat: ogl = 4321\n\n📊 VIZUALIZARE COMPLETĂ:\n\nOriginal:  1 2 3 4\n           ↓ ↓ ↓ ↓\nOglindit:  4 3 2 1\n\nPași de construcție:\n0     → + 4 = 4\n4     → *10 + 3 = 43\n43    → *10 + 2 = 432\n432   → *10 + 1 = 4321",
       "memory": [
         {
           "name": "n",
@@ -278,7 +619,28 @@
           "highlighted": true
         }
       ],
-      "output": "Numarul: 1234\nOglinditul: 4321"
+      "output": "Numarul: 1234"
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 16,
+      "explanation": "Afișăm oglinditul construit la final.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1234,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "ogl",
+          "value": 4321,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        }
+      ],
+      "output": "Oglinditul: 4321"
     }
   ],
   "commonMistakes": [

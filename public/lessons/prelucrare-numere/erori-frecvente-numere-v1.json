@@ -16,7 +16,7 @@
     {
       "id": "step-1",
       "lineNumber": 5,
-      "explanation": "🎯 În această lecție analizăm ERORILE FRECVENTE la BAC în problemele cu numere.\n\n⚠️ Aceste greșeli costă MULTE PUNCTE!\n\nVom folosi n = 1230 (are un ZERO la final - caz special important!).",
+      "explanation": "Inițializăm n = 1230 (numărul pe care îl analizăm)\n\nÎn acest exemplu vom vedea erori frecvente și codul CORECT!",
       "memory": [
         {
           "name": "n",
@@ -30,7 +30,7 @@
     {
       "id": "step-2",
       "lineNumber": 8,
-      "explanation": "❌ EROARE #1: NEINIȚIALIZAREA VARIABILELOR\n\n⚠️ GREȘIT:\nint cnt;     // Valoare ALEATOARE (garbage)!\nint suma;    // Poate fi 234567 sau orice!\n\n✓ CORECT:\nint cnt = 0;   // Pornește de la 0\nint suma = 0;  // Pornește de la 0\n\n💡 La BAC: Variabilele TREBUIE inițializate!",
+      "explanation": "❌ EROARE #1: NEINIȚIALIZAREA VARIABILELOR\n\nInițializăm contorul: int cnt = 0\n\n⚠️ GREȘIT: int cnt; (valoare ALEATOARE!)\n✓ CORECT: int cnt = 0; (pornește de la 0)\n\n💡 La BAC: Variabilele TREBUIE inițializate!",
       "memory": [
         {
           "name": "n",
@@ -44,6 +44,25 @@
           "type": "int",
           "address": "0x1004",
           "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "Inițializăm suma: int suma = 0\n\n⚠️ GREȘIT: int suma; (poate fi 234567 sau orice!)\n✓ CORECT: int suma = 0; (pornește de la 0)",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
         },
         {
           "name": "suma",
@@ -55,15 +74,27 @@
       ]
     },
     {
-      "id": "step-3",
+      "id": "step-4",
       "lineNumber": 10,
-      "explanation": "❌ EROARE #2: MODIFICAREA VALORII ORIGINALE\n\n⚠️ GREȘIT:\nwhile (n > 0) { ... n = n / 10; }\ncout << n;  // Afișează 0, nu 1230!\n\n✓ CORECT:\nint copie = n;  // Salvează originalul!\nwhile (copie > 0) { ... copie = copie / 10; }\ncout << n;  // Afișează 1230 corect!",
+      "explanation": "❌ EROARE #2: MODIFICAREA VALORII ORIGINALE\n\nCreăm copie: int copie = n\n\n⚠️ GREȘIT:\nwhile (n > 0) { ... n = n / 10; }\ncout << n;  // Afișează 0, nu 1230!\n\n✓ CORECT:\nint copie = n;  // Salvează originalul!\nwhile (copie > 0) { ... copie = copie / 10; }\ncout << n;  // Afișează 1230 corect!",
       "memory": [
         {
           "name": "n",
           "value": 1230,
           "type": "int",
           "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
         },
         {
           "name": "copie",
@@ -75,26 +106,63 @@
       ]
     },
     {
-      "id": "step-4",
+      "id": "step-5",
       "lineNumber": 12,
-      "explanation": "❌ EROARE #3: CAZUL n = 0\n\n⚠️ Pentru n = 0:\nwhile (n > 0) - bucla NU se execută deloc!\nRezultat: cnt = 0 cifre - GREȘIT!\n\n✓ CORECT: 0 are 1 cifră!\nif (n == 0) cnt = 1;\nelse { while... }\n\nSau folosește do-while.",
+      "explanation": "🔄 ITERAȚIA 1: Verificăm condiția while (copie > 0)\n\ncopie = 1230, deci 1230 > 0 este ADEVĂRAT → intrăm în buclă.\n\n❌ EROARE #3: CAZUL n = 0\nDacă n = 0, while (copie > 0) nu se execută deloc!\nRezultat: cnt = 0 cifre - GREȘIT! (0 are 1 cifră)",
       "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        },
         {
           "name": "copie",
           "value": 1230,
           "type": "int",
-          "address": "0x100C"
+          "address": "0x100C",
+          "highlighted": true
         }
       ]
     },
     {
-      "id": "step-5",
+      "id": "step-6",
       "lineNumber": 13,
-      "explanation": "🔄 Procesăm n = 1230\n\nIterația 1: c = 1230 % 10 = 0 (cifra zero!)\nsuma = 0 + 0 = 0\ncnt = 1\ncopie = 1230 / 10 = 123\n\n💡 Zero-ul de la final SE NUMĂRĂ la cifre, dar NU adaugă la sumă.",
+      "explanation": "Extragem ultima cifră:\nc = copie % 10 = 1230 % 10 = 0 (cifra zero!)\n\n💡 Zero-ul de la final SE NUMĂRĂ la cifre!",
       "memory": [
         {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
           "name": "copie",
-          "value": 123,
+          "value": 1230,
           "type": "int",
           "address": "0x100C"
         },
@@ -104,6 +172,64 @@
           "type": "int",
           "address": "0x1010",
           "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "lineNumber": 14,
+      "explanation": "Adunăm cifra la sumă:\nsuma = suma + c = 0 + 0 = 0",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 0,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 1230,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 0,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "lineNumber": 15,
+      "explanation": "Incrementăm contorul de cifre:\ncnt++ → cnt devine 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
         },
         {
           "name": "suma",
@@ -112,17 +238,555 @@
           "address": "0x1008"
         },
         {
-          "name": "cnt",
-          "value": 1,
+          "name": "copie",
+          "value": 1230,
           "type": "int",
-          "address": "0x1004"
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 0,
+          "type": "int",
+          "address": "0x1010"
         }
       ]
     },
     {
-      "id": "step-6",
+      "id": "step-9",
+      "lineNumber": 16,
+      "explanation": "❌ EROARE #4: ORDINEA OPERAȚIILOR\n\nElimin cifra:\ncopie = copie / 10 = 1230 / 10 = 123\n\n⚠️ GREȘIT:\ncopie = copie / 10;  // Mai întâi elimină\nc = copie % 10;      // Apoi extrage cifra GREȘITĂ!\n\n✓ CORECT:\nc = copie % 10;      // Mai întâi extrage\ncopie = copie / 10;  // Apoi elimină",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 0,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 12,
+      "explanation": "🔄 ITERAȚIA 2: while (copie > 0)\n\n123 > 0? DA → continuăm",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 0,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
       "lineNumber": 13,
-      "explanation": "Iterația 2-4: Procesăm restul cifrelor\n\nc = 3: suma = 0+3=3, cnt=2, copie=12\nc = 2: suma = 3+2=5, cnt=3, copie=1\nc = 1: suma = 5+1=6, cnt=4, copie=0\n\n✓ Rezultat: 4 cifre, suma = 6",
+      "explanation": "Extragem cifra 3:\nc = 123 % 10 = 3",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 0,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1010",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 14,
+      "explanation": "Adunăm cifra la sumă:\nsuma = 0 + 3 = 3",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 1,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 15,
+      "explanation": "Incrementăm contorul:\ncnt++ → cnt = 2",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 123,
+          "type": "int",
+          "address": "0x1000C"
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 16,
+      "explanation": "Eliminăm cifra procesată:\ncopie = 123 / 10 = 12",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 12,
+      "explanation": "🔄 ITERAȚIA 3: while (copie > 0)\n\n12 > 0? DA → continuăm",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 3,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 13,
+      "explanation": "Extragem cifra 2:\nc = 12 % 10 = 2",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1010",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 14,
+      "explanation": "Adunăm cifra la sumă:\nsuma = 3 + 2 = 5",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 2,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 5,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 15,
+      "explanation": "Incrementăm contorul:\ncnt++ → cnt = 3",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 5,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 12,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 16,
+      "explanation": "Eliminăm cifra procesată:\ncopie = 12 / 10 = 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 5,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 12,
+      "explanation": "🔄 ITERAȚIA 4: while (copie > 0)\n\n1 > 0? DA → continuăm (ultima cifră!)",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 5,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 2,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 13,
+      "explanation": "Extragem cifra 1:\nc = 1 % 10 = 1",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 5,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1010",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 14,
+      "explanation": "Adunăm cifra la sumă:\nsuma = 5 + 1 = 6",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 3,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 1,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 15,
+      "explanation": "Incrementăm contorul:\ncnt++ → cnt = 4 (toate cele 4 cifre!)",
       "memory": [
         {
           "name": "n",
@@ -141,47 +805,26 @@
           "name": "suma",
           "value": 6,
           "type": "int",
-          "address": "0x1008",
-          "highlighted": true
+          "address": "0x1008"
         },
         {
           "name": "copie",
-          "value": 0,
+          "value": 1,
           "type": "int",
           "address": "0x100C"
-        }
-      ],
-      "output": "n = 1230\nCifre: 4\nSuma: 6"
-    },
-    {
-      "id": "step-7",
-      "lineNumber": 19,
-      "explanation": "❌ EROARE #4: ORDINEA OPERAȚIILOR\n\n⚠️ GREȘIT:\nn = n / 10;      // Prima elimini\nint c = n % 10;  // Apoi extragi - GRESIT!\n\n✓ CORECT:\nint c = n % 10;  // Prima extragi\nn = n / 10;      // Apoi elimini\n\n💡 Dacă elimini prima, pierzi cifra!",
-      "memory": [
+        },
         {
-          "name": "n",
-          "value": 1230,
+          "name": "c",
+          "value": 1,
           "type": "int",
-          "address": "0x1000"
+          "address": "0x1010"
         }
       ]
     },
     {
-      "id": "step-8",
-      "lineNumber": 19,
-      "explanation": "❌ EROARE #5: VERIFICARE NUMĂR PRIM pentru 0 și 1\n\n⚠️ GREȘIT:\nfor (d = 2; d * d <= n; d++)\n  if (n % d == 0) prim = false;\n// Pentru n=1: bucla nu ruleaza, prim=true - GRESIT!\n\n✓ CORECT:\nif (n < 2) prim = false;  // 0 si 1 NU sunt prime!\nelse { for (d = 2; ...) }\n\n💡 2 este cel mai mic număr prim!",
-      "memory": []
-    },
-    {
-      "id": "step-9",
-      "lineNumber": 19,
-      "explanation": "❌ EROARE #6: INTERVAL GREȘIT LA DIVIZORI\n\n⚠️ GREȘIT:\nfor (d = 0; d <= n; d++)  // d=0 cauzeaza eroare!\n  if (n % d == 0)\n\nfor (d = 1; d < n; d++)   // Ratezi pe n!\n\n✓ CORECT:\nfor (d = 1; d <= n; d++)  // De la 1 la n inclusiv!\n  if (n % d == 0)",
-      "memory": []
-    },
-    {
-      "id": "step-10",
-      "lineNumber": 19,
-      "explanation": "📝 REZUMAT - ERORI DE EVITAT LA BAC:\n\n❌ Variabile neinițializate → ✓ int x = 0;\n❌ Modifici originalul → ✓ copie = n;\n❌ Uiți cazul n=0 → ✓ if (n==0) tratează separat\n❌ Ordinea greșită → ✓ extrage APOI elimină\n❌ 0,1 sunt prime → ✓ if (n<2) prim=false\n❌ Interval greșit → ✓ d=1 la n, NU d=0\n\n🎯 Aceste erori costă 1-2 puncte fiecare la BAC!",
+      "id": "step-24",
+      "lineNumber": 16,
+      "explanation": "Eliminăm cifra procesată:\ncopie = 1 / 10 = 0",
       "memory": [
         {
           "name": "n",
@@ -200,6 +843,173 @@
           "value": 6,
           "type": "int",
           "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 12,
+      "explanation": "⛔ IEȘIRE DIN BUCLĂ: while (copie > 0)\n\n0 > 0? NU → ieșim din while.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x100C",
+          "highlighted": true
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ]
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 19,
+      "explanation": "✅ VERIFICĂM CORECTITUDINEA!\n\nAfișăm valoarea originală:\ncout << \"n = \" << n << endl;\n\nResultat: n = 1230\n\n💡 Vedem că n este INTACT (1230), nu 0!\nCu copie am păstrat originalul corect!",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ],
+      "output": "n = 1230"
+    },
+    {
+      "id": "step-27",
+      "lineNumber": 20,
+      "explanation": "Afișăm numărul de cifre:\ncout << \"Cifre: \" << cnt << endl;\n\nResultat: Cifre: 4\n\n✅ CORECT! 1230 are 4 cifre (inclusiv 0-ul!)",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008"
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1010"
+        }
+      ],
+      "output": "n = 1230\nCifre: 4"
+    },
+    {
+      "id": "step-28",
+      "lineNumber": 21,
+      "explanation": "Afișăm suma cifrelor:\ncout << \"Suma: \" << suma << endl;\n\nResultat: Suma: 6\n\n✅ CORECT! 0 + 3 + 2 + 1 = 6\n\n🎓 RECAPITULARE:\n1. Variabilele inițializate: cnt=0, suma=0\n2. Copie pentru original: int copie = n\n3. Ordinea corectă: extrage (%) apoi elimină (/)\n4. n rămas intact: 1230",
+      "memory": [
+        {
+          "name": "n",
+          "value": 1230,
+          "type": "int",
+          "address": "0x1000"
+        },
+        {
+          "name": "cnt",
+          "value": 4,
+          "type": "int",
+          "address": "0x1004"
+        },
+        {
+          "name": "suma",
+          "value": 6,
+          "type": "int",
+          "address": "0x1008",
+          "highlighted": true
+        },
+        {
+          "name": "copie",
+          "value": 0,
+          "type": "int",
+          "address": "0x100C"
+        },
+        {
+          "name": "c",
+          "value": 1,
+          "type": "int",
+          "address": "0x1010"
         }
       ],
       "output": "n = 1230\nCifre: 4\nSuma: 6"
