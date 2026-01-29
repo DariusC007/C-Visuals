@@ -27,7 +27,7 @@
     },
     {
       "id": "step-3",
-      "lineNumber": 15,
+      "lineNumber": 16,
       "explanation": "În main(), declarăm numar = 5.",
       "memory": [
         {
@@ -41,7 +41,7 @@
     },
     {
       "id": "step-4",
-      "lineNumber": 16,
+      "lineNumber": 17,
       "explanation": "Afișăm valoarea inițială: 'Inainte de apel: numar = 5'",
       "memory": [
         {
@@ -55,7 +55,7 @@
     },
     {
       "id": "step-5",
-      "lineNumber": 18,
+      "lineNumber": 19,
       "explanation": "📞 APELĂM modifica(numar), adică modifica(5). Valoarea 5 va fi COPIATĂ în parametrul x.",
       "memory": [
         {
@@ -164,7 +164,7 @@
     },
     {
       "id": "step-11",
-      "lineNumber": 20,
+      "lineNumber": 21,
       "explanation": "✨ SURPRIZĂ pentru începători: numar este TOT 5!\n\nModificarea lui x în funcție NU a afectat numar, pentru că x era doar o COPIE.",
       "memory": [
         {
@@ -179,7 +179,7 @@
     },
     {
       "id": "step-12",
-      "lineNumber": 22,
+      "lineNumber": 23,
       "explanation": "📞 Apelăm calcul(numar). Din nou, a va fi o COPIE a lui numar.",
       "memory": [
         {
@@ -253,7 +253,7 @@
     },
     {
       "id": "step-16",
-      "lineNumber": 22,
+      "lineNumber": 23,
       "explanation": "⬅️ Ne întoarcem. rezultat = 10.",
       "memory": [
         {
@@ -273,7 +273,7 @@
     },
     {
       "id": "step-17",
-      "lineNumber": 23,
+      "lineNumber": 24,
       "explanation": "numar este ÎNCĂ 5! Modificarea în funcție nu l-a afectat.",
       "memory": [
         {
@@ -293,7 +293,7 @@
     },
     {
       "id": "step-18",
-      "lineNumber": 24,
+      "lineNumber": 25,
       "explanation": "Afișăm rezultatul returnat: 10.",
       "memory": [
         {
@@ -313,7 +313,7 @@
     },
     {
       "id": "step-19",
-      "lineNumber": 26,
+      "lineNumber": 27,
       "explanation": "📝 REZUMAT - Transmitere prin VALOARE:\n\n• Parametrul este o COPIE a argumentului\n• Modificările în funcție NU afectează originalul\n• Folosit pentru funcții de CALCUL care returnează rezultate\n• Dacă vrei să modifici originalul, folosește REFERINȚĂ (&)",
       "memory": []
     }

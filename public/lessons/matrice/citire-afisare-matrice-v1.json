@@ -16,33 +16,69 @@
     {
       "id": "step-1",
       "lineNumber": 5,
-      "explanation": "📦 Declarăm matricea a[10][10] - poate avea maxim 10 linii și 10 coloane.\n\nÎn C++, trebuie să declarăm dimensiunea maximă, apoi citim câte linii și coloane folosim efectiv.",
+      "explanation": "📦 Declarăm matricea a[10][10] (capacitate maximă 10×10).",
       "memory": [
         {
-          "name": "a[10][10]",
-          "value": "nedefinit",
+          "name": "a",
+          "value": [["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"],["?","?","?","?","?","?","?","?","?","?"]],
           "type": "int[][]",
-          "address": "0x1000"
+          "address": "0x1000",
+          "highlighted": true
         }
       ]
     },
     {
       "id": "step-2",
-      "lineNumber": 9,
-      "explanation": "Citim dimensiunile: n = 2 linii, m = 3 coloane.\n\nUtilizatorul introduce: 2 și 3",
+      "lineNumber": 6,
+      "explanation": "Declarăm variabilele n și m (dimensiunile efective ale matricei).",
       "memory": [
         {
-          "name": "a[10][10]",
-          "value": "nedefinit",
-          "type": "int[][]",
-          "address": "0x1000"
+          "name": "n",
+          "value": null,
+          "type": "int",
+          "address": "0x2000",
+          "highlighted": true
         },
+        {
+          "name": "m",
+          "value": null,
+          "type": "int",
+          "address": "0x2004",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "lineNumber": 9,
+      "explanation": "Citim numărul de linii: n = 2.",
+      "memory": [
         {
           "name": "n",
           "value": 2,
           "type": "int",
           "address": "0x2000",
           "highlighted": true
+        },
+        {
+          "name": "m",
+          "value": null,
+          "type": "int",
+          "address": "0x2004"
+        }
+      ],
+      "output": "Linii: 2"
+    },
+    {
+      "id": "step-4",
+      "lineNumber": 10,
+      "explanation": "Citim numărul de coloane: m = 3.",
+      "memory": [
+        {
+          "name": "n",
+          "value": 2,
+          "type": "int",
+          "address": "0x2000"
         },
         {
           "name": "m",
@@ -55,170 +91,247 @@
       "output": "Linii: 2\nColoane: 3"
     },
     {
-      "id": "step-3",
-      "lineNumber": 14,
-      "explanation": "🔄 CITIREA: Două bucle imbricate\n\n• Bucla exterioară (i) → parcurge LINIILE\n• Bucla interioară (j) → parcurge COLOANELE\n\nOrdine: linia 0 complet, apoi linia 1, etc.",
-      "memory": [
-        {
-          "name": "n",
-          "value": 2,
-          "type": "int",
-          "address": "0x2000"
-        },
-        {
-          "name": "m",
-          "value": 3,
-          "type": "int",
-          "address": "0x2004"
-        },
-        {
-          "name": "i",
-          "value": 0,
-          "type": "int",
-          "address": "0x2008",
-          "highlighted": true
-        }
-      ],
+      "id": "step-5",
+      "lineNumber": 12,
+      "explanation": "Anunțăm citirea elementelor: \"Introduceti elementele:\".",
+      "memory": [],
       "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:"
     },
     {
-      "id": "step-4",
-      "lineNumber": 16,
-      "explanation": "i=0, j=0: Citim a[0][0] = 1\n\nPrimul element (colțul stânga-sus)",
-      "memory": [
-        {
-          "name": "a",
-          "value": [[1, "?", "?"], ["?", "?", "?"]],
-          "type": "int[][]",
-          "address": "0x1000",
-          "highlighted": true
-        },
-        {
-          "name": "i",
-          "value": 0,
-          "type": "int",
-          "address": "0x2008"
-        },
-        {
-          "name": "j",
-          "value": 0,
-          "type": "int",
-          "address": "0x200C"
-        }
-      ]
-    },
-    {
-      "id": "step-5",
-      "lineNumber": 16,
-      "explanation": "i=0, j=1: Citim a[0][1] = 2\ni=0, j=2: Citim a[0][2] = 3\n\n→ Prima linie completă!",
-      "memory": [
-        {
-          "name": "a",
-          "value": [[1, 2, 3], ["?", "?", "?"]],
-          "type": "int[][]",
-          "address": "0x1000",
-          "highlighted": true
-        },
-        {
-          "name": "i",
-          "value": 0,
-          "type": "int",
-          "address": "0x2008"
-        },
-        {
-          "name": "j",
-          "value": 2,
-          "type": "int",
-          "address": "0x200C"
-        }
-      ]
-    },
-    {
       "id": "step-6",
-      "lineNumber": 16,
-      "explanation": "i=1: Trecem la a doua linie\n\nj=0: a[1][0] = 4\nj=1: a[1][1] = 5\nj=2: a[1][2] = 6",
+      "lineNumber": 14,
+      "explanation": "Pornim bucla pe linii: i = 0 (i < n este adevărat).",
       "memory": [
-        {
-          "name": "a",
-          "value": [[1, 2, 3], [4, 5, 6]],
-          "type": "int[][]",
-          "address": "0x1000",
-          "highlighted": true
-        },
-        {
-          "name": "i",
-          "value": 1,
-          "type": "int",
-          "address": "0x2008"
-        },
-        {
-          "name": "j",
-          "value": 2,
-          "type": "int",
-          "address": "0x200C"
-        }
+        { "name": "i", "value": 0, "type": "int", "address": "0x2008", "highlighted": true },
+        { "name": "j", "value": 0, "type": "int", "address": "0x200C" },
+        { "name": "n", "value": 2, "type": "int", "address": "0x2000" },
+        { "name": "m", "value": 3, "type": "int", "address": "0x2004" }
       ]
     },
     {
       "id": "step-7",
-      "lineNumber": 21,
-      "explanation": "📤 AFIȘAREA: Aceleași bucle imbricate!\n\nPentru fiecare linie i:\n• Afișăm toate elementele j pe același rând\n• La final punem endl (linie nouă)",
+      "lineNumber": 15,
+      "explanation": "Pornim bucla pe coloane: j = 0 (j < m este adevărat).",
       "memory": [
-        {
-          "name": "a",
-          "value": [[1, 2, 3], [4, 5, 6]],
-          "type": "int[][]",
-          "address": "0x1000"
-        }
-      ],
-      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:"
+        { "name": "i", "value": 0, "type": "int", "address": "0x2008" },
+        { "name": "j", "value": 0, "type": "int", "address": "0x200C", "highlighted": true }
+      ]
     },
     {
       "id": "step-8",
-      "lineNumber": 23,
-      "explanation": "i=0: Afișăm linia 0\n\na[0][0]=1, a[0][1]=2, a[0][2]=3\nPoi endl → trecem pe rând nou",
+      "lineNumber": 16,
+      "explanation": "Citim a[0][0] = 1.",
       "memory": [
         {
           "name": "a",
-          "value": [[1, 2, 3], [4, 5, 6]],
+          "value": [[1,"?","?"],["?","?","?"]],
           "type": "int[][]",
           "address": "0x1000",
           "highlighted": true
         },
-        {
-          "name": "i",
-          "value": 0,
-          "type": "int",
-          "address": "0x2008"
-        }
-      ],
-      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 "
+        { "name": "i", "value": 0, "type": "int", "address": "0x2008" },
+        { "name": "j", "value": 0, "type": "int", "address": "0x200C" }
+      ]
     },
     {
       "id": "step-9",
-      "lineNumber": 23,
-      "explanation": "i=1: Afișăm linia 1\n\na[1][0]=4, a[1][1]=5, a[1][2]=6",
+      "lineNumber": 15,
+      "explanation": "Următoarea coloană: j = 1 (j < m este adevărat).",
+      "memory": [
+        { "name": "j", "value": 1, "type": "int", "address": "0x200C", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 16,
+      "explanation": "Citim a[0][1] = 2.",
       "memory": [
         {
           "name": "a",
-          "value": [[1, 2, 3], [4, 5, 6]],
+          "value": [[1,2,"?"],["?","?","?"]],
           "type": "int[][]",
           "address": "0x1000",
           "highlighted": true
         },
+        { "name": "j", "value": 1, "type": "int", "address": "0x200C" }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 15,
+      "explanation": "Următoarea coloană: j = 2 (j < m este adevărat).",
+      "memory": [
+        { "name": "j", "value": 2, "type": "int", "address": "0x200C", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-12",
+      "lineNumber": 16,
+      "explanation": "Citim a[0][2] = 3. Linia 0 completă.",
+      "memory": [
         {
-          "name": "i",
-          "value": 1,
-          "type": "int",
-          "address": "0x2008"
+          "name": "a",
+          "value": [[1,2,3],["?","?","?"]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        { "name": "j", "value": 2, "type": "int", "address": "0x200C" }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 15,
+      "explanation": "Verificăm j: j = 3 (j < m este fals) → ieșim din bucla pe coloane.",
+      "memory": [
+        { "name": "j", "value": 3, "type": "int", "address": "0x200C", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-14",
+      "lineNumber": 14,
+      "explanation": "Următoarea linie: i = 1 (i < n este adevărat).",
+      "memory": [
+        { "name": "i", "value": 1, "type": "int", "address": "0x2008", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 15,
+      "explanation": "Resetăm j: j = 0 (j < m este adevărat).",
+      "memory": [
+        { "name": "j", "value": 0, "type": "int", "address": "0x200C", "highlighted": true }
+      ]
+    },
+    {
+      "id": "step-16",
+      "lineNumber": 16,
+      "explanation": "Citim a[1][0] = 4.",
+      "memory": [
+        {
+          "name": "a",
+          "value": [[1,2,3],[4,"?","?"]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
         }
-      ],
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 15,
+      "explanation": "j = 1 (j < m este adevărat).",
+      "memory": [ { "name": "j", "value": 1, "type": "int", "address": "0x200C", "highlighted": true } ]
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 16,
+      "explanation": "Citim a[1][1] = 5.",
+      "memory": [ { "name": "a", "value": [[1,2,3],[4,5,"?"]], "type": "int[][]", "address": "0x1000", "highlighted": true } ]
+    },
+    {
+      "id": "step-19",
+      "lineNumber": 15,
+      "explanation": "j = 2 (j < m este adevărat).",
+      "memory": [ { "name": "j", "value": 2, "type": "int", "address": "0x200C", "highlighted": true } ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 16,
+      "explanation": "Citim a[1][2] = 6. Linia 1 completă.",
+      "memory": [ { "name": "a", "value": [[1,2,3],[4,5,6]], "type": "int[][]", "address": "0x1000", "highlighted": true } ]
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 15,
+      "explanation": "Verificăm j: j = 3 (j < m este fals) → ieșim din bucla pe coloane.",
+      "memory": [ { "name": "j", "value": 3, "type": "int", "address": "0x200C", "highlighted": true } ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 14,
+      "explanation": "Verificăm i: i = 2 (i < n este fals) → ieșim din bucla pe linii (citirea s-a încheiat).",
+      "memory": [ { "name": "i", "value": 2, "type": "int", "address": "0x2008", "highlighted": true } ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 21,
+      "explanation": "Începem afișarea: \"Matricea este:\".",
+      "memory": [],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:"
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 23,
+      "explanation": "Bucla afișare – linia 0: i = 0.",
+      "memory": [ { "name": "i", "value": 0, "type": "int", "address": "0x2008", "highlighted": true } ]
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 24,
+      "explanation": "Afișăm a[0][0] = 1.",
+      "memory": [ { "name": "a", "value": [[1,2,3],[4,5,6]], "type": "int[][]", "address": "0x1000", "highlighted": true } ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 "
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 24,
+      "explanation": "Afișăm a[0][1] = 2.",
+      "memory": [ { "name": "a", "value": [[1,2,3],[4,5,6]], "type": "int[][]", "address": "0x1000", "highlighted": true } ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 "
+    },
+    {
+      "id": "step-27",
+      "lineNumber": 24,
+      "explanation": "Afișăm a[0][2] = 3.",
+      "memory": [ { "name": "a", "value": [[1,2,3],[4,5,6]], "type": "int[][]", "address": "0x1000", "highlighted": true } ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 "
+    },
+    {
+      "id": "step-28",
+      "lineNumber": 25,
+      "explanation": "Încheiem linia 0 cu endl.",
+      "memory": [],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 \n"
+    },
+    {
+      "id": "step-29",
+      "lineNumber": 23,
+      "explanation": "Bucla afișare – linia 1: i = 1.",
+      "memory": [ { "name": "i", "value": 1, "type": "int", "address": "0x2008", "highlighted": true } ]
+    },
+    {
+      "id": "step-30",
+      "lineNumber": 24,
+      "explanation": "Afișăm a[1][0] = 4.",
+      "memory": [ { "name": "a", "value": [[1,2,3],[4,5,6]], "type": "int[][]", "address": "0x1000", "highlighted": true } ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 \n4 "
+    },
+    {
+      "id": "step-31",
+      "lineNumber": 24,
+      "explanation": "Afișăm a[1][1] = 5.",
+      "memory": [ { "name": "a", "value": [[1,2,3],[4,5,6]], "type": "int[][]", "address": "0x1000", "highlighted": true } ],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 \n4 5 "
+    },
+    {
+      "id": "step-32",
+      "lineNumber": 24,
+      "explanation": "Afișăm a[1][2] = 6.",
+      "memory": [ { "name": "a", "value": [[1,2,3],[4,5,6]], "type": "int[][]", "address": "0x1000", "highlighted": true } ],
       "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 \n4 5 6 "
     },
     {
-      "id": "step-10",
+      "id": "step-33",
+      "lineNumber": 25,
+      "explanation": "Încheiem linia 1 cu endl.",
+      "memory": [],
+      "output": "Linii: 2\nColoane: 3\nIntroduceti elementele:\nMatricea este:\n1 2 3 \n4 5 6 \n"
+    },
+    {
+      "id": "step-34",
       "lineNumber": 28,
-      "explanation": "📝 REZUMAT - Citire/Afișare Matrice:\n\n🔑 Schema pentru CITIRE:\nfor(i=0; i<n; i++)\n  for(j=0; j<m; j++)\n    cin >> a[i][j];\n\n🔑 Schema pentru AFIȘARE:\nfor(i=0; i<n; i++) {\n  for(j=0; j<m; j++)\n    cout << a[i][j] << \" \";\n  cout << endl;\n}\n\n🎯 La BAC: Aproape TOATE problemele încep cu citirea matricei!",
+      "explanation": "Programul se încheie. Recapitulăm: citire pe linii și afișare formatată pe rânduri.",
       "memory": []
     }
   ],

@@ -27,7 +27,7 @@
     },
     {
       "id": "step-3",
-      "lineNumber": 14,
+      "lineNumber": 15,
       "explanation": "În main(), declarăm m = 10 și n = 20.",
       "memory": [
         {
@@ -46,7 +46,7 @@
     },
     {
       "id": "step-4",
-      "lineNumber": 15,
+      "lineNumber": 16,
       "explanation": "Afișăm valorile inițiale: m=10, n=20.",
       "memory": [
         {
@@ -66,7 +66,7 @@
     },
     {
       "id": "step-5",
-      "lineNumber": 17,
+      "lineNumber": 18,
       "explanation": "APELĂM schimba(m, n). Deoarece parametrii sunt prin referință, a și b sunt ALIAS-uri pentru m și n!",
       "memory": [
         {
@@ -187,7 +187,7 @@
     },
     {
       "id": "step-10",
-      "lineNumber": 18,
+      "lineNumber": 19,
       "explanation": "Ne întoarcem în main(). Variabilele m și n sunt schimbate! Funcția a modificat variabilele originale.",
       "memory": [
         {
@@ -207,7 +207,7 @@
     },
     {
       "id": "step-11",
-      "lineNumber": 20,
+      "lineNumber": 21,
       "explanation": "APELĂM incrementeaza(m). x va fi o referință la m.",
       "memory": [
         {
@@ -268,7 +268,7 @@
     },
     {
       "id": "step-14",
-      "lineNumber": 21,
+      "lineNumber": 22,
       "explanation": "Afișăm rezultatul: m a fost incrementat la 21.",
       "memory": [
         {
@@ -288,7 +288,7 @@
     },
     {
       "id": "step-15",
-      "lineNumber": 23,
+      "lineNumber": 24,
       "explanation": "Programul se termină. Ai văzut cum parametrii prin referință permit funcțiilor să modifice variabilele originale!",
       "memory": [
         {

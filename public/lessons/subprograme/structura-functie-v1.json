@@ -103,7 +103,7 @@
     },
     {
       "id": "step-6",
-      "lineNumber": 16,
+      "lineNumber": 17,
       "explanation": "APELĂM funcția suma(x, y), adică suma(3, 5). Programul 'sare' la funcția suma.",
       "memory": [
         {
@@ -221,7 +221,7 @@
     },
     {
       "id": "step-10",
-      "lineNumber": 16,
+      "lineNumber": 17,
       "explanation": "⬅️ NE ÎNTOARCEM în main(). Valoarea returnată (8) este atribuită variabilei s.",
       "memory": [
         {
@@ -247,7 +247,7 @@
     },
     {
       "id": "step-11",
-      "lineNumber": 17,
+      "lineNumber": 18,
       "explanation": "Afișăm rezultatul: 'Suma: 8'.",
       "memory": [
         {
@@ -273,7 +273,7 @@
     },
     {
       "id": "step-12",
-      "lineNumber": 18,
+      "lineNumber": 19,
       "explanation": "📝 REZUMAT - Structura unei funcții:\n\nTIP_RETURNAT nume(PARAMETRI) {\n    // Corp\n    return valoare;\n}\n\n✅ int suma(int a, int b) - corect\n❌ suma(int a, int b) - lipsește tipul returnat\n❌ int suma(a, b) - lipsesc tipurile parametrilor",
       "memory": []
     }

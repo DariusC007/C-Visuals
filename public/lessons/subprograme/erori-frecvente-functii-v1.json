@@ -257,7 +257,7 @@
     },
     {
       "id": "step-11",
-      "lineNumber": 33,
+      "lineNumber": 36,
       "explanation": "🚫 REZULTAT GREȘIT: x și y sunt TOT 5 și 10!\n\nInterschimbarea NU a funcționat pentru că lipsea &.",
       "memory": [
         {
@@ -277,7 +277,7 @@
     },
     {
       "id": "step-12",
-      "lineNumber": 35,
+      "lineNumber": 38,
       "explanation": "📞 Acum apelăm swapCorect(x, y) - cu &!",
       "memory": [
         {
@@ -416,7 +416,7 @@
     },
     {
       "id": "step-18",
-      "lineNumber": 36,
+      "lineNumber": 39,
       "explanation": "✅ CORECT: x=10, y=5. Interschimbarea A FUNCȚIONAT!",
       "memory": [
         {
@@ -436,7 +436,7 @@
     },
     {
       "id": "step-19",
-      "lineNumber": 39,
+      "lineNumber": 42,
       "explanation": "📞 Apelăm calcul() și salvăm rezultatul.\n\nAceasta este utilizarea CORECTĂ - nu încercăm să accesăm variabila locală 'rezultat' din calcul().",
       "memory": [
         {
@@ -469,7 +469,7 @@
     },
     {
       "id": "step-21",
-      "lineNumber": 39,
+      "lineNumber": 42,
       "explanation": "⬅️ rez primește valoarea returnată (42).",
       "memory": [
         {
@@ -496,8 +496,8 @@
     },
     {
       "id": "step-22",
-      "lineNumber": 43,
-      "explanation": "📞 maxGresit(15, 10).\n\n🚫 EROARE 3: Linia 25 are 'a;' în loc de 'return a;'",
+      "lineNumber": 46,
+      "explanation": "📞 maxGresit(15, 10).\n\n🚫 EROARE 3: Linia 25 (în cod) are 'a;' în loc de 'return a;'",
       "memory": []
     },
     {
@@ -540,7 +540,7 @@
     },
     {
       "id": "step-25",
-      "lineNumber": 27,
+      "lineNumber": 28,
       "explanation": "return b = 10.\n\n❌ GREȘIT! Ar fi trebuit să returneze 15 (maximul)!",
       "memory": [
         {
@@ -554,14 +554,14 @@
     },
     {
       "id": "step-26",
-      "lineNumber": 43,
+      "lineNumber": 46,
       "explanation": "🚫 Max(15, 10) returnează 10 în loc de 15!\n\nCorecția: 'return a;' în loc de 'a;'",
       "memory": [],
       "output": "Inainte: x=5, y=10\nDupa swapGresit: x=5, y=10\nDupa swapCorect: x=10, y=5\nRezultat: 42\nMax(15, 10) gresit: 10"
     },
     {
       "id": "step-27",
-      "lineNumber": 45,
+      "lineNumber": 48,
       "explanation": "📝 REZUMAT - Erori frecvente:\n\n1️⃣ SWAP fără & → nu funcționează\n2️⃣ Accesare variabilă locală după funcție → imposibil\n3️⃣ Uitarea 'return' → valoare greșită sau nedefinită\n\n🎯 La BAC: Verifică & în funcții și return în toate ramurile!",
       "memory": []
     }

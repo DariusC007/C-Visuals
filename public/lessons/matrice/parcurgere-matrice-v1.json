@@ -22,13 +22,14 @@
           "name": "mat",
           "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
           "type": "int[][]",
-          "address": "0x1000"
+          "address": "0x1000",
+          "highlighted": true
         }
       ]
     },
     {
       "id": "step-2",
-      "lineNumber": 10,
+      "lineNumber": 11,
       "explanation": "n = 3 linii, m = 3 coloane. Inițializăm suma cu 0.",
       "memory": [
         {
@@ -53,14 +54,15 @@
           "name": "suma",
           "value": 0,
           "type": "int",
-          "address": "0x102C"
+          "address": "0x102C",
+          "highlighted": true
         }
       ]
     },
     {
       "id": "step-3",
       "lineNumber": 13,
-      "explanation": "LINIA 0: i = 0. Bucla exterioară parcurge liniile.",
+      "explanation": "i=0 → verificăm (0 < 3) = adevărat → intrăm în bucla exterioară (pe linii).",
       "memory": [
         {
           "name": "mat",
@@ -98,25 +100,13 @@
     {
       "id": "step-4",
       "lineNumber": 14,
-      "explanation": "Bucla interioară parcurge coloanele liniei curente. j = 0, 1, 2.",
+      "explanation": "j=0 → verificăm (0 < 3) = adevărat → intrăm în bucla interioară (pe coloane).",
       "memory": [
         {
           "name": "mat",
           "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
           "type": "int[][]",
           "address": "0x1000"
-        },
-        {
-          "name": "n",
-          "value": 3,
-          "type": "int",
-          "address": "0x1024"
-        },
-        {
-          "name": "m",
-          "value": 3,
-          "type": "int",
-          "address": "0x1028"
         },
         {
           "name": "suma",
@@ -142,7 +132,7 @@
     {
       "id": "step-5",
       "lineNumber": 15,
-      "explanation": "Afișăm mat[0][0]=1. Procesăm linia 0: elementele 1, 2, 3.",
+      "explanation": "Afișăm mat[0][0] = 1.",
       "memory": [
         {
           "name": "mat",
@@ -150,18 +140,6 @@
           "type": "int[][]",
           "address": "0x1000",
           "highlighted": true
-        },
-        {
-          "name": "n",
-          "value": 3,
-          "type": "int",
-          "address": "0x1024"
-        },
-        {
-          "name": "m",
-          "value": 3,
-          "type": "int",
-          "address": "0x1028"
         },
         {
           "name": "suma",
@@ -187,25 +165,13 @@
     {
       "id": "step-6",
       "lineNumber": 16,
-      "explanation": "Adăugăm la sumă: suma = 0 + 1 = 1. Continuăm cu j=1, j=2...",
+      "explanation": "Adunăm mat[0][0]: suma = 0 + 1 = 1.",
       "memory": [
         {
           "name": "mat",
           "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
           "type": "int[][]",
           "address": "0x1000"
-        },
-        {
-          "name": "n",
-          "value": 3,
-          "type": "int",
-          "address": "0x1024"
-        },
-        {
-          "name": "m",
-          "value": 3,
-          "type": "int",
-          "address": "0x1028"
         },
         {
           "name": "suma",
@@ -231,8 +197,40 @@
     },
     {
       "id": "step-7",
+      "lineNumber": 14,
+      "explanation": "j=1 → verificăm (1 < 3) = adevărat.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 1,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-8",
       "lineNumber": 15,
-      "explanation": "Procesăm restul liniei 0: mat[0][1]=2, mat[0][2]=3. Suma devine 1+2+3=6.",
+      "explanation": "Afișăm mat[0][1] = 2.",
       "memory": [
         {
           "name": "mat",
@@ -242,23 +240,108 @@
           "highlighted": true
         },
         {
-          "name": "n",
-          "value": 3,
+          "name": "suma",
+          "value": 1,
           "type": "int",
-          "address": "0x1024"
+          "address": "0x102C"
         },
         {
-          "name": "m",
-          "value": 3,
+          "name": "i",
+          "value": 0,
           "type": "int",
-          "address": "0x1028"
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "1 2 "
+    },
+    {
+      "id": "step-9",
+      "lineNumber": 16,
+      "explanation": "Adunăm mat[0][1]: suma = 1 + 2 = 3.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
         },
         {
           "name": "suma",
-          "value": 6,
+          "value": 3,
           "type": "int",
           "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 1
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "lineNumber": 14,
+      "explanation": "j=2 → verificăm (2 < 3) = adevărat.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 0,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034",
           "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "lineNumber": 15,
+      "explanation": "Afișăm mat[0][2] = 3.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 3,
+          "type": "int",
+          "address": "0x102C"
         },
         {
           "name": "i",
@@ -273,12 +356,12 @@
           "address": "0x1034"
         }
       ],
-      "output": "2 3 "
+      "output": "1 2 3 "
     },
     {
-      "id": "step-8",
-      "lineNumber": 18,
-      "explanation": "Am terminat linia 0. Afișăm endl pentru a trece la linia următoare în output.",
+      "id": "step-12",
+      "lineNumber": 16,
+      "explanation": "Adunăm mat[0][2]: suma = 3 + 3 = 6.",
       "memory": [
         {
           "name": "mat",
@@ -287,16 +370,37 @@
           "address": "0x1000"
         },
         {
-          "name": "n",
-          "value": 3,
+          "name": "suma",
+          "value": 6,
           "type": "int",
-          "address": "0x1024"
+          "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 3
         },
         {
-          "name": "m",
-          "value": 3,
+          "name": "i",
+          "value": 0,
           "type": "int",
-          "address": "0x1028"
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "lineNumber": 14,
+      "explanation": "j=3 → verificăm (3 < 3) = fals → ieșim din bucla interioară.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
         },
         {
           "name": "suma",
@@ -314,33 +418,47 @@
           "name": "j",
           "value": 3,
           "type": "int",
-          "address": "0x1034"
+          "address": "0x1034",
+          "highlighted": true
         }
       ]
     },
     {
-      "id": "step-9",
-      "lineNumber": 13,
-      "explanation": "LINIA 1: i = 1. Procesăm elementele 4, 5, 6.",
+      "id": "step-14",
+      "lineNumber": 18,
+      "explanation": "endl → linia 0 completă.",
       "memory": [
         {
           "name": "mat",
           "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
           "type": "int[][]",
-          "address": "0x1000",
-          "highlighted": true
+          "address": "0x1000"
         },
         {
-          "name": "n",
-          "value": 3,
+          "name": "suma",
+          "value": 6,
           "type": "int",
-          "address": "0x1024"
+          "address": "0x102C"
         },
         {
-          "name": "m",
-          "value": 3,
+          "name": "i",
+          "value": 0,
           "type": "int",
-          "address": "0x1028"
+          "address": "0x1030"
+        }
+      ],
+      "output": "1 2 3 \n"
+    },
+    {
+      "id": "step-15",
+      "lineNumber": 13,
+      "explanation": "i=1 → verificăm (1 < 3) = adevărat → continuăm pe linia 1.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
         },
         {
           "name": "suma",
@@ -358,9 +476,9 @@
       ]
     },
     {
-      "id": "step-10",
-      "lineNumber": 16,
-      "explanation": "Procesăm linia 1: suma = 6 + 4 + 5 + 6 = 21.",
+      "id": "step-16",
+      "lineNumber": 14,
+      "explanation": "j=0 (resetat) → verificăm (0 < 3) = adevărat.",
       "memory": [
         {
           "name": "mat",
@@ -369,20 +487,73 @@
           "address": "0x1000"
         },
         {
-          "name": "n",
-          "value": 3,
+          "name": "suma",
+          "value": 6,
           "type": "int",
-          "address": "0x1024"
+          "address": "0x102C"
         },
         {
-          "name": "m",
-          "value": 3,
+          "name": "i",
+          "value": 1,
           "type": "int",
-          "address": "0x1028"
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "lineNumber": 15,
+      "explanation": "Afișăm mat[1][0] = 4.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
         },
         {
           "name": "suma",
-          "value": 21,
+          "value": 6,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "1 2 3 \n4 "
+    },
+    {
+      "id": "step-18",
+      "lineNumber": 16,
+      "explanation": "Adunăm mat[1][0]: suma = 6 + 4 = 10.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 10,
           "type": "int",
           "address": "0x102C",
           "highlighted": true,
@@ -393,14 +564,51 @@
           "value": 1,
           "type": "int",
           "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034"
         }
-      ],
-      "output": "4 5 6 "
+      ]
     },
     {
-      "id": "step-11",
-      "lineNumber": 13,
-      "explanation": "LINIA 2: i = 2. Procesăm elementele 7, 8, 9.",
+      "id": "step-19",
+      "lineNumber": 14,
+      "explanation": "j=1 → verificăm (1 < 3) = adevărat.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 10,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "lineNumber": 15,
+      "explanation": "Afișăm mat[1][1] = 5.",
       "memory": [
         {
           "name": "mat",
@@ -410,16 +618,225 @@
           "highlighted": true
         },
         {
-          "name": "n",
-          "value": 3,
+          "name": "suma",
+          "value": 10,
           "type": "int",
-          "address": "0x1024"
+          "address": "0x102C"
         },
         {
-          "name": "m",
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "1 2 3 \n4 5 "
+    },
+    {
+      "id": "step-21",
+      "lineNumber": 16,
+      "explanation": "Adunăm mat[1][1]: suma = 10 + 5 = 15.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 15,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 10
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "lineNumber": 14,
+      "explanation": "j=2 → verificăm (2 < 3) = adevărat.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 15,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "lineNumber": 15,
+      "explanation": "Afișăm mat[1][2] = 6.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 15,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "1 2 3 \n4 5 6 "
+    },
+    {
+      "id": "step-24",
+      "lineNumber": 16,
+      "explanation": "Adunăm mat[1][2]: suma = 15 + 6 = 21.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 21,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 15
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-25",
+      "lineNumber": 14,
+      "explanation": "j=3 → verificăm (3 < 3) = fals → ieșim din bucla interioară.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 21,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
           "value": 3,
           "type": "int",
-          "address": "0x1028"
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-26",
+      "lineNumber": 18,
+      "explanation": "endl → linia 1 completă.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 21,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 1,
+          "type": "int",
+          "address": "0x1030"
+        }
+      ],
+      "output": "1 2 3 \n4 5 6 \n"
+    },
+    {
+      "id": "step-27",
+      "lineNumber": 13,
+      "explanation": "i=2 → verificăm (2 < 3) = adevărat → continuăm pe linia 2.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
         },
         {
           "name": "suma",
@@ -437,9 +854,9 @@
       ]
     },
     {
-      "id": "step-12",
-      "lineNumber": 16,
-      "explanation": "Procesăm linia 2: suma = 21 + 7 + 8 + 9 = 45. Aceasta este suma totală!",
+      "id": "step-28",
+      "lineNumber": 14,
+      "explanation": "j=0 (resetat) → verificăm (0 < 3) = adevărat.",
       "memory": [
         {
           "name": "mat",
@@ -448,20 +865,73 @@
           "address": "0x1000"
         },
         {
-          "name": "n",
-          "value": 3,
+          "name": "suma",
+          "value": 21,
           "type": "int",
-          "address": "0x1024"
+          "address": "0x102C"
         },
         {
-          "name": "m",
-          "value": 3,
+          "name": "i",
+          "value": 2,
           "type": "int",
-          "address": "0x1028"
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-29",
+      "lineNumber": 15,
+      "explanation": "Afișăm mat[2][0] = 7.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
         },
         {
           "name": "suma",
-          "value": 45,
+          "value": 21,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "1 2 3 \n4 5 6 \n7 "
+    },
+    {
+      "id": "step-30",
+      "lineNumber": 16,
+      "explanation": "Adunăm mat[2][0]: suma = 21 + 7 = 28.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 28,
           "type": "int",
           "address": "0x102C",
           "highlighted": true,
@@ -472,12 +942,297 @@
           "value": 2,
           "type": "int",
           "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 0,
+          "type": "int",
+          "address": "0x1034"
         }
-      ],
-      "output": "7 8 9 "
+      ]
     },
     {
-      "id": "step-13",
+      "id": "step-31",
+      "lineNumber": 14,
+      "explanation": "j=1 → verificăm (1 < 3) = adevărat.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 28,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-32",
+      "lineNumber": 15,
+      "explanation": "Afișăm mat[2][1] = 8.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 28,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "1 2 3 \n4 5 6 \n7 8 "
+    },
+    {
+      "id": "step-33",
+      "lineNumber": 16,
+      "explanation": "Adunăm mat[2][1]: suma = 28 + 8 = 36.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 36,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 28
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 1,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-34",
+      "lineNumber": 14,
+      "explanation": "j=2 → verificăm (2 < 3) = adevărat.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 36,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-35",
+      "lineNumber": 15,
+      "explanation": "Afișăm mat[2][2] = 9.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000",
+          "highlighted": true
+        },
+        {
+          "name": "suma",
+          "value": 36,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ],
+      "output": "1 2 3 \n4 5 6 \n7 8 9 "
+    },
+    {
+      "id": "step-36",
+      "lineNumber": 16,
+      "explanation": "Adunăm mat[2][2]: suma = 36 + 9 = 45 (suma totală!).",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 45,
+          "type": "int",
+          "address": "0x102C",
+          "highlighted": true,
+          "previousValue": 36
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 2,
+          "type": "int",
+          "address": "0x1034"
+        }
+      ]
+    },
+    {
+      "id": "step-37",
+      "lineNumber": 14,
+      "explanation": "j=3 → verificăm (3 < 3) = fals → ieșim din bucla interioară.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 45,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        },
+        {
+          "name": "j",
+          "value": 3,
+          "type": "int",
+          "address": "0x1034",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-38",
+      "lineNumber": 18,
+      "explanation": "endl → linia 2 completă.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 45,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 2,
+          "type": "int",
+          "address": "0x1030"
+        }
+      ],
+      "output": "1 2 3 \n4 5 6 \n7 8 9 \n"
+    },
+    {
+      "id": "step-39",
+      "lineNumber": 13,
+      "explanation": "i=3 → verificăm (3 < 3) = fals → ieșim din bucla exterioară.",
+      "memory": [
+        {
+          "name": "mat",
+          "value": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          "type": "int[][]",
+          "address": "0x1000"
+        },
+        {
+          "name": "suma",
+          "value": 45,
+          "type": "int",
+          "address": "0x102C"
+        },
+        {
+          "name": "i",
+          "value": 3,
+          "type": "int",
+          "address": "0x1030",
+          "highlighted": true
+        }
+      ]
+    },
+    {
+      "id": "step-40",
       "lineNumber": 21,
       "explanation": "Afișăm suma totală: 1+2+3+4+5+6+7+8+9 = 45.",
       "memory": [
@@ -488,18 +1243,6 @@
           "address": "0x1000"
         },
         {
-          "name": "n",
-          "value": 3,
-          "type": "int",
-          "address": "0x1024"
-        },
-        {
-          "name": "m",
-          "value": 3,
-          "type": "int",
-          "address": "0x1028"
-        },
-        {
           "name": "suma",
           "value": 45,
           "type": "int",
@@ -507,10 +1250,10 @@
           "highlighted": true
         }
       ],
-      "output": "Suma elementelor: 45"
+      "output": "1 2 3 \n4 5 6 \n7 8 9 \nSuma elementelor: 45\n"
     },
     {
-      "id": "step-14",
+      "id": "step-41",
       "lineNumber": 23,
       "explanation": "Programul se termină. Ai învățat să parcurgi o matrice cu două bucle for imbricate!",
       "memory": [

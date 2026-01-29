@@ -46,7 +46,7 @@
     },
     {
       "id": "step-5",
-      "lineNumber": 17,
+      "lineNumber": 18,
       "explanation": "APELĂM funcția patrat(n), adică patrat(5). Programul 'sare' la funcția patrat.",
       "memory": [
         {
@@ -99,7 +99,7 @@
     },
     {
       "id": "step-8",
-      "lineNumber": 17,
+      "lineNumber": 18,
       "explanation": "Ne întoarcem în main(). Rezultatul 25 este atribuit variabilei p. Variabila x din funcție nu mai există!",
       "memory": [
         {
@@ -119,7 +119,7 @@
     },
     {
       "id": "step-9",
-      "lineNumber": 18,
+      "lineNumber": 19,
       "explanation": "Afișăm rezultatul: 'Patratul lui 5 este 25'.",
       "memory": [
         {
@@ -139,7 +139,7 @@
     },
     {
       "id": "step-10",
-      "lineNumber": 20,
+      "lineNumber": 21,
       "explanation": "APELĂM funcția maxim(7, 3). Programul sare la funcția maxim.",
       "memory": [
         {
@@ -254,7 +254,7 @@
     },
     {
       "id": "step-14",
-      "lineNumber": 20,
+      "lineNumber": 21,
       "explanation": "Ne întoarcem în main(). Rezultatul 7 este atribuit variabilei max.",
       "memory": [
         {
@@ -280,7 +280,7 @@
     },
     {
       "id": "step-15",
-      "lineNumber": 21,
+      "lineNumber": 22,
       "explanation": "Afișăm rezultatul: 'Maximul dintre 7 si 3 este 7'.",
       "memory": [
         {
@@ -306,7 +306,7 @@
     },
     {
       "id": "step-16",
-      "lineNumber": 23,
+      "lineNumber": 24,
       "explanation": "Programul se termină cu succes. Ai învățat să creezi și să apelezi funcții!",
       "memory": [
         {

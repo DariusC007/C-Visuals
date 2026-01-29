@@ -55,7 +55,7 @@
     },
     {
       "id": "step-4",
-      "lineNumber": 18,
+      "lineNumber": 19,
       "explanation": "În main(), declarăm variabilele locale a = 1, b = 2.",
       "memory": [
         {
@@ -82,7 +82,7 @@
     },
     {
       "id": "step-5",
-      "lineNumber": 20,
+      "lineNumber": 21,
       "explanation": "📞 APEL 1: proc(a, b) = proc(1, 2)\n\n⚠️ ATENȚIE:\n• x primește COPIA lui a (valoare)\n• y primește REFERINȚA la b (modificări vor afecta b!)",
       "memory": [
         {
@@ -295,7 +295,7 @@
     },
     {
       "id": "step-12",
-      "lineNumber": 21,
+      "lineNumber": 22,
       "explanation": "📤 AFIȘARE 2: a=1, b=4, n=11 → '1 4 11'\n\n✨ Observă: a e neschimbat (valoare), b s-a modificat (referință)!",
       "memory": [
         {
@@ -321,7 +321,7 @@
     },
     {
       "id": "step-13",
-      "lineNumber": 23,
+      "lineNumber": 24,
       "explanation": "📞 APEL 2: rez = functie(a, b) = functie(1, 4)\n\nToți parametrii sunt prin VALOARE.",
       "memory": [
         {
@@ -438,7 +438,7 @@
     },
     {
       "id": "step-17",
-      "lineNumber": 23,
+      "lineNumber": 24,
       "explanation": "⬅️ functie() a returnat 6. rez = 6.",
       "memory": [
         {
@@ -470,7 +470,7 @@
     },
     {
       "id": "step-18",
-      "lineNumber": 24,
+      "lineNumber": 25,
       "explanation": "📤 AFIȘARE 3: a=1, b=4, rez=6 → '1 4 6'\n\n✅ a și b din main sunt NESCHIMBATE (ambii parametri erau prin valoare)!",
       "memory": [
         {
@@ -502,7 +502,7 @@
     },
     {
       "id": "step-19",
-      "lineNumber": 26,
+      "lineNumber": 27,
       "explanation": "📞 APEL 3: n = functie(n, a) = functie(11, 1)\n\nRezultatul va fi atribuit lui n (global)!",
       "memory": [
         {
@@ -583,7 +583,7 @@
     },
     {
       "id": "step-23",
-      "lineNumber": 26,
+      "lineNumber": 27,
       "explanation": "⬅️ n = 23 (valoarea returnată de functie).",
       "memory": [
         {
@@ -610,7 +610,7 @@
     },
     {
       "id": "step-24",
-      "lineNumber": 27,
+      "lineNumber": 28,
       "explanation": "📤 AFIȘARE 4: n = 23 → '23'",
       "memory": [
         {
@@ -636,7 +636,7 @@
     },
     {
       "id": "step-25",
-      "lineNumber": 29,
+      "lineNumber": 30,
       "explanation": "🎯 RĂSPUNS COMPLET:\n\n2 4 11\n1 4 11\n1 4 6\n23\n\n📝 CHEIE PENTRU BAC:\n• Verifică & pentru referință\n• Urmărește variabilele globale\n• Parametrii prin valoare NU modifică originalul",
       "memory": []
     }

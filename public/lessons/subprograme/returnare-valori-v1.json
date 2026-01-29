@@ -21,7 +21,7 @@
     },
     {
       "id": "step-2",
-      "lineNumber": 25,
+      "lineNumber": 26,
       "explanation": "În main(), declarăm a = 7 și b = 12.",
       "memory": [
         {
@@ -40,7 +40,7 @@
     },
     {
       "id": "step-3",
-      "lineNumber": 26,
+      "lineNumber": 27,
       "explanation": "📞 Apelăm maxim(a, b) = maxim(7, 12). Rezultatul va fi salvat în 'max'.",
       "memory": [
         {
@@ -113,7 +113,7 @@
     },
     {
       "id": "step-7",
-      "lineNumber": 26,
+      "lineNumber": 27,
       "explanation": "⬅️ Ne întoarcem în main(). max = 12 (valoarea returnată).",
       "memory": [
         {
@@ -139,7 +139,7 @@
     },
     {
       "id": "step-8",
-      "lineNumber": 27,
+      "lineNumber": 28,
       "explanation": "Afișăm: 'Maxim(7, 12) = 12'",
       "memory": [
         {
@@ -165,7 +165,7 @@
     },
     {
       "id": "step-9",
-      "lineNumber": 29,
+      "lineNumber": 30,
       "explanation": "Declarăm nr = -5. Vom calcula valoarea absolută.",
       "memory": [
         {
@@ -197,7 +197,7 @@
     },
     {
       "id": "step-10",
-      "lineNumber": 30,
+      "lineNumber": 31,
       "explanation": "📞 Apelăm absolut(-5) direct în cout.",
       "memory": [
         {
@@ -251,7 +251,7 @@
     },
     {
       "id": "step-14",
-      "lineNumber": 30,
+      "lineNumber": 31,
       "explanation": "⬅️ absolut(-5) a returnat 5. Afișăm: '|-5| = 5'",
       "memory": [
         {

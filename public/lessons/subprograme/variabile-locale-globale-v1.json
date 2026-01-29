@@ -29,7 +29,7 @@
     },
     {
       "id": "step-2",
-      "lineNumber": 22,
+      "lineNumber": 23,
       "explanation": "Programul începe din main().",
       "memory": [
         {
@@ -42,7 +42,7 @@
     },
     {
       "id": "step-3",
-      "lineNumber": 23,
+      "lineNumber": 24,
       "explanation": "⭐ VARIABILĂ LOCALĂ: declarată în interiorul funcției main.\n\n• Accesibilă DOAR în main\n• Există DOAR cât main se execută",
       "memory": [
         {
@@ -62,7 +62,7 @@
     },
     {
       "id": "step-4",
-      "lineNumber": 25,
+      "lineNumber": 26,
       "explanation": "Afișăm variabila locală din main: 5",
       "memory": [
         {
@@ -82,7 +82,7 @@
     },
     {
       "id": "step-5",
-      "lineNumber": 26,
+      "lineNumber": 27,
       "explanation": "Afișăm variabila globală: 100. main poate accesa global!",
       "memory": [
         {
@@ -102,7 +102,7 @@
     },
     {
       "id": "step-6",
-      "lineNumber": 29,
+      "lineNumber": 30,
       "explanation": "📞 Apelăm functieA().",
       "memory": [
         {
@@ -265,7 +265,7 @@
     },
     {
       "id": "step-13",
-      "lineNumber": 32,
+      "lineNumber": 33,
       "explanation": "📞 Apelăm functieB().",
       "memory": [
         {
@@ -401,7 +401,7 @@
     },
     {
       "id": "step-19",
-      "lineNumber": 35,
+      "lineNumber": 36,
       "explanation": "Înapoi în main. global = 101 (persistă modificarea).",
       "memory": [
         {
@@ -421,7 +421,7 @@
     },
     {
       "id": "step-20",
-      "lineNumber": 37,
+      "lineNumber": 38,
       "explanation": "📞 Apelăm modificaGlobal().",
       "memory": [
         {
@@ -461,7 +461,7 @@
     },
     {
       "id": "step-22",
-      "lineNumber": 38,
+      "lineNumber": 39,
       "explanation": "global = 999 acum!",
       "memory": [
         {
@@ -481,7 +481,7 @@
     },
     {
       "id": "step-23",
-      "lineNumber": 40,
+      "lineNumber": 41,
       "explanation": "📝 REZUMAT:\n\n🏠 LOCALE:\n• Declarate în funcții\n• Există doar cât funcția se execută\n• Fiecare funcție are propriile variabile locale\n\n🌍 GLOBALE:\n• Declarate în afara funcțiilor\n• Accesibile din orice funcție\n• Modificările persistă",
       "memory": []
     }
