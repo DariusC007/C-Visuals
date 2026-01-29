@@ -23,3 +23,8 @@ export {
   formatDateForFilename,
 } from './csvExport'
 export type { LessonAnalytics, StepAnalytics } from './csvExport'
+export {
+  parseLiveVariables,
+  getTypeDisplayName,
+} from './liveVariableParser'
+export type { LiveVariable, ParsedVariables } from './liveVariableParser'

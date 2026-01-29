@@ -6,6 +6,8 @@ import {
   PlaygroundVariablesPanel,
   PlaygroundOutputPanel,
   PlaygroundExplanationPanel,
+  LiveVariablesPanel,
+  LessonSelector,
   Breadcrumb,
 } from '../components'
 import { usePlayground } from '../hooks'
@@ -96,6 +98,16 @@ export function PlaygroundPage() {
               Scrie cod C++ și vizualizează execuția pas cu pas. Observă cum se modifică
               variabilele, vectorii și outputul în timp real.
             </p>
+            {/* Lesson Selector */}
+            <div className="mt-4 flex justify-center">
+              <LessonSelector
+                onSelectCode={(code, title) => {
+                  setCode(code)
+                  reset()
+                  announce(`Codul lecției "${title}" a fost încărcat`)
+                }}
+              />
+            </div>
           </div>
 
           {/* Controls */}
@@ -149,11 +161,23 @@ export function PlaygroundPage() {
 
             {/* Right Column - Variables, Output */}
             <div className="space-y-6">
-              {/* Variables Panel */}
+              {/* Live Variables Panel - Real-time parsing */}
               <div>
                 <h2 className="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
                   <Icon name="barchart" size={28} />
-                  Variabile
+                  Variabile Live
+                </h2>
+                <LiveVariablesPanel
+                  code={code}
+                  className="h-48 lg:h-56"
+                />
+              </div>
+
+              {/* Runtime Variables Panel - During execution */}
+              <div>
+                <h2 className="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                  <Icon name="barchart" size={28} />
+                  Variabile Runtime
                 </h2>
                 <PlaygroundVariablesPanel
                   state={currentState}
