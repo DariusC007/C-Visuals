@@ -245,7 +245,7 @@ export function LandingPage() {
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
                 <Icon name="screen" size={28} className="text-primary-700" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900">Vizualizare memorie</h3>
+              <h3 className="text-lg font-semibold text-slate-900">Memorie vizuală</h3>
               <p className="mt-2 text-sm text-slate-600">Vezi exact cum se modifică variabilele, vectorii și matricile în timp real.</p>
             </div>
 
