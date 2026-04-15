@@ -38,9 +38,9 @@ export function LessonListPage() {
   const nextLessonIndex = lessons.findIndex(l => !isCompleted(l.id))
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-slate-50">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200">
+      <header className="bg-white/90 border-b border-slate-200/70 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <Breadcrumb
             items={[
@@ -55,10 +55,12 @@ export function LessonListPage() {
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Category header */}
         <div className="flex items-center gap-4 mb-8">
-          <Icon name={categoryIcon} size={36} />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-50 to-blue-100/60 shadow-sm">
+            <Icon name={categoryIcon} size={28} className="text-primary-600" />
+          </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">{categoryName}</h1>
-            <p className="text-gray-500">
+            <h1 className="text-2xl font-semibold text-slate-900">{categoryName}</h1>
+            <p className="text-slate-500 text-sm">
               {lessons.length} {lessons.length === 1 ? 'lecție' : 'lecții'}
             </p>
           </div>

@@ -31,39 +31,39 @@ export function LandingPage() {
       </a>
 
       <header className="px-4 pt-6 pb-4">
-        <div className="max-w-6xl mx-auto flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 shadow-sm backdrop-blur">
+        <div className="max-w-6xl mx-auto flex items-center justify-between rounded-2xl border border-slate-200/60 bg-white/85 px-4 py-3 shadow-sm backdrop-blur-md">
           <Link to="/" className="flex items-center gap-3">
-            <img src="/images/logo.png" alt="C++ Visual Bacalaureat" className="h-12 w-12 object-contain" />
+            <img src="/images/logo.png" alt="C++ Visual Bacalaureat" className="h-10 w-10 object-contain" />
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-500">C++ Visual</p>
-              <p className="text-base font-semibold text-slate-900">Bacalaureat</p>
+              <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400 font-medium">C++ Visual</p>
+              <p className="text-sm font-semibold text-slate-900 leading-tight">Bacalaureat</p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <a href="#main-content" className="hover:text-slate-900">Lecții</a>
-            <a href="#caracteristici" className="hover:text-slate-900">Caracteristici</a>
-            <a href="#progres" className="hover:text-slate-900">Progres</a>
+          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-500 md:flex">
+            <a href="#main-content" className="transition hover:text-slate-900">Lecții</a>
+            <a href="#caracteristici" className="transition hover:text-slate-900">Caracteristici</a>
+            <a href="#progres" className="transition hover:text-slate-900">Progres</a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <div className="hidden items-center gap-2 md:flex">
               <Link
                 to="/playground"
-                className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-900"
+                className="rounded-lg border border-slate-200 px-3.5 py-1.5 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
               >
                 Playground C++
               </Link>
               <Link
                 to="/playground/grafuri"
-                className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800 transition hover:border-amber-300 hover:text-amber-900"
+                className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-1.5 text-sm font-medium text-amber-700 transition hover:border-amber-300"
               >
-                Playground Grafuri
+                Grafuri
               </Link>
             </div>
             <Link
               to="/materie/tipuri-si-operatii"
-              className="rounded-xl bg-primary-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-primary-200 transition hover:bg-primary-700"
+              className="rounded-lg bg-gradient-to-br from-primary-600 to-primary-700 px-4 py-1.5 text-sm font-semibold text-white shadow-md shadow-primary-300/30 transition hover:brightness-105"
             >
               Vezi lecțiile
             </Link>
@@ -78,40 +78,41 @@ export function LandingPage() {
           <div className="hero-spotlight right-6 bottom-0 bg-amber-200/40" aria-hidden />
 
           <div className="relative z-10 flex flex-col items-center text-center">
-            <div className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/90 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm">
-              <span className="h-2.5 w-2.5 rounded-full bg-green-500 animate-pulse" />
+            <div className="badge-ring inline-flex items-center gap-3 rounded-full border border-slate-200/80 bg-white/95 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               Învățare vizuală pentru Bac
             </div>
 
-            <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight text-slate-900 md:text-5xl">
+            <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
               Gândește, planifică și urmărește
-              <span className="block text-slate-600">algoritmii într-un singur loc</span>
+              <span className="gradient-text mt-1 block">algoritmii într-un singur loc</span>
             </h1>
 
-            <p className="mt-4 max-w-3xl text-lg text-slate-600">
-              Gestionează-ți lecțiile, vizualizează execuția codului și monitorizează progresul. Un hub unic pentru pregătirea la Bacalaureat cu C++.
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-500">
+              Vizualizează execuția codului, urmărește progresul și pregătește-te eficient pentru Bacalaureat cu C++.
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Link
                   to="/playground"
-                  className="inline-flex items-center justify-center rounded-xl bg-primary-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-primary-200 transition hover:bg-primary-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-primary-600 to-primary-700 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-primary-300/40 transition hover:shadow-primary-400/40 hover:brightness-105"
                 >
                   Playground C++
                 </Link>
                 <Link
                   to="/playground/grafuri"
-                  className="inline-flex items-center justify-center rounded-xl border border-amber-200 bg-amber-50 px-6 py-3 text-base font-semibold text-amber-800 shadow-sm transition hover:border-amber-300 hover:text-amber-900"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50 px-6 py-3 text-base font-semibold text-amber-800 shadow-sm transition hover:border-amber-300 hover:bg-amber-100"
                 >
                   Playground Grafuri
                 </Link>
               </div>
               <Link
                 to="/materie/tipuri-si-operatii"
-                className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3 text-base font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:text-slate-900"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-6 py-3 text-base font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-white"
               >
                 Explorează lecțiile
+                <span className="text-slate-400" aria-hidden>→</span>
               </Link>
             </div>
 
@@ -129,32 +130,37 @@ export function LandingPage() {
 
             {totalLessons > 0 && (
               <div id="progres" className="mt-10 grid w-full grid-cols-1 gap-4 md:grid-cols-3">
-                <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/90 px-5 py-4 card-glow">
+                <div className="stat-card flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white/90 px-5 py-4 card-glow">
                   <ProgressRing progress={overallProgress} size={56} />
                   <div className="text-left">
-                    <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Progres total</p>
+                    <p className="text-xs uppercase tracking-[0.18em] text-slate-400 font-medium">Progres total</p>
                     <p className="text-lg font-semibold text-slate-900">
                       {completedLessons} din {totalLessons} lecții
                     </p>
-                    <p className="text-sm text-slate-500">Actualizat automat pe măsură ce parcurgi lecțiile.</p>
+                    <p className="text-sm text-slate-500">Actualizat automat.</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/90 px-5 py-4 card-glow">
-                  <Icon name="toolbox" size={96} className="text-primary-600" />
+                <div className="stat-card flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white/90 px-5 py-4 card-glow" style={{ '--stat-color-a': '#3b82f6', '--stat-color-b': '#8b5cf6' } as React.CSSProperties}>
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <Icon name="toolbox" size={28} className="text-blue-600" />
+                  </div>
                   <div className="text-left">
-                    <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Playground</p>
+                    <p className="text-xs uppercase tracking-[0.18em] text-slate-400 font-medium">Playground</p>
                     <p className="text-lg font-semibold text-slate-900">Execuție în timp real</p>
-                    <p className="text-sm text-slate-500">Testează codul și vezi ce se întâmplă în memorie, pas cu pas.</p>
+                    <p className="text-sm text-slate-500">Memorie vizualizată, pas cu pas.</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/90 px-5 py-4 card-glow">
-                  <Icon name="graph" size={96} className="text-primary-600" />
+                <div className="flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white/90 px-5 py-4 card-glow" style={{ position: 'relative', overflow: 'hidden' }}>
+                  <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '3px', background: 'linear-gradient(180deg, #f59e0b, #ef4444)', borderRadius: '0 2px 2px 0', opacity: 0.7 }} />
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                    <Icon name="graph" size={28} className="text-amber-600" />
+                  </div>
                   <div className="text-left">
-                    <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Grafuri</p>
+                    <p className="text-xs uppercase tracking-[0.18em] text-slate-400 font-medium">Grafuri</p>
                     <p className="text-lg font-semibold text-slate-900">Vizualizare interactivă</p>
-                    <p className="text-sm text-slate-500">Construiește grafuri și urmărește BFS/DFS cu animații clare.</p>
+                    <p className="text-sm text-slate-500">BFS/DFS cu animații clare.</p>
                   </div>
                 </div>
               </div>
@@ -167,16 +173,16 @@ export function LandingPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-slate-500">Curriculum Bac</p>
-              <h2 className="text-3xl font-semibold text-slate-900">Alege materia</h2>
-              <p className="text-slate-600">Totul organizat pe capitole, cu progres vizibil și exemple vizuale.</p>
+              <p className="text-xs uppercase tracking-[0.28em] text-slate-400 font-medium">Curriculum Bac</p>
+              <h2 className="mt-1 text-3xl font-semibold text-slate-900">Alege materia</h2>
+              <p className="text-slate-500 text-sm mt-1">Organizat pe capitole, cu progres vizibil și exemple clare.</p>
             </div>
-            <div className="flex items-center gap-3 text-sm font-semibold text-primary-700">
-              <Link to="/playground" className="hover:text-primary-800">
+            <div className="flex items-center gap-3 text-sm font-medium text-slate-500">
+              <Link to="/playground" className="transition hover:text-primary-600">
                 Playground C++
               </Link>
-              <span className="text-slate-400">/</span>
-              <Link to="/playground/grafuri" className="text-amber-700 hover:text-amber-800">
+              <span className="text-slate-300">·</span>
+              <Link to="/playground/grafuri" className="transition hover:text-amber-700">
                 Playground Grafuri
               </Link>
             </div>
@@ -195,13 +201,15 @@ export function LandingPage() {
                     <Link
                       key={category}
                       to={`/materie/${category}`}
-                      className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                      className="category-card relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white/90 p-6 shadow-sm"
                     >
-                      <div className="absolute right-4 top-4 h-14 w-14 rounded-full bg-gradient-to-br from-primary-50 to-white" />
+                      <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-gradient-to-bl from-primary-50/60 to-transparent" />
                       <div className="relative flex items-start justify-between">
-                        <Icon name={categoryIcons[category]} size={40} className="text-primary-600" />
+                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary-50 to-blue-100/60">
+                          <Icon name={categoryIcons[category]} size={24} className="text-primary-600" />
+                        </div>
                         {total > 0 && (
-                          <ProgressRing progress={categoryProgress} size={42} strokeWidth={3} />
+                          <ProgressRing progress={categoryProgress} size={40} strokeWidth={3} />
                         )}
                       </div>
 
@@ -209,19 +217,19 @@ export function LandingPage() {
                         {categoryNames[category]}
                       </h3>
 
-                      <p className="mt-2 text-sm text-slate-600">
+                      <p className="mt-1.5 text-sm text-slate-500">
                         {completed} din {total} lecții completate
                       </p>
 
-                      <div className="mt-4 h-1.5 rounded-full bg-slate-100">
+                      <div className="mt-4 h-1 rounded-full bg-slate-100">
                         <div
-                          className="h-1.5 rounded-full bg-primary-500 transition-all"
+                          className="h-1 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 transition-all duration-500"
                           style={{ width: `${categoryProgress}%` }}
                         />
                       </div>
 
-                      <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
-                        Vezi lecțiile <span aria-hidden>→</span>
+                      <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600">
+                        Vezi lecțiile <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
                       </div>
                     </Link>
                   )
@@ -233,36 +241,45 @@ export function LandingPage() {
       </section>
 
       <section id="caracteristici" className="px-4 pb-16">
-        <div className="mx-auto max-w-6xl rounded-3xl border border-slate-200 bg-white/85 p-10 shadow-xl card-glow">
-          <div className="flex flex-col gap-3 text-center">
-            <p className="text-xs uppercase tracking-[0.25em] text-slate-500">Instrumente vizuale</p>
+        <div className="mx-auto max-w-6xl rounded-3xl border border-slate-200/70 bg-white/85 p-10 shadow-xl card-glow">
+          <div className="flex flex-col gap-2 text-center">
+            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-medium">Instrumente vizuale</p>
             <h2 className="text-3xl font-semibold text-slate-900">De ce C++ Visual?</h2>
-            <p className="text-slate-600">Tot ce ai nevoie pentru a înțelege rapid conceptele, fără a pierde detalii.</p>
+            <p className="text-slate-500 max-w-lg mx-auto">Tot ce ai nevoie pentru a înțelege rapid conceptele, fără a pierde detalii.</p>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 text-left shadow-sm">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
-                <Icon name="screen" size={28} className="text-primary-700" />
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div className="feature-card rounded-2xl border border-slate-200/70 bg-gradient-to-b from-white to-slate-50/60 p-6 text-left shadow-sm">
+              <div className="mb-5 flex items-start justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50">
+                  <Icon name="screen" size={24} className="text-blue-600" />
+                </div>
+                <span className="text-3xl font-bold text-slate-100 select-none leading-none">01</span>
               </div>
-              <h3 className="text-lg font-semibold text-slate-900">Memorie vizuală</h3>
-              <p className="mt-2 text-sm text-slate-600">Vezi exact cum se modifică variabilele, vectorii și matricile în timp real.</p>
+              <h3 className="text-base font-semibold text-slate-900">Memorie vizuală</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">Vezi exact cum se modifică variabilele, vectorii și matricile în timp real.</p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 text-left shadow-sm">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
-                <Icon name="loop" size={28} className="text-primary-700" />
+            <div className="feature-card rounded-2xl border border-slate-200/70 bg-gradient-to-b from-white to-slate-50/60 p-6 text-left shadow-sm">
+              <div className="mb-5 flex items-start justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50">
+                  <Icon name="loop" size={24} className="text-violet-600" />
+                </div>
+                <span className="text-3xl font-bold text-slate-100 select-none leading-none">02</span>
               </div>
-              <h3 className="text-lg font-semibold text-slate-900">Execuție pas cu pas</h3>
-              <p className="mt-2 text-sm text-slate-600">Controlează viteza, sari la pași critici și urmărește logica fără să te pierzi.</p>
+              <h3 className="text-base font-semibold text-slate-900">Execuție pas cu pas</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">Controlează viteza, sari la pași critici și urmărește logica fără să te pierzi.</p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 text-left shadow-sm">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
-                <Icon name="book" size={28} className="text-primary-700" />
+            <div className="feature-card rounded-2xl border border-slate-200/70 bg-gradient-to-b from-white to-slate-50/60 p-6 text-left shadow-sm">
+              <div className="mb-5 flex items-start justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50">
+                  <Icon name="book" size={24} className="text-emerald-600" />
+                </div>
+                <span className="text-3xl font-bold text-slate-100 select-none leading-none">03</span>
               </div>
-              <h3 className="text-lg font-semibold text-slate-900">Focus pe Bac</h3>
-              <p className="mt-2 text-sm text-slate-600">Conținut structurat pe cerințele examenului, cu exemple clare și printabile.</p>
+              <h3 className="text-base font-semibold text-slate-900">Focus pe Bac</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">Conținut structurat pe cerințele examenului, cu exemple clare și printabile.</p>
             </div>
           </div>
         </div>
