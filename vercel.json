@@ -1,7 +1,7 @@
 {
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/((?!api|lessons).*)", "destination": "/index.html" }
+    { "source": "/((?!api|lessons|sitemap\\.xml|robots\\.txt|images|assets|google).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
