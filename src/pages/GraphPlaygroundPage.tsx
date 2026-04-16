@@ -5,6 +5,7 @@
 
 import { useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import { Breadcrumb } from '../components'
 import {
   GraphCanvas,
@@ -164,6 +165,11 @@ export function GraphPlaygroundPage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-primary-50 to-white">
+      <Helmet>
+        <title>Playground Grafuri Interactive — Bacalaureat Informatică | C++ Visual</title>
+        <meta name="description" content="Construiește grafuri orientate și neorientate interactiv. Vizualizează grade, componente conexe, lanțuri și cicluri. Gratuit, pentru Bacalaureat informatică." />
+        <link rel="canonical" href="/playground/grafuri" />
+      </Helmet>
       {/* Skip link */}
       <a href="#graph-canvas" className="skip-link">
         Salt la canvas

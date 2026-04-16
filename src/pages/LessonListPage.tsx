@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import { useLessonManifest, useLocalProgress } from '../hooks'
 import { categoryNames, categoryIcons } from '../schemas'
 import { LessonCard, Breadcrumb, LoadingSpinner } from '../components'
@@ -39,6 +40,14 @@ export function LessonListPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
+      <Helmet>
+        <title>{`${categoryName} în C++ — Lecții Bacalaureat | C++ Visual`}</title>
+        <meta
+          name="description"
+          content={`Lecții interactive despre ${categoryName} în C++. Vizualizare pas cu pas, cu memorie animată. ${lessons.length} lecții gratuite pentru Bacalaureat informatică.`}
+        />
+        <link rel="canonical" href={`/materie/${category}`} />
+      </Helmet>
       {/* Header */}
       <header className="bg-white/90 border-b border-slate-200/70 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto px-4 py-4">

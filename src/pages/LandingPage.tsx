@@ -6,7 +6,7 @@ import { Icon } from '../components/Icon'
 
 export function LandingPage() {
   const { manifest, isLoading } = useLessonManifest()
-  const { progress, getCompletionCount } = useLocalProgress()
+  const { progress, getCompletionCount, setAnalyticsOptOut } = useLocalProgress()
   const categories = Object.keys(categoryNames)
 
   // Calculate completion stats
@@ -286,34 +286,78 @@ export function LandingPage() {
       </section>
 
       <footer className="px-4 pb-10">
-        <div className="mx-auto max-w-6xl rounded-2xl border border-slate-200 bg-white/80 px-6 py-6 text-center text-sm text-slate-600 shadow-sm">
-          <p>C++ Visual Bacalaureat © {new Date().getFullYear()}</p>
-          <p className="mt-3 text-base font-semibold text-slate-700">
-            Make with <span className="text-rose-500">❤</span> by Darius Cosoreci!
-          </p>
-          <div className="mt-3 flex items-center justify-center gap-4">
-            <a
-              href="https://github.com/DariusC007"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-semibold text-primary-600 hover:text-primary-700 transition"
-            >
-              <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-              </svg>
-            </a>
-            <a
-              href="https://instagram.com/darius_cosoreci"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-primary-600 hover:text-primary-700 transition"
-            >
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <rect x="4" y="4" width="16" height="16" rx="5" />
-                <circle cx="12" cy="12" r="4.25" />
-                <circle cx="17" cy="7" r="1.3" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
+        <div className="mx-auto max-w-6xl rounded-2xl border border-slate-200 bg-white/80 px-6 py-6 shadow-sm">
+          {/* Top row: copyright + socials */}
+          <div className="flex flex-col items-center gap-3 text-center text-sm text-slate-600">
+            <p>C++ Visual Bacalaureat © {new Date().getFullYear()}</p>
+            <p className="text-base font-semibold text-slate-700">
+              Made with <span className="text-rose-500">❤</span> by Darius Cosoreci!
+            </p>
+            <div className="flex items-center gap-4">
+              <a
+                href="https://github.com/DariusC007"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-semibold text-primary-600 hover:text-primary-700 transition"
+              >
+                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+              </a>
+              <a
+                href="https://instagram.com/darius_cosoreci"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-primary-600 hover:text-primary-700 transition"
+              >
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="16" height="16" rx="5" />
+                  <circle cx="12" cy="12" r="4.25" />
+                  <circle cx="17" cy="7" r="1.3" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="my-5 border-t border-slate-100" />
+
+          {/* Bottom row: legal links + analytics opt-out */}
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+            {/* Legal links */}
+            <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
+              <Link to="/despre" className="hover:text-slate-800 transition">
+                Despre
+              </Link>
+              <span className="text-slate-300">·</span>
+              <Link to="/confidentialitate" className="hover:text-slate-800 transition">
+                Confidențialitate
+              </Link>
+              <span className="text-slate-300">·</span>
+              <Link to="/termeni" className="hover:text-slate-800 transition">
+                Termeni
+              </Link>
+            </nav>
+
+            {/* Analytics opt-out */}
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-500 select-none">
+              <span>{progress.analyticsOptOut ? 'Analize dezactivate' : 'Analize anonime activate'}</span>
+              <button
+                role="switch"
+                aria-checked={!progress.analyticsOptOut}
+                aria-label="Activează sau dezactivează analizele anonime"
+                onClick={() => setAnalyticsOptOut(!progress.analyticsOptOut)}
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1 ${
+                  progress.analyticsOptOut ? 'bg-slate-200' : 'bg-primary-500'
+                }`}
+              >
+                <span
+                  className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform ${
+                    progress.analyticsOptOut ? 'translate-x-0.5' : 'translate-x-[18px]'
+                  }`}
+                />
+              </button>
+            </label>
           </div>
         </div>
       </footer>

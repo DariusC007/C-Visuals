@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Don't index print pages or raw lesson JSON files
+Disallow: /lectie/*/print
+Disallow: /lessons/
+
+Sitemap: https://cppvisual.vercel.app/sitemap.xml

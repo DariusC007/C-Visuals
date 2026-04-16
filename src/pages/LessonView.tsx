@@ -1,10 +1,17 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import { useLessonLoader, useVisualization, useLocalProgress, useKeyboardNav, useLessonManifest } from '../hooks'
 import { categoryNames } from '../schemas'
 import { CodePanel, MemoryPanel, OutputPanel } from '../visualizers'
 import { ControlBar, Breadcrumb, LoadingSpinner, StepFeedback } from '../components'
 import { trackLessonStart, trackLessonComplete, announce } from '../utils'
+
+const difficultyLabel: Record<string, string> = {
+  incepator: 'începător',
+  mediu: 'mediu',
+  avansat: 'avansat',
+}
 
 export function LessonView() {
   const { category, id, version: versionParam } = useParams<{
@@ -73,16 +80,7 @@ export function LessonView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson?.id, lesson?.version, category, setLastVisited])
 
-  // Update document title
-  const lessonTitle = lesson?.title
-  useEffect(() => {
-    if (lessonTitle) {
-      document.title = `${lessonTitle} | C++ Visual Bac`
-    }
-    return () => {
-      document.title = 'C++ Visual Bac România'
-    }
-  }, [lessonTitle])
+  // document.title is now handled by <Helmet> below
 
   // Speed change handler
   const handleSpeedChange = (newSpeed: number) => {
@@ -133,8 +131,48 @@ export function LessonView() {
   }
 
   const categoryName = category ? categoryNames[category] : ''
+  const canonicalUrl = `/lectie/${category}/${id}`
+  const metaDescription =
+    `${lesson.objectives[0]}. Lecție interactivă cu ${lesson.steps.length} pași vizuali. ` +
+    `Nivel: ${difficultyLabel[lesson.difficulty] ?? lesson.difficulty}. ` +
+    `Timp estimat: ${lesson.estimatedMinutes} minute.`
+
+  const schemaJson = {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: lesson.title,
+    description: lesson.summary,
+    learningResourceType: 'InteractiveResource',
+    teaches: lesson.objectives,
+    timeRequired: `PT${lesson.estimatedMinutes}M`,
+    inLanguage: 'ro',
+    educationalLevel:
+      lesson.difficulty === 'incepator'
+        ? 'beginner'
+        : lesson.difficulty === 'mediu'
+          ? 'intermediate'
+          : 'advanced',
+    isPartOf: {
+      '@type': 'Course',
+      name: `${categoryName} — C++ Visual Bacalaureat`,
+      provider: {
+        '@type': 'Person',
+        name: 'Darius Cosoreci',
+        url: '/despre',
+      },
+    },
+  }
 
   return (
+    <>
+      <Helmet>
+        <title>{`${lesson.title} în C++ — C++ Visual Bacalaureat`}</title>
+        <meta name="description" content={metaDescription} />
+        <meta property="og:title" content={`${lesson.title} — C++ Visual Bacalaureat`} />
+        <meta property="og:description" content={lesson.summary} />
+        <link rel="canonical" href={canonicalUrl} />
+        <script type="application/ld+json">{JSON.stringify(schemaJson)}</script>
+      </Helmet>
     <div className="min-h-screen bg-gray-50 pb-24">
       {/* Header */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
@@ -306,5 +344,6 @@ export function LessonView() {
         onSpeedChange={handleSpeedChange}
       />
     </div>
+    </>
   )
 }

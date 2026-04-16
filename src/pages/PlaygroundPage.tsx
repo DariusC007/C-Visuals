@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import {
   PlaygroundEditor,
   PlaygroundControls,
@@ -61,6 +62,11 @@ export function PlaygroundPage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-primary-50 to-white">
+      <Helmet>
+        <title>Playground C++ Online — Execuție vizuală pas cu pas | C++ Visual</title>
+        <meta name="description" content="Scrie și execută cod C++ direct în browser. Vizualizează variabilele, vectorii și matricele pas cu pas, fără instalare. Gratuit, pentru Bacalaureat." />
+        <link rel="canonical" href="/playground" />
+      </Helmet>
       {/* Skip link */}
       <a href="#playground-editor" className="skip-link">
         Salt la editor
