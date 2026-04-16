@@ -8,17 +8,20 @@ const manifest = JSON.parse(
 // Set your real domain here once deployed
 const BASE_URL = process.env.SITE_URL ?? 'https://cppvisual.vercel.app'
 
+const today = new Date().toISOString().split('T')[0] // YYYY-MM-DD
+
 interface SitemapEntry {
   loc: string
   priority: string
   changefreq: string
+  lastmod?: string
 }
 
 const staticUrls: SitemapEntry[] = [
-  { loc: '/', priority: '1.0', changefreq: 'weekly' },
-  { loc: '/playground', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/playground/grafuri', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/despre', priority: '0.6', changefreq: 'monthly' },
+  { loc: '/', priority: '1.0', changefreq: 'weekly', lastmod: today },
+  { loc: '/playground', priority: '0.8', changefreq: 'monthly', lastmod: today },
+  { loc: '/playground/grafuri', priority: '0.8', changefreq: 'monthly', lastmod: today },
+  { loc: '/despre', priority: '0.6', changefreq: 'monthly', lastmod: today },
 ]
 
 const categoryUrls: SitemapEntry[] = [
@@ -35,6 +38,7 @@ const categoryUrls: SitemapEntry[] = [
   loc: `/materie/${cat}`,
   priority: '0.8',
   changefreq: 'monthly',
+  lastmod: today,
 }))
 
 const lessonUrls: SitemapEntry[] = manifest.lessons.map(
@@ -42,6 +46,7 @@ const lessonUrls: SitemapEntry[] = manifest.lessons.map(
     loc: `/lectie/${lesson.category}/${lesson.id}`,
     priority: '0.9',
     changefreq: 'monthly',
+    lastmod: today,
   })
 )
 
@@ -53,6 +58,7 @@ ${allUrls
   .map(
     url => `  <url>
     <loc>${BASE_URL}${url.loc}</loc>
+    <lastmod>${url.lastmod}</lastmod>
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`
