@@ -22,7 +22,7 @@ const root = resolve(__dirname, '..')
 const distDir = resolve(root, 'dist')
 const BASE_URL = (process.env.SITE_URL ?? 'https://cppvisual.vercel.app').replace(/\/$/, '')
 
-// ── helpers ───────────────────────────────────────────────────────────────────
+// Helpers
 
 function esc(str: string): string {
   return str
@@ -45,7 +45,7 @@ function truncate(str: string, max = 155): string {
   return str.slice(0, max - 1).trimEnd() + '…'
 }
 
-// ── data ──────────────────────────────────────────────────────────────────────
+// Data
 
 const categoryNames: Record<string, string> = {
   'tipuri-si-operatii': 'Tipuri de Date și Operații',
@@ -65,7 +65,7 @@ const difficultyLabel: Record<string, string> = {
   avansat: 'avansat',
 }
 
-// ── core writer ───────────────────────────────────────────────────────────────
+// Core writer
 
 interface Page {
   urlPath: string   // e.g. /lectie/matrice/declarare-matrice
@@ -128,7 +128,7 @@ function writePage(page: Page, template: string): void {
   writeFileSync(resolve(fsPath, 'index.html'), html, 'utf-8')
 }
 
-// ── main ──────────────────────────────────────────────────────────────────────
+// Main
 
 const template = readFileSync(resolve(distDir, 'index.html'), 'utf-8')
 const manifest = JSON.parse(
@@ -137,7 +137,7 @@ const manifest = JSON.parse(
 
 let count = 0
 
-// ── lesson pages ─────────────────────────────────────────────────────────────
+// Lesson pages
 
 for (const entry of manifest.lessons as Array<{
   id: string
@@ -152,7 +152,7 @@ for (const entry of manifest.lessons as Array<{
     `public/lessons/${entry.category}/${entry.id}-v${entry.latestVersion}.json`,
   )
   if (!existsSync(lessonFile)) {
-    console.warn(`  ⚠ Missing lesson file: ${lessonFile}`)
+    console.warn(`  Missing lesson file: ${lessonFile}`)
     continue
   }
 
@@ -215,7 +215,7 @@ for (const entry of manifest.lessons as Array<{
   count++
 }
 
-// ── category pages ────────────────────────────────────────────────────────────
+// Category pages
 
 for (const [slug, name] of Object.entries(categoryNames)) {
   const lessons = (manifest.lessons as Array<{ category: string; id: string; title: string }>)
@@ -268,4 +268,4 @@ for (const [slug, name] of Object.entries(categoryNames)) {
   count++
 }
 
-console.log(`✓ Pre-rendered ${count} pages → dist/`)
+console.log(`Pre-rendered ${count} pages to dist/`)

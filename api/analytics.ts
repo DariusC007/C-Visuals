@@ -1,13 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'http'
 import { z } from 'zod'
 
-// ── Schema ────────────────────────────────────────────────────────────────────
+// Schema
 
 const ALLOWED_TYPES = new Set([
   'lesson_start',
-  'step_view',
   'lesson_complete',
-  'lesson_exit',
   'feedback_submitted',
 ])
 
@@ -18,13 +16,13 @@ const EventSchema = z
     version: z.number().int().min(1).max(99),
     timestamp: z.number().int().positive(),
   })
-  .passthrough() // allow extra fields like stepIndex, dwellTimeMs, etc.
+  .passthrough() // allow extra fields like category or totalTimeMs
 
 const BodySchema = z.object({
   events: z.array(EventSchema).min(1).max(20),
 })
 
-// ── Rate limiting (in-memory, per function instance) ─────────────────────────
+// Rate limiting (in-memory, per function instance)
 // Combined with client-side batching (max 5 events/min) this is sufficient.
 
 const ipCounts = new Map<string, { count: number; resetAt: number }>()
@@ -41,7 +39,7 @@ function isRateLimited(ip: string): boolean {
   return false
 }
 
-// ── Partial IP mask for storage (GDPR best-practice) ─────────────────────────
+// Partial IP mask for storage (GDPR best-practice)
 
 function maskIp(ip: string): string {
   if (ip.includes('.')) {
@@ -52,7 +50,7 @@ function maskIp(ip: string): string {
   return ip.split(':')[0] + ':*:*:*:*:*:*:*'
 }
 
-// ── Storage — KV with console.log fallback ────────────────────────────────────
+// Storage: KV with console.log fallback
 
 async function storeEvents(events: object[]): Promise<void> {
   try {
@@ -69,7 +67,7 @@ async function storeEvents(events: object[]): Promise<void> {
   }
 }
 
-// ── Handler ───────────────────────────────────────────────────────────────────
+// Handler
 
 type Req = IncomingMessage & { body?: unknown }
 

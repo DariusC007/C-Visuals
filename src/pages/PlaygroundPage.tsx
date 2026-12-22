@@ -237,16 +237,18 @@ export function PlaygroundPage() {
                 <h3 className="font-semibold text-gray-800 mb-2">⚡ Funcții suportate</h3>
                 <ul className="space-y-1">
                   <li>Variabile: int, long long, string</li>
-                  <li>Vectori și matrice</li>
-                  <li>Structuri: if, else, for, while</li>
+                  <li>Vectori (tablouri unidimensionale)</li>
+                  <li>Funcții: parametri prin valoare și referință, recursivitate</li>
+                  <li>Struct și pointeri (new, delete)</li>
+                  <li>Structuri: if, else, for, while, do-while</li>
                   <li>Input/Output: cin, cout</li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-semibold text-gray-800 mb-2">⚠️ Limitări</h3>
                 <ul className="space-y-1">
-                  <li>Nu sunt suportate: pointeri, referințe</li>
-                  <li>Nu sunt suportate: funcții, clase, struct</li>
+                  <li>Nu sunt suportate: matrice, switch</li>
+                  <li>Nu sunt suportate: float, double, metode în clase</li>
                   <li>Maxim 1000 de pași de execuție</li>
                   <li>Detectare bucle infinite</li>
                 </ul>

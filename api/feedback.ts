@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'http'
 import { z } from 'zod'
 
-// ── Schema (mirrors src/schemas/feedbackSchema.ts) ────────────────────────────
+// Schema (mirrors src/schemas/feedbackSchema.ts)
 
 const FeedbackSchema = z.object({
   lessonId: z.string().max(100),
@@ -14,7 +14,7 @@ const FeedbackSchema = z.object({
 
 type Feedback = z.infer<typeof FeedbackSchema>
 
-// ── Rate limiting — 5 submissions per IP per minute ───────────────────────────
+// Rate limiting: 5 submissions per IP per minute
 // Mirrors the client-side limit in useFeedbackRateLimit.ts
 
 const ipCounts = new Map<string, { count: number; resetAt: number }>()
@@ -31,7 +31,7 @@ function isRateLimited(ip: string): boolean {
   return false
 }
 
-// ── Storage — KV with console.log fallback ────────────────────────────────────
+// Storage: KV with console.log fallback
 
 async function storeFeedback(record: Feedback & { _receivedAt: number }): Promise<void> {
   try {
@@ -45,7 +45,7 @@ async function storeFeedback(record: Feedback & { _receivedAt: number }): Promis
   }
 }
 
-// ── Handler ───────────────────────────────────────────────────────────────────
+// Handler
 
 type Req = IncomingMessage & { body?: unknown }
 

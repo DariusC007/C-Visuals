@@ -67,4 +67,4 @@ ${allUrls
 </urlset>`
 
 writeFileSync(resolve('public/sitemap.xml'), sitemap)
-console.log(`✓ Sitemap generated: ${allUrls.length} URLs → public/sitemap.xml`)
+console.log(`Sitemap generated: ${allUrls.length} URLs in public/sitemap.xml`)

@@ -22,8 +22,3 @@ export function highlightCpp(code: string): string {
 export function highlightCppLine(line: string): string {
   return highlightCpp(line)
 }
-
-// Tokenize C++ code for more control
-export function tokenizeCpp(code: string): (Prism.Token | string)[] {
-  return Prism.tokenize(code, Prism.languages.cpp)
-}

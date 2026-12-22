@@ -161,10 +161,9 @@ export function usePlayground() {
     }
 
     runningRef.current = false
-    await executeStep()
-    if (status !== 'waiting-input' && status !== 'finished' && status !== 'error') {
-      setStatus('paused')
-    }
+    // When it returns false, executeStep has already set the final status
+    const canContinue = await executeStep()
+    if (canContinue) setStatus('paused')
   }, [status, compileCode, executeStep])
 
   // Pause execution

@@ -255,7 +255,6 @@ export function GraphPlaygroundPage() {
                   connectedComponents={connectedComponents}
                   showComponents={true}
                   onNodeClick={handleNodeClick}
-                  onNodeDoubleClick={(nodeId) => console.log('Double click', nodeId)}
                   onEdgeClick={handleEdgeClick}
                   onCanvasClick={handleCanvasClick}
                   onNodeDragStart={() => {}}

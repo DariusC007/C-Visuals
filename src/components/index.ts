@@ -3,7 +3,7 @@ export { ErrorBoundary } from './ErrorBoundary'
 export { StepFeedback } from './StepFeedback'
 export { LessonCard } from './LessonCard'
 export { ProgressRing } from './ProgressRing'
-export { LoadingSpinner, PageLoader } from './LoadingSpinner'
+export { LoadingSpinner } from './LoadingSpinner'
 export { Breadcrumb } from './Breadcrumb'
 
 // Playground components

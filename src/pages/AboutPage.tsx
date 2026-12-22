@@ -76,7 +76,7 @@ export function AboutPage() {
             <ul className="space-y-2 ml-4 list-disc text-sm">
               <li><strong>70+ lecții interactive</strong> care acoperă întreaga programă de Bacalaureat informatică C++</li>
               <li><strong>Vizualizare pas cu pas</strong> — urmărești exact cum se modifică memoria la fiecare linie de cod</li>
-              <li><strong>Playground C++</strong> — execuți orice cod C++ direct în browser, fără instalare</li>
+              <li><strong>Playground C++</strong> — execuți programe C++ de nivel Bac direct în browser, fără instalare</li>
               <li><strong>Playground Grafuri</strong> — construiești și analizezi grafuri orientate/neorientate interactiv</li>
               <li><strong>Erori frecvente</strong> — pentru fiecare capitol, cele mai comune greșeli de la Bacalaureat</li>
               <li><strong>Mod print</strong> — fiecare lecție poate fi printată ca fișă de studiu</li>

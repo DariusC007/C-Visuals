@@ -240,6 +240,8 @@ export class Lexer {
             }
             this.advance()
           }
+        } else if (this.match('=')) {
+          this.addToken('SLASH_ASSIGN', '/=')
         } else {
           this.addToken('SLASH', '/')
         }

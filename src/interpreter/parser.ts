@@ -25,6 +25,8 @@ export type ASTNode =
   | BlockNode
   | VarDeclNode
   | ArrayDeclNode
+  | DeclListNode
+  | DeleteNode
   | AssignmentNode
   | ArrayAssignmentNode
   | IfNode
@@ -47,6 +49,7 @@ export interface ProgramNode {
   structs: StructDeclNode[]
   classes: ClassDeclNode[]
   functions: FunctionDeclNode[]
+  globals: (VarDeclNode | ArrayDeclNode | DeclListNode)[]
   main: MainFunctionNode | null
   line: number
 }
@@ -82,10 +85,26 @@ export interface ArrayDeclNode {
   line: number
 }
 
+// Several declarators in one statement: int a = 7, b, v[10];
+export interface DeclListNode {
+  type: 'DeclList'
+  declarations: (VarDeclNode | ArrayDeclNode)[]
+  line: number
+}
+
+export interface DeleteNode {
+  type: 'Delete'
+  operand: ExpressionNode
+  line: number
+}
+
+export type AssignmentOperator = '=' | '+=' | '-=' | '*=' | '/='
+
 export interface AssignmentNode {
   type: 'Assignment'
   name: string
-  operator: '=' | '+=' | '-=' | '*=' | '/='
+  dereference?: boolean // *name = value
+  operator: AssignmentOperator
   value: ExpressionNode
   line: number
 }
@@ -94,7 +113,7 @@ export interface ArrayAssignmentNode {
   type: 'ArrayAssignment'
   name: string
   index: ExpressionNode
-  operator: '=' | '+=' | '-=' | '*=' | '/='
+  operator: AssignmentOperator
   value: ExpressionNode
   line: number
 }
@@ -103,7 +122,7 @@ export interface MemberAssignmentNode {
   type: 'MemberAssignment'
   object: ExpressionNode
   member: string
-  operator: '=' | '+=' | '-=' | '*=' | '/='
+  operator: AssignmentOperator
   value: ExpressionNode
   line: number
 }
@@ -118,7 +137,7 @@ export interface IfNode {
 
 export interface ForNode {
   type: 'For'
-  init: VarDeclNode | AssignmentNode | null
+  init: VarDeclNode | ArrayDeclNode | DeclListNode | AssignmentNode | IncrementNode | null
   condition: ExpressionNode | null
   update: AssignmentNode | IncrementNode | null
   body: BlockNode | ASTNode
@@ -189,8 +208,8 @@ export interface ParameterNode {
   type: 'Parameter'
   paramType: CppType
   name: string
-  isPointer: boolean
   isReference: boolean
+  isArray: boolean
   line: number
 }
 
@@ -401,6 +420,7 @@ export class Parser {
     const structs: StructDeclNode[] = []
     const classes: ClassDeclNode[] = []
     const functions: FunctionDeclNode[] = []
+    const globals: ProgramNode['globals'] = []
     let mainFunc: MainFunctionNode | null = null
 
     while (!this.isAtEnd()) {
@@ -444,15 +464,15 @@ export class Parser {
             } else {
               // Parse function declaration
               const func = this.functionDeclaration(type, name, this.tokens[savedCurrent].line)
-              functions.push(func)
+              if (func) functions.push(func)
             }
             continue
           }
         }
         
-        // Not a function, restore position and skip
+        // Not a function, so it declares global variables
         this.current = savedCurrent
-        this.advance()
+        globals.push(this.varDeclaration())
         continue
       }
 
@@ -472,6 +492,7 @@ export class Parser {
       structs,
       classes,
       functions,
+      globals,
       main: mainFunc,
       line,
     }
@@ -651,10 +672,17 @@ export class Parser {
     }
   }
 
-  private functionDeclaration(returnType: CppType, name: string, line: number): FunctionDeclNode {
+  private functionDeclaration(returnType: CppType, name: string, line: number): FunctionDeclNode | null {
     this.consume('LPAREN', 'Se așteaptă "(" pentru parametri')
     const parameters = this.parseParameters()
     this.consume('RPAREN', 'Se așteaptă ")" după parametri')
+
+    // Prototype: the definition comes later
+    if (this.check('SEMICOLON')) {
+      this.advance()
+      return null
+    }
+
     const body = this.block()
 
     return {
@@ -672,26 +700,26 @@ export class Parser {
 
     if (!this.check('RPAREN')) {
       do {
-        const paramType = this.parseType()
-        let isPointer = false
-        let isReference = false
+        const declaredType = this.parseType()
+        const isReference = typeof declaredType === 'object' && 'reference' in declaredType
+        const paramType = isReference ? declaredType.reference : declaredType
+        // Prototypes may leave parameters unnamed
+        const paramName = this.check('IDENTIFIER') ? this.advance().value : ''
 
-        if (this.check('STAR')) {
+        let isArray = false
+        if (this.check('LBRACKET')) {
           this.advance()
-          isPointer = true
-        } else if (this.check('AMPERSAND')) {
-          this.advance()
-          isReference = true
+          if (!this.check('RBRACKET')) this.expression()
+          this.consume('RBRACKET', 'Se așteaptă "]"')
+          isArray = true
         }
-
-        const paramName = this.consume('IDENTIFIER', 'Se așteaptă numele parametrului').value
 
         params.push({
           type: 'Parameter',
           paramType,
           name: paramName,
-          isPointer,
           isReference,
+          isArray,
           line: this.previous().line,
         })
       } while (this.check('COMMA') && (this.advance(), true))
@@ -790,27 +818,18 @@ export class Parser {
     return this.expressionStatement()
   }
 
-  private deleteStatement(): ASTNode {
-    const line = this.peek().line
-    this.advance() // consume 'delete'
-    
-    // Check for array delete: delete[]
-    const isArray = this.check('LBRACKET')
-    if (isArray) {
+  private deleteStatement(): DeleteNode {
+    const line = this.advance().line
+
+    if (this.check('LBRACKET')) {
       this.advance()
       this.consume('RBRACKET', 'Se așteaptă "]" pentru delete[]')
     }
-    
-    // Parse the expression being deleted (even though we don't fully support it yet)
-    this.expression()
+
+    const operand = this.expression()
     this.consume('SEMICOLON', 'Se așteaptă ";" după delete')
-    
-    // Return as an expression statement for now (delete not fully implemented)
-    return {
-      type: 'Return',
-      value: null,
-      line,
-    }
+
+    return { type: 'Delete', operand, line }
   }
 
   private doWhileStatement(): DoWhileNode {
@@ -833,12 +852,29 @@ export class Parser {
     }
   }
 
-  private varDeclaration(): VarDeclNode | ArrayDeclNode {
+  private varDeclaration(): VarDeclNode | ArrayDeclNode | DeclListNode {
     const line = this.peek().line
-    const varType = this.parseType()
+    const firstType = this.parseType()
+
+    // In "int *p, x;" the * belongs to p only, so later declarators start from the base type
+    let baseType = firstType
+    while (typeof baseType === 'object' && ('pointer' in baseType || 'reference' in baseType)) {
+      baseType = 'pointer' in baseType ? baseType.pointer : baseType.reference
+    }
+
+    const declarations = [this.declarator(firstType, line)]
+    while (this.check('COMMA')) {
+      this.advance()
+      declarations.push(this.declarator(this.typeModifiers(baseType), line))
+    }
+    this.consume('SEMICOLON', 'Se așteaptă ";" după declarație')
+
+    return declarations.length === 1 ? declarations[0] : { type: 'DeclList', declarations, line }
+  }
+
+  private declarator(varType: CppType, line: number): VarDeclNode | ArrayDeclNode {
     const name = this.consume('IDENTIFIER', 'Se așteaptă numele variabilei').value
 
-    // Check for array declaration
     if (this.check('LBRACKET')) {
       this.advance()
       const size = this.expression()
@@ -859,37 +895,21 @@ export class Parser {
         this.consume('RBRACE', 'Se așteaptă "}" pentru închiderea inițializării')
       }
 
-      this.consume('SEMICOLON', 'Se așteaptă ";" după declarație')
-
-      return {
-        type: 'ArrayDecl',
-        varType,
-        name,
-        size,
-        initializer,
-        line,
-      }
+      return { type: 'ArrayDecl', varType, name, size, initializer, line }
     }
 
-    // Simple variable declaration
     let initializer: ExpressionNode | null = null
     if (this.check('ASSIGN')) {
       this.advance()
       initializer = this.expression()
     }
 
-    this.consume('SEMICOLON', 'Se așteaptă ";" după declarație')
-
-    // Check if type is pointer or reference
-    const isPointer = typeof varType === 'object' && 'pointer' in varType
-    const isReference = typeof varType === 'object' && 'reference' in varType
-
     return {
       type: 'VarDecl',
       varType,
       name,
-      isPointer,
-      isReference,
+      isPointer: typeof varType === 'object' && 'pointer' in varType,
+      isReference: typeof varType === 'object' && 'reference' in varType,
       initializer,
       line,
     }
@@ -936,7 +956,11 @@ export class Parser {
       throw new Error('Se așteaptă un tip de date (int, long long, string, bool, char, float, double sau tip definit)')
     }
 
-    // Check for pointer (*) or reference (&) modifiers
+    return this.typeModifiers(baseType)
+  }
+
+  // Wraps a type in the pointer (*) and reference (&) modifiers that follow it
+  private typeModifiers(baseType: CppType): CppType {
     while (this.check('STAR') || this.check('AMPERSAND')) {
       if (this.check('STAR')) {
         this.advance()
@@ -980,12 +1004,12 @@ export class Parser {
     this.consume('LPAREN', 'Se așteaptă "(" după for')
 
     // Init
-    let init: VarDeclNode | AssignmentNode | null = null
+    let init: ForNode['init'] = null
     if (!this.check('SEMICOLON')) {
       if (this.isTypeKeyword() || this.isDefinedType()) {
-        init = this.varDeclaration() as VarDeclNode
+        init = this.varDeclaration()
       } else {
-        init = this.forAssignment() as AssignmentNode
+        init = this.forAssignment()
         this.consume('SEMICOLON', 'Se așteaptă ";" după inițializare')
       }
     } else {
@@ -1002,7 +1026,7 @@ export class Parser {
     // Update
     let update: AssignmentNode | IncrementNode | null = null
     if (!this.check('RPAREN')) {
-      update = this.forAssignment() as AssignmentNode | IncrementNode
+      update = this.forAssignment()
     }
     this.consume('RPAREN', 'Se așteaptă ")" după for')
 
@@ -1138,19 +1162,9 @@ export class Parser {
       }
     }
 
-    // Assignment
-    let operator: '=' | '+=' | '-=' = '='
-    if (this.check('ASSIGN')) {
-      this.advance()
-      operator = '='
-    } else if (this.check('PLUS_ASSIGN')) {
-      this.advance()
-      operator = '+='
-    } else if (this.check('MINUS_ASSIGN')) {
-      this.advance()
-      operator = '-='
-    } else {
-      throw new Error('Se așteaptă operator de atribuire (=, +=, -=) sau increment')
+    const operator = this.assignmentOperator()
+    if (!operator) {
+      throw new Error('Se așteaptă operator de atribuire (=, +=, -=, *=, /=) sau increment')
     }
 
     const value = this.expression()
@@ -1162,6 +1176,13 @@ export class Parser {
       value,
       line,
     }
+  }
+
+  // Consumes an assignment operator, or returns null if the next token is not one
+  private assignmentOperator(): AssignmentOperator | null {
+    const tokens: TokenType[] = ['ASSIGN', 'PLUS_ASSIGN', 'MINUS_ASSIGN', 'STAR_ASSIGN', 'SLASH_ASSIGN']
+    if (!tokens.some((type) => this.check(type))) return null
+    return this.advance().value as AssignmentOperator
   }
 
   private expressionStatement(): ASTNode {
@@ -1189,20 +1210,8 @@ export class Parser {
     // Parse the left side as an expression (could be identifier, member access, etc.)
     const leftExpr = this.expression()
 
-    // Check for assignment operators
-    if (this.check('ASSIGN') || this.check('PLUS_ASSIGN') || this.check('MINUS_ASSIGN')) {
-      let operator: '=' | '+=' | '-=' = '='
-      if (this.check('ASSIGN')) {
-        this.advance()
-        operator = '='
-      } else if (this.check('PLUS_ASSIGN')) {
-        this.advance()
-        operator = '+='
-      } else if (this.check('MINUS_ASSIGN')) {
-        this.advance()
-        operator = '-='
-      }
-
+    const operator = this.assignmentOperator()
+    if (operator) {
       const value = this.expression()
 
       // Check what type of assignment this is based on left expression
@@ -1243,14 +1252,17 @@ export class Parser {
         }
       } else if (leftExpr.type === 'Dereference') {
         // Assigning to dereferenced pointer: *ptr = value
+        if (leftExpr.operand.type !== 'Identifier') {
+          throw new Error('Atribuirea prin * este suportată doar pentru un pointer simplu')
+        }
         return {
           type: 'Assignment',
-          name: (leftExpr.operand as IdentifierNode).name,
+          name: leftExpr.operand.name,
           operator,
           value,
           line,
           dereference: true,
-        } as AssignmentNode
+        }
       } else {
         throw new Error('Expresia din stânga nu poate primi o atribuire')
       }
@@ -1262,7 +1274,7 @@ export class Parser {
       return leftExpr as ASTNode
     }
 
-    throw new Error('Se așteaptă operator de atribuire (=, +=, -=) sau apel de funcție')
+    throw new Error('Se așteaptă operator de atribuire (=, +=, -=, *=, /=) sau apel de funcție')
   }
 
   // Expression parsing with precedence

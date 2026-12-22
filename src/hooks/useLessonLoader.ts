@@ -137,8 +137,3 @@ export function useLessonLoader(
     refetch,
   }
 }
-
-// Clear all cached lessons
-export function clearLessonCache(): void {
-  lessonCache.clear()
-}

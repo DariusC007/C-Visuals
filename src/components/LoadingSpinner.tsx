@@ -45,12 +45,3 @@ export function LoadingSpinner({
     </div>
   )
 }
-
-// Full page loading state
-export function PageLoader() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <LoadingSpinner size="lg" label="Se încarcă pagina..." />
-    </div>
-  )
-}

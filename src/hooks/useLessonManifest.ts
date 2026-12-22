@@ -90,8 +90,3 @@ export function useLessonManifest() {
     refetch,
   }
 }
-
-// Clear manifest cache (useful for testing)
-export function clearManifestCache(): void {
-  manifestCache = null
-}

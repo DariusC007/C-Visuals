@@ -31,7 +31,6 @@ interface GraphCanvasProps {
   connectedComponents: ConnectedComponent[]
   showComponents: boolean
   onNodeClick: (nodeId: string) => void
-  onNodeDoubleClick: (nodeId: string) => void
   onEdgeClick: (edgeId: string) => void
   onCanvasClick: (x: number, y: number) => void
   onNodeDragStart: (nodeId: string) => void
@@ -55,7 +54,6 @@ export function GraphCanvas({
   connectedComponents,
   showComponents,
   onNodeClick,
-  onNodeDoubleClick,
   onEdgeClick,
   onCanvasClick,
   onNodeDragStart,
@@ -178,12 +176,6 @@ export function GraphCanvas({
       onNodeClick(nodeId)
     }
   }, [isDragging, onNodeClick])
-
-  // Handle node double click
-  const handleNodeDoubleClick = useCallback((e: MouseEvent, nodeId: string) => {
-    e.stopPropagation()
-    onNodeDoubleClick(nodeId)
-  }, [onNodeDoubleClick])
 
   // Handle edge click
   const handleEdgeClick = useCallback((e: MouseEvent, edgeId: string) => {
@@ -333,7 +325,6 @@ export function GraphCanvas({
         style={{ cursor }}
         onMouseDown={(e) => handleNodeMouseDown(e, node.id)}
         onClick={(e) => handleNodeClick(e, node.id)}
-        onDoubleClick={(e) => handleNodeDoubleClick(e, node.id)}
         onMouseEnter={() => onNodeHover(node.id)}
         onMouseLeave={() => onNodeHover(null)}
       >

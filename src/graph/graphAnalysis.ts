@@ -14,7 +14,7 @@ import type {
   Cycle,
 } from './types'
 
-// === Degree Computations ===
+// Degree Computations
 
 /**
  * Compute degrees for all nodes
@@ -60,7 +60,7 @@ export function computeDegrees(
   return degrees
 }
 
-// === Isolated Nodes ===
+// Isolated Nodes
 
 /**
  * Find all isolated nodes (nodes with degree 0)
@@ -70,7 +70,7 @@ export function findIsolatedNodes(degrees: NodeDegree[]): string[] {
   return degrees.filter((d) => d.grad === 0).map((d) => d.nodeId)
 }
 
-// === Connected Components ===
+// Connected Components
 
 /**
  * Find all connected components using BFS
@@ -128,7 +128,7 @@ export function findConnectedComponents(
   return components
 }
 
-// === Maximum Edges ===
+// Maximum Edges
 
 /**
  * Compute maximum possible edges for a graph
@@ -141,7 +141,7 @@ export function computeMaxEdges(n: number, graphType: GraphType): number {
   return graphType === 'neorientat' ? pairs / 2 : pairs
 }
 
-// === Chain Detection ===
+// Chain Detection
 
 /**
  * Find all simple chains (paths) up to a certain length
@@ -204,7 +204,7 @@ export function findChains(
   return chains
 }
 
-// === Cycle Detection ===
+// Cycle Detection
 
 /**
  * Find all simple cycles up to a certain length
@@ -273,7 +273,7 @@ export function findCycles(
   return cycles
 }
 
-// === Helper Functions ===
+// Helper Functions
 
 /**
  * Build adjacency list for graph traversal
@@ -329,7 +329,7 @@ function normalizeCycle(nodes: string[], graphType: GraphType): string {
   return rotated.join('->')
 }
 
-// === Graph Validation ===
+// Graph Validation
 
 /**
  * Check if an edge already exists between two nodes
@@ -359,7 +359,7 @@ export function isSelfLoop(source: string, target: string): boolean {
   return source === target
 }
 
-// === Statistics ===
+// Statistics
 
 /**
  * Compute sum of all degrees

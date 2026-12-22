@@ -17,19 +17,6 @@ export const FeedbackSchema = z.object({
 
 export type Feedback = z.infer<typeof FeedbackSchema>
 
-// Validate feedback
-export function validateFeedback(data: unknown): {
-  success: boolean
-  data?: Feedback
-  errors?: z.ZodError
-} {
-  const result = FeedbackSchema.safeParse(data)
-  if (result.success) {
-    return { success: true, data: result.data }
-  }
-  return { success: false, errors: result.error }
-}
-
 // Feedback type labels in Romanian
 export const feedbackTypeLabels: Record<FeedbackType, string> = {
   confusing: 'Confuz',

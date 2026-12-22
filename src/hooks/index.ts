@@ -1,5 +1,5 @@
-export { useLessonLoader, clearLessonCache } from './useLessonLoader'
-export { useLessonManifest, clearManifestCache } from './useLessonManifest'
+export { useLessonLoader } from './useLessonLoader'
+export { useLessonManifest } from './useLessonManifest'
 export { useLocalProgress } from './useLocalProgress'
 export type { Progress, LessonState, LastVisited, CompletedLesson } from './useLocalProgress'
 export { useVisualization } from './useVisualization'

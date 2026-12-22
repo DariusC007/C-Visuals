@@ -31,7 +31,7 @@ import {
   isSelfLoop,
 } from '../graph/graphAnalysis'
 
-// === Node Label Generation ===
+// Node Label Generation
 function generateNodeLabel(existingNodes: GraphNode[]): string {
   // Use letters A, B, C, etc.
   const usedLabels = new Set(existingNodes.map((n) => n.label))
@@ -51,7 +51,7 @@ function generateNodeLabel(existingNodes: GraphNode[]): string {
   return `N${num}`
 }
 
-// === ID Generation ===
+// ID Generation
 let nodeIdCounter = 0
 let edgeIdCounter = 0
 
@@ -63,7 +63,7 @@ function generateEdgeId(): string {
   return `edge-${++edgeIdCounter}-${Date.now()}`
 }
 
-// === Hook ===
+// Hook
 
 export function useGraphPlayground() {
   // === Core State ===
@@ -592,7 +592,7 @@ export function useGraphPlayground() {
   }
 }
 
-// === Utility Functions ===
+// Utility Functions
 
 function pointToSegmentDistance(
   px: number, py: number,

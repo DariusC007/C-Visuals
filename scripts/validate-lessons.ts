@@ -34,10 +34,10 @@ function log(message: string, color: string = colors.reset): void {
 }
 
 function validateManifest(): boolean {
-  log('\n📋 Validating manifest.json...', colors.cyan);
+  log('\nValidating manifest.json...', colors.cyan);
   
   if (!existsSync(MANIFEST_PATH)) {
-    log('  ❌ manifest.json not found!', colors.red);
+    log('  error: manifest.json not found!', colors.red);
     validationErrors.push({
       file: 'manifest.json',
       errors: ['File not found'],
@@ -58,12 +58,12 @@ function validateManifest(): boolean {
         file: 'manifest.json',
         errors,
       });
-      log('  ❌ Invalid manifest schema:', colors.red);
+      log('  error: invalid manifest schema', colors.red);
       errors.forEach((e) => log(`    - ${e}`, colors.red));
       return false;
     }
 
-    log(`  ✅ Valid manifest with ${result.data.lessons.length} lesson entries`, colors.green);
+    log(`  ok: Valid manifest with ${result.data.lessons.length} lesson entries`, colors.green);
     return true;
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
@@ -71,7 +71,7 @@ function validateManifest(): boolean {
       file: 'manifest.json',
       errors: [message],
     });
-    log(`  ❌ Parse error: ${message}`, colors.red);
+    log(`  error: ${message}`, colors.red);
     return false;
   }
 }
@@ -115,7 +115,7 @@ function validateLesson(filePath: string): boolean {
         file: relativePath,
         errors,
       });
-      log(`  ❌ ${relativePath}`, colors.red);
+      log(`  error: ${relativePath}`, colors.red);
       errors.slice(0, 3).forEach((e) => log(`    - ${e}`, colors.yellow));
       if (errors.length > 3) {
         log(`    ... and ${errors.length - 3} more errors`, colors.yellow);
@@ -162,13 +162,13 @@ function validateLesson(filePath: string): boolean {
         file: relativePath,
         errors: semanticErrors,
       });
-      log(`  ⚠️  ${relativePath} (semantic issues)`, colors.yellow);
+      log(`  warning: ${relativePath} (semantic issues)`, colors.yellow);
       semanticErrors.forEach((e) => log(`    - ${e}`, colors.yellow));
       return false;
     }
 
     validLessons++;
-    log(`  ✅ ${relativePath} (${lesson.steps.length} steps)`, colors.green);
+    log(`  ok: ${relativePath} (${lesson.steps.length} steps)`, colors.green);
     return true;
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
@@ -176,18 +176,18 @@ function validateLesson(filePath: string): boolean {
       file: relativePath,
       errors: [message],
     });
-    log(`  ❌ ${relativePath}: ${message}`, colors.red);
+    log(`  error: ${relativePath}: ${message}`, colors.red);
     return false;
   }
 }
 
 function validateAllLessons(): void {
-  log('\n📚 Validating lesson files...', colors.cyan);
+  log('\nValidating lesson files...', colors.cyan);
   
   const lessonFiles = findLessonFiles(LESSONS_DIR);
   
   if (lessonFiles.length === 0) {
-    log('  ⚠️  No lesson files found', colors.yellow);
+    log('  warning: No lesson files found', colors.yellow);
     return;
   }
 
@@ -197,10 +197,10 @@ function validateAllLessons(): void {
 }
 
 function checkManifestConsistency(): void {
-  log('\n🔗 Checking manifest-lesson consistency...', colors.cyan);
+  log('\nChecking manifest-lesson consistency...', colors.cyan);
   
   if (!existsSync(MANIFEST_PATH)) {
-    log('  ⚠️  Skipping - manifest.json not found', colors.yellow);
+    log('  warning: Skipping - manifest.json not found', colors.yellow);
     return;
   }
 
@@ -234,39 +234,34 @@ function checkManifestConsistency(): void {
         file: 'manifest-consistency',
         errors: issues,
       });
-      issues.forEach((issue) => log(`  ⚠️  ${issue}`, colors.yellow));
+      issues.forEach((issue) => log(`  warning: ${issue}`, colors.yellow));
     } else {
-      log('  ✅ All manifest entries have corresponding lesson files', colors.green);
+      log('  ok: All manifest entries have corresponding lesson files', colors.green);
     }
   } catch (error) {
-    log(`  ❌ Error checking consistency: ${error}`, colors.red);
+    log(`  error: ${error}`, colors.red);
   }
 }
 
 function printSummary(): void {
-  log('\n' + '═'.repeat(60), colors.blue);
-  log('📊 VALIDATION SUMMARY', colors.blue);
-  log('═'.repeat(60), colors.blue);
+  log('\nSummary', colors.blue);
   
   log(`\nLessons validated: ${validLessons}/${totalLessons}`);
   
   if (validationErrors.length === 0) {
-    log('\n✅ All validations passed!', colors.green);
+    log('\nAll validations passed.', colors.green);
   } else {
-    log(`\n❌ ${validationErrors.length} file(s) with errors:`, colors.red);
+    log(`\n${validationErrors.length} file(s) with errors:`, colors.red);
     for (const { file, errors } of validationErrors) {
       log(`\n  ${file}:`, colors.yellow);
       errors.forEach((e) => log(`    • ${e}`, colors.reset));
     }
   }
-  
-  log('\n' + '═'.repeat(60), colors.blue);
 }
 
 // Main execution
 function main(): void {
-  log('\n🚀 C++ Visual Bac - Lesson Validator', colors.cyan);
-  log('═'.repeat(60), colors.cyan);
+  log('\nC++ Visual Bac - Lesson Validator', colors.cyan);
   
   validateManifest();
   validateAllLessons();

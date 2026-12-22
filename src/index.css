@@ -88,7 +88,7 @@ body {
   @apply fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg py-3 px-4;
 }
 
-/* ─── Landing page hero visuals ─────────────────────────────── */
+/* Landing page hero visuals */
 .hero-shell {
   position: relative;
   overflow: hidden;
@@ -129,7 +129,7 @@ body {
   backdrop-filter: blur(8px);
 }
 
-/* ─── Gradient text utility ──────────────────────────────────── */
+/* Gradient text utility */
 .gradient-text {
   background: linear-gradient(135deg, #2563eb 0%, #7c3aed 60%, #4f46e5 100%);
   -webkit-background-clip: text;
@@ -137,7 +137,7 @@ body {
   background-clip: text;
 }
 
-/* ─── Feature card hover top-line ────────────────────────────── */
+/* Feature card hover top-line */
 .feature-card {
   position: relative;
   overflow: hidden;
@@ -160,7 +160,7 @@ body {
   box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
-/* ─── Stat card accent ───────────────────────────────────────── */
+/* Stat card accent */
 .stat-card {
   position: relative;
   overflow: hidden;
@@ -175,7 +175,7 @@ body {
   opacity: 0.7;
 }
 
-/* ─── Category card hover ────────────────────────────────────── */
+/* Category card hover */
 .category-card {
   transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
 }
@@ -185,7 +185,7 @@ body {
   border-color: rgba(147, 197, 253, 0.6);
 }
 
-/* ─── Badge gradient ring ────────────────────────────────────── */
+/* Badge gradient ring */
 .badge-ring {
   position: relative;
   isolation: isolate;
@@ -199,7 +199,7 @@ body {
   z-index: -1;
 }
 
-/* ─── Animations ─────────────────────────────────────────────── */
+/* Animations */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-5px); }

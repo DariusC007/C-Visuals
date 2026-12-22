@@ -54,11 +54,6 @@ export function announceImmediate(message: string): void {
   processQueue()
 }
 
-// Clear all pending announcements
-export function clearAnnouncements(): void {
-  announcementQueue = []
-}
-
 // Focus management utilities
 export function focusElement(selector: string): void {
   const element = document.querySelector<HTMLElement>(selector)
@@ -67,17 +62,7 @@ export function focusElement(selector: string): void {
   }
 }
 
-export function focusMain(): void {
-  focusElement('main')
-}
-
 // Check if user prefers reduced motion
 export function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
-// Generate unique IDs for ARIA relationships
-let idCounter = 0
-export function generateId(prefix: string = 'a11y'): string {
-  return `${prefix}-${++idCounter}`
 }

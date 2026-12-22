@@ -3,7 +3,7 @@
  * Romanian terminology aligned with Bacalaureat curriculum
  */
 
-// === Core Graph Types ===
+// Core Graph Types
 
 export type GraphType = 'neorientat' | 'orientat'
 
@@ -21,7 +21,7 @@ export interface GraphEdge {
   label?: string
 }
 
-// === Computed Properties ===
+// Computed Properties
 
 export interface NodeDegree {
   nodeId: string
@@ -50,7 +50,7 @@ export interface Cycle {
   length: number    // Number of edges
 }
 
-// === Knowledge Toggles ===
+// Knowledge Toggles
 
 export interface KnowledgeToggles {
   grade: boolean           // Show degrees
@@ -60,7 +60,7 @@ export interface KnowledgeToggles {
   cicluri: boolean         // Show cycles
 }
 
-// === Graph State ===
+// Graph State
 
 export interface GraphState {
   // Core data
@@ -81,7 +81,7 @@ export interface GraphState {
   maxEdges: number // Max possible edges
 }
 
-// === Tool Types ===
+// Tool Types
 
 export type GraphTool = 
   | 'select'      // Select and move nodes
@@ -98,7 +98,7 @@ export interface ToolState {
   hoveredEdgeId: string | null
 }
 
-// === Canvas State ===
+// Canvas State
 
 export interface CanvasState {
   width: number
@@ -110,14 +110,13 @@ export interface CanvasState {
   draggedNodeId: string | null
 }
 
-// === UI Constants ===
+// UI Constants
 
 export const NODE_RADIUS = 24
 export const EDGE_THICKNESS = 2
 export const ARROW_SIZE = 12
-export const HIT_TOLERANCE = 8
 
-// === Romanian Labels ===
+// Romanian Labels
 
 export const ROMANIAN_LABELS = {
   // Graph types
@@ -166,7 +165,7 @@ export const ROMANIAN_LABELS = {
   genereaza: 'Generează',
 } as const
 
-// === Color Scheme ===
+// Color Scheme
 
 export const GRAPH_COLORS = {
   node: {
@@ -200,23 +199,7 @@ export const GRAPH_COLORS = {
   },
 } as const
 
-// === Default State Factories ===
-
-export function createDefaultGraphState(): GraphState {
-  return {
-    nodes: [],
-    edges: [],
-    graphType: 'neorientat',
-    degrees: [],
-    isolatedNodes: [],
-    connectedComponents: [],
-    chains: [],
-    cycles: [],
-    n: 0,
-    m: 0,
-    maxEdges: 0,
-  }
-}
+// Default State Factories
 
 export function createDefaultToolState(): ToolState {
   return {
@@ -250,7 +233,7 @@ export function createDefaultKnowledgeToggles(): KnowledgeToggles {
   }
 }
 
-// === Utility Types ===
+// Utility Types
 
 export interface Point {
   x: number

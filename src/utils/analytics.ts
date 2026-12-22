@@ -1,7 +1,7 @@
 // Analytics utility for anonymous learning data
 
 interface BaseAnalyticsEvent {
-  type: 'lesson_start' | 'step_view' | 'lesson_complete' | 'lesson_exit' | 'feedback_submitted'
+  type: 'lesson_start' | 'lesson_complete' | 'feedback_submitted'
   lessonId: string
   version: number
 }
@@ -86,21 +86,6 @@ export function trackLessonStart(lessonId: string, version: number, category: st
   })
 }
 
-export function trackStepView(
-  lessonId: string,
-  version: number,
-  stepIndex: number,
-  dwellTimeMs: number
-): void {
-  trackEvent({
-    type: 'step_view',
-    lessonId,
-    version,
-    stepIndex,
-    dwellTimeMs,
-  })
-}
-
 export function trackLessonComplete(
   lessonId: string,
   version: number,
@@ -113,23 +98,6 @@ export function trackLessonComplete(
     version,
     totalTimeMs,
     stepsRevisited,
-  })
-}
-
-export function trackLessonExit(
-  lessonId: string,
-  version: number,
-  exitStep: number,
-  totalSteps: number,
-  timeSpentMs: number
-): void {
-  trackEvent({
-    type: 'lesson_exit',
-    lessonId,
-    version,
-    exitStep,
-    totalSteps,
-    timeSpentMs,
   })
 }
 
