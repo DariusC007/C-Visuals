@@ -20,7 +20,7 @@ import { fileURLToPath } from 'url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
 const distDir = resolve(root, 'dist')
-const BASE_URL = (process.env.SITE_URL ?? 'https://cppvisual.vercel.app').replace(/\/$/, '')
+const BASE_URL = (process.env.SITE_URL ?? 'https://cpp-visual.vercel.app').replace(/\/$/, '')
 
 // Helpers
 

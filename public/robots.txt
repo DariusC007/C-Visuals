@@ -5,4 +5,4 @@ Allow: /
 Disallow: /lectie/*/print
 Disallow: /lessons/
 
-Sitemap: https://cppvisual.vercel.app/sitemap.xml
+Sitemap: https://cpp-visual.vercel.app/sitemap.xml

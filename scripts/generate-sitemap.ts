@@ -6,7 +6,7 @@ const manifest = JSON.parse(
 )
 
 // Set your real domain here once deployed
-const BASE_URL = (process.env.SITE_URL ?? 'https://cppvisual.vercel.app').replace(/\/$/, '')
+const BASE_URL = (process.env.SITE_URL ?? 'https://cpp-visual.vercel.app').replace(/\/$/, '')
 
 const today = new Date().toISOString().split('T')[0] // YYYY-MM-DD
 

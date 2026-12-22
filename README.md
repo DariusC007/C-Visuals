@@ -2,7 +2,7 @@
 
 A learning platform for Romanian high school students preparing for the computer science Bacalaureat. It shows what a C++ program does one step at a time: which line is running, how variables and arrays change, and what gets printed.
 
-The interface and the lessons are in Romanian.
+Live: [cpp-visual.vercel.app](https://cpp-visual.vercel.app). The interface and the lessons are in Romanian.
 
 ## Features
 

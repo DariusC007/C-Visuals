@@ -1,511 +1,511 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://cppvisual.vercel.app/</loc>
+    <loc>https://cpp-visual.vercel.app/</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/playground</loc>
+    <loc>https://cpp-visual.vercel.app/playground</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/playground/grafuri</loc>
+    <loc>https://cpp-visual.vercel.app/playground/grafuri</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/despre</loc>
+    <loc>https://cpp-visual.vercel.app/despre</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/tipuri-si-operatii</loc>
+    <loc>https://cpp-visual.vercel.app/materie/tipuri-si-operatii</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/structuri-decizionale</loc>
+    <loc>https://cpp-visual.vercel.app/materie/structuri-decizionale</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/structuri-repetitive</loc>
+    <loc>https://cpp-visual.vercel.app/materie/structuri-repetitive</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/tablouri</loc>
+    <loc>https://cpp-visual.vercel.app/materie/tablouri</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/algoritmi-sortare</loc>
+    <loc>https://cpp-visual.vercel.app/materie/algoritmi-sortare</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/subprograme</loc>
+    <loc>https://cpp-visual.vercel.app/materie/subprograme</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/siruri-caractere</loc>
+    <loc>https://cpp-visual.vercel.app/materie/siruri-caractere</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/matrice</loc>
+    <loc>https://cpp-visual.vercel.app/materie/matrice</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/materie/prelucrare-numere</loc>
+    <loc>https://cpp-visual.vercel.app/materie/prelucrare-numere</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/tipuri-de-date</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/tipuri-de-date</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/operatori-aritmetici</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/operatori-aritmetici</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/operatori-atribuire</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/operatori-atribuire</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/incrementare-decrementare</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/incrementare-decrementare</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/operatori-relationali</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/operatori-relationali</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/operatori-logici</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/operatori-logici</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/conversii-tip</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/conversii-tip</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/tipul-char-ascii</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/tipul-char-ascii</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tipuri-si-operatii/erori-frecvente-operatori</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tipuri-si-operatii/erori-frecvente-operatori</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-decizionale/if-simplu</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-decizionale/if-simplu</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-decizionale/if-else</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-decizionale/if-else</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-decizionale/if-else-imbricat</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-decizionale/if-else-imbricat</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-decizionale/else-if</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-decizionale/else-if</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-decizionale/operator-ternar</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-decizionale/operator-ternar</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-decizionale/switch-case</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-decizionale/switch-case</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-decizionale/erori-frecvente-structuri-decizionale</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-decizionale/erori-frecvente-structuri-decizionale</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-repetitive/parcurgere-for</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-repetitive/parcurgere-for</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-repetitive/while-loop</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-repetitive/while-loop</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-repetitive/structura-do-while</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-repetitive/structura-do-while</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-repetitive/bucle-imbricate</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-repetitive/bucle-imbricate</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-repetitive/break-continue</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-repetitive/break-continue</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/structuri-repetitive/erori-frecvente-bucle</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/structuri-repetitive/erori-frecvente-bucle</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tablouri/declarare-vector</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tablouri/declarare-vector</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tablouri/parcurgere-vector</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tablouri/parcurgere-vector</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tablouri/citire-afisare-vector</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tablouri/citire-afisare-vector</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tablouri/numarari-frecvente</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tablouri/numarari-frecvente</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tablouri/cautare-vector</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tablouri/cautare-vector</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tablouri/inserare-stergere</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tablouri/inserare-stergere</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/tablouri/erori-frecvente-vectori</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/tablouri/erori-frecvente-vectori</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/algoritmi-sortare/bubble-sort</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/algoritmi-sortare/bubble-sort</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/algoritmi-sortare/selection-sort</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/algoritmi-sortare/selection-sort</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/algoritmi-sortare/comparatie-bubble-selection</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/algoritmi-sortare/comparatie-bubble-selection</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/algoritmi-sortare/sortare-crescatoare-descrescatoare</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/algoritmi-sortare/sortare-crescatoare-descrescatoare</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/algoritmi-sortare/erori-frecvente-sortare</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/algoritmi-sortare/erori-frecvente-sortare</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/functii-simple</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/functii-simple</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/parametri-referinta</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/parametri-referinta</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/structura-functie</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/structura-functie</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/apel-functie</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/apel-functie</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/parametri-valoare</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/parametri-valoare</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/returnare-valori</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/returnare-valori</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/functii-void</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/functii-void</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/variabile-locale-globale</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/variabile-locale-globale</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/subprograme-bac</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/subprograme-bac</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/subprograme/erori-frecvente-functii</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/subprograme/erori-frecvente-functii</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/reprezentare-sir</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/reprezentare-sir</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/citire-afisare-sir</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/citire-afisare-sir</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/parcurgere-sir</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/parcurgere-sir</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/operatii-elementare-sir</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/operatii-elementare-sir</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/operatii-siruri</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/operatii-siruri</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/comparare-siruri</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/comparare-siruri</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/extragere-cuvinte</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/extragere-cuvinte</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/palindrom-sir</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/palindrom-sir</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/verificare-palindrom</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/verificare-palindrom</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/siruri-caractere/erori-frecvente-siruri</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/siruri-caractere/erori-frecvente-siruri</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/declarare-matrice</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/declarare-matrice</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/parcurgere-matrice</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/parcurgere-matrice</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/citire-afisare-matrice</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/citire-afisare-matrice</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/parcurgere-linii-coloane</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/parcurgere-linii-coloane</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/diagonala-principala-secundara</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/diagonala-principala-secundara</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/triunghiuri-matrice</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/triunghiuri-matrice</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/prelucrari-elementare-matrice</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/prelucrari-elementare-matrice</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/linii-coloane-speciale</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/linii-coloane-speciale</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/matrice/erori-frecvente-matrice</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/matrice/erori-frecvente-matrice</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/cifre-numar</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/cifre-numar</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/numar-cifre</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/numar-cifre</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/suma-cifre</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/suma-cifre</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/oglindit-numar</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/oglindit-numar</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/palindrom-numar</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/palindrom-numar</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/divizori</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/divizori</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/numar-prim</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/numar-prim</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/cmmdc-cmmmc</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/cmmdc-cmmmc</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cppvisual.vercel.app/lectie/prelucrare-numere/erori-frecvente-numere</loc>
+    <loc>https://cpp-visual.vercel.app/lectie/prelucrare-numere/erori-frecvente-numere</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
